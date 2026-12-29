@@ -24,10 +24,12 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="16x16">
-    <link rel="shortcut icon" href="/assets/favicon-search.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-search.png">
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/favicon-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -514,7 +516,7 @@
             <details class="faq-item">
               <summary class="faq-question">What is the "Early Bird" status?</summary>
               <div class="faq-answer">
-                The first 10,000 members to join Vrox Network receive the <strong>Early Bird Adoptor</strong> tag, which grants exclusive access to future rewards and specialized community features.
+                The first 10,000 members to join Vrox Network receive the <strong>Early Bird Adopter</strong> tag, which grants exclusive access to future rewards and specialized community features.
               </div>
             </details>
           </div>
@@ -533,7 +535,7 @@
             <details class="faq-item">
               <summary class="faq-question">What is the "Verify & Purge" document policy?</summary>
               <div class="faq-answer">
-                We prioritize your data sovereignty. Once your identity is successfully verified, all uploaded ID images and sensitive documents are <strong>permanently deleted</strong> from our servers within 24 hours.
+                We prioritize your data sovereignty. Once your identity is successfully verified, all uploaded ID images and sensitive documents are <strong>automatically and permanently purged immediately upon verification completion</strong>, leaving only your Verified status flag, a non-reversible uniqueness hash, and your bound Solana wallet address.
               </div>
             </details>
 
@@ -545,9 +547,9 @@
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Are there forced ads in the app?</summary>
+              <summary class="faq-question">How do ads, surveys, and privacy consent work?</summary>
               <div class="faq-answer">
-                No. Vrox Network is a <strong>Forced-Ad Free Zone</strong>. We never interrupt your experience with unexpected pop-ups. Any ad you see is 100% voluntary and grants you extra VROX bonuses.
+                Core cloud mining in VROX Network is completely free. To support cloud infrastructure, gas-fee sponsorship, and future buy-back &amp; burn programs, the app integrates <strong>Google AdMob</strong> (with Meta Audience Network mediation), optional rewarded ads, and voluntary <strong>CPX Research</strong> surveys. For EEA, UK, Swiss, and eligible US users, full privacy consent controls are available anytime in <strong>Settings &rarr; Ad Privacy &amp; Consent</strong>.
               </div>
             </details>
 
@@ -555,6 +557,13 @@
               <summary class="faq-question">Can I use multiple devices?</summary>
               <div class="faq-answer">
                 No. To maintain fairness, our policy is <strong>One Account Per Person</strong>. Using cloning apps or multiple devices to mine will result in a permanent ban and loss of all tokens.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">How can I permanently delete my account?</summary>
+              <div class="faq-answer">
+                You can permanently delete your account directly inside the app via <strong>Settings &rarr; Delete Account</strong>, which runs an atomic Supabase purge and wipes your local device cache. Alternatively, email <a href="mailto:support@vroxnetwork.com" style="color: #00D9C0; text-decoration: underline;">support@vroxnetwork.com</a> from your registered Google email address.
               </div>
             </details>
           </div>
@@ -580,7 +589,7 @@
             <details class="faq-item">
               <summary class="faq-question">How is the token price calculated?</summary>
               <div class="faq-answer">
-                The price is dynamic and increases based on the <strong>total tokens mined globally</strong>. As our community grows and supply is distributed, the scarcity model drives potential value.
+                During Phases 1&ndash;3, Pioneers accumulate verified pre-mainnet cloud-mining rewards ahead of launch. Following the <strong>Phase 4 Solana Mainnet Launch</strong> alongside DEX liquidity provisioning (Raydium / Jupiter) and exchange applications, market price is determined transparently by open-market supply and demand, supported by our fixed 20B hard cap, unmined supply burn, and periodic buy-back &amp; burn.
               </div>
             </details>
 
@@ -612,14 +621,14 @@
               <h4>Email Support</h4>
               <p>Direct assistance via support@vroxnetwork.com</p>
             </a>
-            <a href="https://t.me/Vrox28" target="_blank" class="contact-card">
+            <a href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer" class="contact-card">
               <div class="contact-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.69-.88-.48-1.38-.78-2.23-1.33-1-.64-.35-.99.22-1.67.15-.17 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.46-.51.35-.97.52-1.39.51-.46-.01-1.33-.26-1.98-.47-.8-.26-1.42-.4-1.36-.85.03-.23.48-.47 1.34-.72 5.27-2.29 8.78-3.8 10.55-4.52.52-.2.99-.33 1.33-.32.34.01.76.1.97.33.15.16.2.37.18.59z"/></svg>
               </div>
               <h4>Telegram Channel</h4>
               <p>Official announcements and latest news hub.</p>
             </a>
-            <a href="https://x.com/vroxofficial" target="_blank" class="contact-card">
+            <a href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer" class="contact-card">
               <div class="contact-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.637 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932L18.901 1.153ZM17.61 20.644h2.039L6.486 3.24H4.298L17.61 20.644Z"/></svg>
               </div>
@@ -632,7 +641,16 @@
 
       <footer class="footer">
         <div class="page-container">
-          <p class="footer-copy">&copy; 2026 VROX Network Global. Empowering the decentralized future on Solana.</p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 18px; font-size: 0.9rem;">
+            <a href="/whitepaper/" style="color: #00D9C0; text-decoration: none;">Whitepaper v2.0</a>
+            <span style="color: rgba(255,255,255,0.2);">&bull;</span>
+            <a href="/privacy-policy/" style="color: #00D9C0; text-decoration: none;">Privacy Policy v2.0</a>
+            <span style="color: rgba(255,255,255,0.2);">&bull;</span>
+            <a href="/terms/" style="color: #00D9C0; text-decoration: none;">Terms of Service v2.0</a>
+            <span style="color: rgba(255,255,255,0.2);">&bull;</span>
+            <a href="/app-ads.txt" style="color: #00D9C0; text-decoration: none;">App-Ads.txt</a>
+          </div>
+          <p class="footer-copy">&copy; 2026 VROX Network Official. Empowering the decentralized future on Solana.</p>
         </div>
       </footer>
     </div>
@@ -644,7 +662,7 @@
         mobileMenu.classList.toggle('open');
       });
       mobileMenu.addEventListener('click', (e) => {
-        if (event.target.matches('a')) mobileMenu.classList.remove('open');
+        if (e.target && e.target.matches('a')) mobileMenu.classList.remove('open');
       });
     </script>
   </body>

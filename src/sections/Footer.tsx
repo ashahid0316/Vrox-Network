@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
 
         <p className="text-center font-body text-sm mt-10" style={{ color: 'rgba(255, 255, 255, 0.3)' }}>
-          &copy; 2026 Vrox Network Global. All rights reserved.
+          &copy; 2026 Vrox Network Official. All rights reserved.
         </p>
       </div>
     </footer>
