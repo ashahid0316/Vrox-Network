@@ -3,18 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Official Whitepaper | VROX Network - Solana Based Tokenomics</title>
-    <meta name="description" content="Read the technical whitepaper of VROX Network. Explore our Solana-based infrastructure, 20 billion tokenomics, and deflationary burn model.">
-    <link rel="canonical" href="https://vroxnetwork.com/whitepaper/">
+    <title>Official Whitepaper v2.0 | VROX Network — Solana Cloud Mining &amp; 20B Tokenomics</title>
+    <meta name="description" content="Read VROX Network Official Technical Whitepaper v2.0 (12 Chapters). Explore our Solana SPL architecture, 20,000,000,000 $VROX allocation, 12-month cliff & 48-month linear team vesting, deflationary burn protocols, cloud-mining virtualization, utility flywheel, KYC Verify & Purge, and Mainnet migration roadmap." />
+    <link rel="canonical" href="https://vroxnetwork.com/whitepaper/" />
+    <meta property="og:title" content="Official Technical Whitepaper v2.0 | VROX Network" />
+    <meta property="og:description" content="12-chapter institutional whitepaper detailing VROX Network's Solana architecture, 20B $VROX tokenomics, anti-dumping team vesting, deflationary burns, and Verify & Purge KYC." />
+    <meta property="og:url" content="https://vroxnetwork.com/whitepaper/" />
+    <meta property="og:type" content="article" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Official Whitepaper",
+      "@type": "TechArticle",
+      "headline": "VROX Network Official Technical Whitepaper v2.0",
+      "name": "Official Whitepaper v2.0",
       "url": "https://vroxnetwork.com/whitepaper/",
-      "description": "Read the official whitepaper and tokenomics of VROX Network.",
+      "description": "Technical whitepaper covering VROX Network's Solana SPL architecture, cloud-mining engine, 20 Billion $VROX tokenomics, vesting, deflationary burns, KYC privacy, and Mainnet roadmap.",
+      "datePublished": "2026-08-30",
+      "dateModified": "2026-12-29",
+      "version": "2.0",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VROX Network Global",
+        "url": "https://vroxnetwork.com/",
+        "email": "support@vroxnetwork.com"
+      },
       "isPartOf": {
         "@type": "WebSite",
         "name": "VROX Network",
@@ -24,53 +39,77 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="16x16">
-    <link rel="shortcut icon" href="/assets/favicon-search.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-search.png">
+    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="16x16" />
+    <link rel="shortcut icon" href="/assets/favicon-search.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-search.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
     <style>
       :root {
         color-scheme: dark;
-        font-family: 'Inter', system-ui, sans-serif;
-        background: #0B0817;
-        color: #FFFFFF;
-        line-height: 1.7;
+        --bg-deep: #0B0817;
+        --bg-card: rgba(16, 12, 34, 0.72);
+        --teal: #00D9C0;
+        --teal-dim: rgba(0, 217, 192, 0.12);
+        --emerald: #4ADE80;
+        --cyan: #38BDF8;
+        --purple: #C084FC;
+        --amber: #FBBF24;
+        --amber-dim: rgba(251, 191, 36, 0.1);
+        --red: #FB7185;
+        --red-dim: rgba(251, 113, 133, 0.1);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(0, 217, 192, 0.3);
+        --text-primary: #FFFFFF;
+        --text-body: #D1D5DB;
+        --text-muted: #9CA3AF;
+        --font-display: 'DM Sans', system-ui, sans-serif;
+        --font-sans: 'Inter', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
       }
 
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
 
       body {
         margin: 0;
         min-height: 100vh;
-        background: #0B0817;
-        color: #FFFFFF;
+        background: var(--bg-deep);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.8;
         overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
       }
 
-      .page-shell {
-        position: relative;
-        min-height: 100vh;
-      }
+      .page-shell { position: relative; min-height: 100vh; }
 
       .page-shell::before {
         content: '';
         position: fixed;
         inset: 0;
-        background-image: radial-gradient(circle at 20% 10%, rgba(0, 217, 192, 0.1) 0, transparent 20%),
-          radial-gradient(circle at 80% 15%, rgba(74, 222, 128, 0.08) 0, transparent 15%),
-          radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.04) 0, transparent 25%);
-        opacity: 0.8;
+        background-image:
+          radial-gradient(circle at 18% 8%, rgba(0, 217, 192, 0.13) 0, transparent 28%),
+          radial-gradient(circle at 82% 14%, rgba(74, 222, 128, 0.09) 0, transparent 24%),
+          radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.07) 0, transparent 30%);
         pointer-events: none;
+        z-index: 0;
+      }
+
+      .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--emerald) 0%, var(--teal) 100%);
+        z-index: 1200;
+        transition: width 0.08s linear;
+        box-shadow: 0 0 12px rgba(0, 217, 192, 0.6);
       }
 
       .nav-bar {
@@ -83,273 +122,563 @@
         height: 72px;
         padding: 0 24px;
         background: rgba(11, 8, 23, 0.92);
-        border-bottom: 1px solid rgba(255,255,255,0.08);
-        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(14px);
       }
 
-      .nav-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        text-decoration: none;
-      }
-
-      .nav-brand img {
-        width: 40px;
-        height: 40px;
-      }
-
-      .nav-brand span {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 18px;
-        font-weight: 700;
-        color: #FFFFFF;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-      }
+      .nav-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+      .nav-brand img { width: 38px; height: 38px; border-radius: 50%; }
+      .nav-brand span { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #FFFFFF; }
+      .nav-links { display: none; align-items: center; gap: 28px; }
 
       .nav-link {
         font-size: 13px;
         font-weight: 500;
-        color: rgba(255,255,255,0.7);
+        color: rgba(255, 255, 255, 0.72);
         text-decoration: none;
         transition: color 0.2s;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.06em;
       }
 
-      .nav-link:hover, .nav-link.active {
-        color: #00D9C0;
-      }
+      .nav-link:hover, .nav-link.active { color: var(--teal); }
 
-      /* Whitepaper Document Styling */
-      .document-container {
-        max-width: 1000px;
-        margin: 0 auto;
-        padding: 120px 24px 80px;
-        position: relative;
-      }
-
-      .whitepaper-page {
-        background: rgba(13, 10, 28, 0.6);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        padding: 80px;
-        margin-bottom: 60px;
-        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-      }
-
-      @media (max-width: 768px) {
-        .whitepaper-page {
-          padding: 40px 24px;
-        }
-        .nav-links {
-          display: none;
-        }
-      }
-
-      .wp-header {
-        text-align: center;
-        margin-bottom: 100px;
-        border-bottom: 1px solid rgba(0, 217, 192, 0.2);
-        padding-bottom: 60px;
-      }
-
-      .wp-logo {
-        width: 100px;
-        height: 100px;
-        margin: 0 auto 30px;
-        border-radius: 50%;
-        box-shadow: 0 0 40px rgba(0, 217, 192, 0.2);
-      }
-
-      .wp-title {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 3.5rem;
+      .nav-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 20px;
+        border-radius: 99px;
+        background: linear-gradient(135deg, var(--emerald) 0%, var(--teal) 100%);
+        color: #0B0817;
         font-weight: 700;
-        margin: 0;
-        letter-spacing: -0.02em;
-        background: linear-gradient(135deg, #FFFFFF 0%, #9B9B9B 100%);
+        font-size: 13px;
+        text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .nav-action:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 217, 192, 0.35); }
+
+      .mobile-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 8px;
+      }
+
+      .mobile-toggle span { display: block; width: 100%; height: 2px; background: #FFFFFF; border-radius: 999px; }
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 950;
+        background: rgba(11, 8, 23, 0.98);
+        backdrop-filter: blur(20px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+
+      .mobile-menu.open { opacity: 1; pointer-events: auto; }
+
+      .mobile-menu a {
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        text-decoration: none;
+      }
+
+      .mobile-menu a:hover { color: var(--teal); }
+
+      .doc-wrapper { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 112px 24px 96px; }
+
+      .doc-hero {
+        background: linear-gradient(155deg, rgba(16, 13, 38, 0.92) 0%, rgba(9, 22, 36, 0.88) 100%);
+        border: 1px solid var(--border-strong);
+        border-radius: 24px;
+        padding: 46px 40px;
+        margin-bottom: 36px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 18px; }
+      .wp-logo { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 32px rgba(0, 217, 192, 0.35); border: 2px solid rgba(0, 217, 192, 0.45); }
+
+      .doc-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 99px;
+        background: var(--teal-dim);
+        border: 1px solid rgba(0, 217, 192, 0.35);
+        color: var(--teal);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .doc-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        margin: 0 0 12px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #CFFAFE 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
 
-      .wp-version {
-        font-family: 'JetBrains Mono', monospace;
-        color: #00D9C0;
-        font-size: 1rem;
-        margin-top: 15px;
-        letter-spacing: 0.2em;
+      .doc-lead { font-size: 1.05rem; color: var(--text-body); max-width: 840px; margin: 0 0 28px; }
+
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
       }
 
+      .stat-tile {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+
+      .stat-val {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--teal);
+        line-height: 1.2;
+      }
+
+      .stat-lbl {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .cross-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+      .cross-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 15px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-body);
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .cross-pill:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-dim); }
+      .cross-pill.current { border-color: rgba(0, 217, 192, 0.55); background: var(--teal-dim); color: var(--teal); font-weight: 600; }
+      .cross-pill.print-btn { cursor: pointer; font-family: inherit; margin-left: auto; }
+
+      .doc-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+
+      @media (min-width: 1024px) {
+        .doc-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 36px; }
+      }
+
+      .toc-sidebar { display: none; }
+
+      @media (min-width: 1024px) {
+        .toc-sidebar {
+          display: block;
+          position: sticky;
+          top: 96px;
+          max-height: calc(100vh - 120px);
+          overflow-y: auto;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 18px;
+          padding: 20px 16px;
+          backdrop-filter: blur(12px);
+        }
+      }
+
+      .toc-sidebar::-webkit-scrollbar { width: 5px; }
+      .toc-sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
+
+      .toc-heading {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--teal);
+        margin: 0 0 14px;
+        padding: 0 8px;
+      }
+
+      .toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
+
+      .toc-list a {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        padding: 7px 10px;
+        border-radius: 9px;
+        font-size: 0.81rem;
+        line-height: 1.38;
+        color: var(--text-muted);
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        transition: all 0.18s ease;
+      }
+
+      .toc-list a span.num { font-family: var(--font-mono); font-size: 0.72rem; color: rgba(0, 217, 192, 0.65); flex-shrink: 0; min-width: 22px; }
+      .toc-list a:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.04); }
+      .toc-list a.active { color: #FFFFFF; background: var(--teal-dim); border-left-color: var(--teal); font-weight: 600; }
+
+      .toc-mobile { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 24px; overflow: hidden; }
+      @media (min-width: 1024px) { .toc-mobile { display: none; } }
+
+      .toc-mobile summary {
+        padding: 16px 20px;
+        cursor: pointer;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--teal);
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .toc-mobile summary::after { content: '+'; font-size: 1.1rem; color: var(--text-muted); }
+      .toc-mobile[open] summary::after { content: '−'; }
+      .toc-mobile .toc-list { padding: 0 14px 16px; border-top: 1px solid var(--border); }
+
+      .doc-body { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
       .wp-section {
-        margin-bottom: 80px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px 38px;
+        backdrop-filter: blur(10px);
+        scroll-margin-top: 96px;
+      }
+
+      .section-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--teal);
+        margin-bottom: 6px;
+        display: block;
       }
 
       .wp-section h2 {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 2.2rem;
-        color: #00D9C0;
-        margin-bottom: 30px;
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin: 0 0 18px;
+        line-height: 1.3;
         display: flex;
         align-items: center;
-        gap: 15px;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       }
 
       .wp-section h2::before {
         content: '';
-        width: 5px;
-        height: 32px;
-        background: #00D9C0;
+        width: 4px;
+        height: 24px;
         border-radius: 2px;
+        background: linear-gradient(180deg, var(--emerald) 0%, var(--teal) 100%);
+        flex-shrink: 0;
       }
 
       .wp-section h3 {
-        font-size: 1.5rem;
-        color: #FFFFFF;
-        margin-top: 40px;
-        margin-bottom: 20px;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
         font-weight: 600;
-        border-left: 3px solid rgba(0, 217, 192, 0.3);
-        padding-left: 15px;
+        color: #E5E7EB;
+        margin: 26px 0 10px;
       }
 
-      .wp-content p {
-        color: #D1D5DB;
-        font-size: 1.1rem;
-        line-height: 1.9;
-        margin-bottom: 24px;
-        text-align: left;
-      }
+      .wp-section p { color: var(--text-body); font-size: 0.97rem; margin: 0 0 15px; }
+      .wp-section p:last-child { margin-bottom: 0; }
+      .wp-section a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+      .wp-section a:hover { color: var(--emerald); }
 
-      .wp-list {
-        list-style: none;
-        padding: 0;
-        margin: 24px 0;
-      }
+      .wp-section ul { margin: 12px 0 18px; padding-left: 0; list-style: none; }
 
-      .wp-list li {
+      .wp-section ul li {
         position: relative;
-        padding-left: 32px;
-        margin-bottom: 18px;
-        color: #D1D5DB;
-        font-size: 1.05rem;
-        line-height: 1.6;
-      }
-
-      .wp-list li::before {
-        content: '✓';
-        position: absolute;
-        left: 0;
-        color: #00D9C0;
-        font-weight: bold;
-      }
-
-      .highlight-box {
-        background: rgba(0, 217, 192, 0.05);
-        border: 1px solid rgba(0, 217, 192, 0.2);
-        padding: 30px;
-        border-radius: 12px;
-        margin: 40px 0;
-        position: relative;
-      }
-
-      .highlight-box::after {
-        content: 'PRO NOTE';
-        position: absolute;
-        top: -10px;
-        left: 20px;
-        background: #00D9C0;
-        color: #0B0817;
-        font-size: 10px;
-        font-weight: 800;
-        padding: 2px 10px;
-        border-radius: 4px;
-      }
-
-      .toc {
-        background: rgba(255, 255, 255, 0.03);
-        padding: 40px;
-        border-radius: 12px;
-        margin-bottom: 80px;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-      }
-
-      .toc h3 {
-        margin-top: 0 !important;
-        font-size: 1.2rem !important;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: #9B9B9B !important;
-        border: none !important;
-        padding: 0 !important;
-        margin-bottom: 30px !important;
-      }
-
-      .toc-links {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-
-      @media (max-width: 600px) {
-        .toc-links {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .toc-link {
-        color: #D1D5DB;
-        text-decoration: none;
-        font-size: 1rem;
-        transition: all 0.2s;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .toc-link:hover {
-        color: #00D9C0;
-        transform: translateX(5px);
-      }
-
-      .footer {
-        padding: 60px 0 40px;
-        background: rgba(0,0,0,0.4);
-        border-top: 1px solid rgba(255,255,255,0.06);
-        text-align: center;
-      }
-
-      .footer-copy {
-        color: rgba(255,255,255,0.35);
+        padding-left: 24px;
+        margin-bottom: 11px;
+        color: var(--text-body);
         font-size: 0.95rem;
       }
 
-      .page-break {
-        height: 1px;
-        background: rgba(255,255,255,0.05);
-        margin: 60px 0;
-        position: relative;
+      .wp-section ul li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 700; }
+
+      /* Supply Visual Bar */
+      .alloc-bar {
+        display: flex;
+        height: 14px;
+        border-radius: 99px;
+        overflow: hidden;
+        gap: 3px;
+        margin: 20px 0;
       }
 
-      .page-number {
-        position: absolute;
-        bottom: 20px;
-        right: 40px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        color: rgba(255,255,255,0.2);
+      .alloc-seg-comm { width: 60%; background: #C084FC; }
+      .alloc-seg-team { width: 15%; background: #38BDF8; }
+      .alloc-seg-eco  { width: 15%; background: #2DD4BF; }
+      .alloc-seg-liq  { width: 5%;  background: #FBBF24; }
+      .alloc-seg-mkt  { width: 5%;  background: #FB7185; }
+
+      .formula-card {
+        background: rgba(0, 217, 192, 0.06);
+        border: 1px solid rgba(0, 217, 192, 0.28);
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 20px 0;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        color: #E5E7EB;
+        overflow-x: auto;
+      }
+
+      .formula-card strong { color: var(--teal); }
+
+      .callout { padding: 18px 22px; border-radius: 14px; margin: 20px 0; font-size: 0.94rem; }
+
+      .callout-title {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .callout-teal { background: rgba(0, 217, 192, 0.07); border: 1px solid rgba(0, 217, 192, 0.25); border-left: 4px solid var(--teal); }
+      .callout-teal .callout-title { color: var(--teal); }
+
+      .callout-amber { background: var(--amber-dim); border: 1px solid rgba(251, 191, 36, 0.28); border-left: 4px solid var(--amber); }
+      .callout-amber .callout-title { color: var(--amber); }
+
+      .callout-red { background: var(--red-dim); border: 1px solid rgba(251, 113, 133, 0.3); border-left: 4px solid var(--red); }
+      .callout-red .callout-title { color: var(--red); }
+
+      .table-wrap { width: 100%; overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 14px; }
+      table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.88rem; }
+      thead { background: rgba(0, 217, 192, 0.08); }
+
+      th {
+        text-align: left;
+        padding: 13px 15px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--teal);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      td { padding: 13px 15px; color: var(--text-body); border-bottom: 1px solid rgba(255, 255, 255, 0.05); vertical-align: top; }
+      tbody tr:last-child td { border-bottom: none; }
+      tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+      .dot-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+      .badge-active {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 99px;
+        background: rgba(74, 222, 128, 0.15);
+        border: 1px solid rgba(74, 222, 128, 0.45);
+        color: #4ADE80;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+
+      code.inline {
+        font-family: var(--font-mono);
+        font-size: 0.84em;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #A7F3D0;
+      }
+
+      .feature-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+        margin: 18px 0;
+      }
+
+      .mini-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+
+      .mini-card h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 0.96rem; color: #FFFFFF; }
+      .mini-card p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: var(--text-muted); }
+
+      .back-to-top {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 217, 192, 0.5);
+        background: rgba(16, 12, 34, 0.92);
+        color: var(--teal);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+        transition: all 0.22s ease;
+        z-index: 900;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .back-to-top:hover { background: var(--teal); color: #0B0817; }
+
+      .footer {
+        position: relative;
+        z-index: 1;
+        background: rgba(6, 4, 15, 0.9);
+        border-top: 1px solid var(--border);
+        padding: 64px 24px 36px;
+      }
+
+      .footer-inner { max-width: 1240px; margin: 0 auto; }
+      .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; margin-bottom: 42px; }
+      .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .footer-brand img { width: 34px; height: 34px; border-radius: 50%; }
+      .footer-brand span { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #FFFFFF; }
+      .footer-description { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin: 0 0 16px; }
+      .social-buttons { display: flex; gap: 10px; }
+
+      .social-button {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .social-button img { width: 20px; height: 20px; }
+      .social-button:hover { border-color: var(--teal); background: var(--teal-dim); color: var(--teal); }
+
+      .footer-title {
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 14px;
+      }
+
+      .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+      .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+      .footer-links a:hover { color: var(--teal); }
+
+      .footer-bottom {
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .footer-copy { color: rgba(255, 255, 255, 0.42); font-size: 0.84rem; margin: 0; }
+
+      @media (min-width: 768px) {
+        .nav-links { display: flex; }
+        .mobile-toggle { display: none; }
+      }
+
+      @media (max-width: 640px) {
+        .doc-wrapper { padding: 96px 14px 64px; }
+        .doc-hero { padding: 28px 20px; }
+        .wp-section { padding: 24px 18px; }
+        .wp-section h2 { font-size: 1.32rem; }
+        .cross-pill.print-btn { margin-left: 0; }
+      }
+
+      @media print {
+        body, .page-shell { background: #FFFFFF !important; color: #111827 !important; }
+        .page-shell::before, .nav-bar, .mobile-menu, .toc-sidebar, .toc-mobile, .reading-progress, .back-to-top, .cross-pill.print-btn { display: none !important; }
+        .doc-wrapper { max-width: 100%; padding: 0; }
+        .doc-grid { display: block; }
+        .doc-hero, .wp-section { background: #FFFFFF !important; border: 1px solid #D1D5DB !important; box-shadow: none !important; break-inside: avoid; }
+        .doc-title { -webkit-text-fill-color: #111827 !important; color: #111827 !important; }
+        .wp-section h2, .wp-section h3, .mini-card h4, .stat-val { color: #111827 !important; }
+        .wp-section p, .wp-section li, td, .mini-card p { color: #374151 !important; }
+        .formula-card { background: #F9FAFB !important; color: #111827 !important; border-color: #D1D5DB !important; }
+        .footer { background: #FFFFFF !important; border-top: 1px solid #D1D5DB !important; }
+        .footer-copy, .footer-links a, .footer-description { color: #374151 !important; }
       }
     </style>
   </head>
   <body>
+    <div class="reading-progress" id="reading-progress"></div>
+
     <div class="page-shell">
-      <nav class="nav-bar">
+      <nav class="nav-bar" aria-label="Main navigation">
         <a href="/" class="nav-brand">
           <img src="/public/assets/logo-vrox.png" alt="VROX Network Logo" />
           <span>VROX Network</span>
@@ -358,211 +687,632 @@
           <a href="/" class="nav-link">Home</a>
           <a href="/whitepaper/" class="nav-link active">Whitepaper</a>
           <a href="/knowledge-hub/" class="nav-link">Learn</a>
-          <a href="/download/" class="nav-link">Download</a>
           <a href="/support/" class="nav-link">Support</a>
+          <a href="/download/" class="nav-action">Download App</a>
         </div>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
       </nav>
 
-      <main class="document-container">
-        <!-- PAGE 1: TITLE & TOC -->
-        <article class="whitepaper-page" style="position: relative;">
-          <header class="wp-header">
-            <img src="/public/assets/logo-vrox.png" alt="VROX" class="wp-logo" />
-            <h1 class="wp-title">VROX NETWORK</h1>
-            <p class="wp-version">TECHNICAL WHITEPAPER v1.2<br />SOLANA ECOSYSTEM EMPOWERMENT</p>
-          </header>
+      <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+        <a href="/">Home</a>
+        <a href="/whitepaper/">Whitepaper</a>
+        <a href="/knowledge-hub/">Learn</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/download/">Download App</a>
+      </div>
 
-          <div class="toc">
-            <h3>Structure of Content</h3>
-            <div class="toc-links">
-              <a href="#introduction" class="toc-link"><span>01</span> Executive Summary</a>
-              <a href="#problem" class="toc-link"><span>02</span> The Mining Dilemma</a>
-              <a href="#solution" class="toc-link"><span>03</span> Architecture of Vrox</a>
-              <a href="#technology" class="toc-link"><span>04</span> Why Solana Blockchain?</a>
-              <a href="#tokenomics" class="toc-link"><span>05</span> Economy & Allocation</a>
-              <a href="#vesting" class="toc-link"><span>06</span> Team Integrity (Vesting)</a>
-              <a href="#burning" class="toc-link"><span>07</span> Deflationary Protocols</a>
-              <a href="#kyc" class="toc-link"><span>08</span> Security & Data Purge</a>
-              <a href="#roadmap" class="toc-link"><span>09</span> Milestone Roadmap</a>
-              <a href="#legal" class="toc-link"><span>10</span> Regulatory & Risks</a>
+      <main class="doc-wrapper">
+        <header class="doc-hero">
+          <div class="hero-top">
+            <img src="/public/assets/logo-vrox.png" alt="VROX Network Emblem" class="wp-logo" />
+            <div class="doc-badge">OFFICIAL TECHNICAL WHITEPAPER &bull; v2.0 &bull; 12 CHAPTERS</div>
+          </div>
+          <h1 class="doc-title">VROX NETWORK</h1>
+          <p class="doc-lead">
+            <strong>Solana Ecosystem Empowerment &amp; Green Cloud-Mining Virtualization.</strong> Updated December 29, 2026 &mdash; synchronized verbatim with the VROX Network Android application (<code class="inline">com.vryonix</code>), our Terms of Service v2.0, and Privacy Policy v2.0.
+          </p>
+
+          <div class="stats-strip">
+            <div class="stat-tile">
+              <div class="stat-val">20B $VROX</div>
+              <div class="stat-lbl">Fixed Hard Cap</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">60% Pool</div>
+              <div class="stat-lbl">Community Rewards</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">12M + 48M</div>
+              <div class="stat-lbl">Team Cliff &amp; Vesting</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">65,000+ TPS</div>
+              <div class="stat-lbl">Solana Blockchain</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">AES-256</div>
+              <div class="stat-lbl">Verify &amp; Purge KYC</div>
             </div>
           </div>
-          <div class="page-number">01</div>
-        </article>
 
-        <!-- PAGE 2: INTRODUCTION & PROBLEM -->
-        <article class="whitepaper-page" style="position: relative;">
-          <section id="introduction" class="wp-section">
-            <h2>Executive Summary</h2>
-            <div class="wp-content">
-              <p>Vrox Network emerges as a revolutionary decentralized platform built to bridge the gap between complex blockchain technology and everyday mobile users. In an era where digital sovereignty is becoming a necessity, Vrox provides a transparent, secure, and energy-efficient gateway for individuals to participate in the global crypto-economy. Our primary objective is to distribute the $VROX token fairly and broadly, ensuring that the foundation of our network is laid by a diverse and active community of global Pioneers.</p>
-              <p>By utilizing the Solana Blockchain, we deliver a high-speed, low-cost experience that traditional mobile mining apps fail to provide. Vrox Network is not merely a utility; it is a movement towards financial inclusion and decentralized empowerment.</p>
-            </div>
-          </section>
+          <div class="cross-nav" aria-label="Governance documents">
+            <a href="/whitepaper/" class="cross-pill current">Official Whitepaper v2.0</a>
+            <a href="/privacy-policy/" class="cross-pill">Privacy Policy v2.0</a>
+            <a href="/terms/" class="cross-pill">Terms of Service v2.0</a>
+            <a href="/support/" class="cross-pill">Support Center</a>
+            <button type="button" class="cross-pill print-btn" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </header>
 
-          <section id="problem" class="wp-section">
-            <h2>The Mining Dilemma</h2>
-            <div class="wp-content">
-              <p>The original promise of cryptocurrency was decentralization—giving power back to the people. However, traditional mining (Proof-of-Work) has become an elitist industry. The barriers to entry are now insurmountable for the average person due to:</p>
-              <ul class="wp-list">
-                <li><strong>Industrial Monopolization:</strong> Giant server farms control the majority of hashrate, leaving individual miners with zero profitability.</li>
-                <li><strong>Hardware Obsolescence:</strong> The requirement for expensive, specialized ASICs that become outdated within months creates massive financial risk.</li>
-                <li><strong>Environmental Hostility:</strong> The enormous carbon footprint of traditional mining is unsustainable and faces increasing regulatory scrutiny globally.</li>
-                <li><strong>Technical Complexity:</strong> Managing wallets, nodes, and cooling systems requires expertise that excludes 99% of the world's population.</li>
-              </ul>
-              <p>Vrox Network identifies these failures as the primary bottleneck for mass Web3 adoption. We believe that a true decentralized network should be accessible via a tool that almost every human already owns: the smartphone.</p>
-            </div>
-          </section>
-          <div class="page-number">02</div>
-        </article>
+        <details class="toc-mobile">
+          <summary>Structure of Content (12 Chapters)</summary>
+          <ul class="toc-list">
+            <li><a href="#ch01"><span class="num">01</span> Executive Summary &amp; Vision</a></li>
+            <li><a href="#ch02"><span class="num">02</span> The Mining Dilemma &amp; Access Gap</a></li>
+            <li><a href="#ch03"><span class="num">03</span> Cloud-Mining Architecture &amp; Engine</a></li>
+            <li><a href="#ch04"><span class="num">04</span> Utility Ecosystem &amp; Revenue Flywheel</a></li>
+            <li><a href="#ch05"><span class="num">05</span> Why Solana Blockchain?</a></li>
+            <li><a href="#ch06"><span class="num">06</span> Tokenomics &amp; Strategic Allocation</a></li>
+            <li><a href="#ch07"><span class="num">07</span> Team Integrity &amp; Vesting Protocol</a></li>
+            <li><a href="#ch08"><span class="num">08</span> Hyper-Deflationary Burn Mechanics</a></li>
+            <li><a href="#ch09"><span class="num">09</span> Anti-Sybil, KYC &amp; Verify &amp; Purge</a></li>
+            <li><a href="#ch10"><span class="num">10</span> Pre-Mainnet to Mainnet Migration</a></li>
+            <li><a href="#ch11"><span class="num">11</span> Milestone-Driven Roadmap</a></li>
+            <li><a href="#ch12"><span class="num">12</span> Legal Governance, Risks &amp; Channels</a></li>
+          </ul>
+        </details>
 
-        <!-- PAGE 3: THE VROX SOLUTION & SOLANA -->
-        <article class="whitepaper-page" style="position: relative;">
-          <section id="solution" class="wp-section">
-            <h2>Architecture of Vrox</h2>
-            <div class="wp-content">
-              <p>The Vrox Solution is built on <strong>Proprietary Cloud-Mining Virtualization</strong>. Instead of utilizing the physical hardware of a mobile device (which would drain battery and damage components), Vrox Pioneers signal their presence on the network via our secure cloud infrastructure. This allows for a 100% "Green Mining" experience.</p>
-              <div class="highlight-box">
-                <p style="margin: 0; font-weight: 600; color: #00D9C0;">"We have decoupled the mining incentive from hardware capability, shifting the focus to community participation and consistency."</p>
+        <div class="doc-grid">
+          <aside class="toc-sidebar" aria-label="Whitepaper chapters">
+            <p class="toc-heading">Structure of Content</p>
+            <ul class="toc-list" id="sidebar-toc">
+              <li><a href="#ch01"><span class="num">01</span> Executive Summary &amp; Vision</a></li>
+              <li><a href="#ch02"><span class="num">02</span> The Mining Dilemma &amp; Access Gap</a></li>
+              <li><a href="#ch03"><span class="num">03</span> Cloud-Mining Architecture &amp; Engine</a></li>
+              <li><a href="#ch04"><span class="num">04</span> Utility Ecosystem &amp; Revenue Flywheel</a></li>
+              <li><a href="#ch05"><span class="num">05</span> Why Solana Blockchain?</a></li>
+              <li><a href="#ch06"><span class="num">06</span> Tokenomics &amp; Strategic Allocation</a></li>
+              <li><a href="#ch07"><span class="num">07</span> Team Integrity &amp; Vesting Protocol</a></li>
+              <li><a href="#ch08"><span class="num">08</span> Hyper-Deflationary Burn Mechanics</a></li>
+              <li><a href="#ch09"><span class="num">09</span> Anti-Sybil, KYC &amp; Verify &amp; Purge</a></li>
+              <li><a href="#ch10"><span class="num">10</span> Pre-Mainnet to Mainnet Migration</a></li>
+              <li><a href="#ch11"><span class="num">11</span> Milestone-Driven Roadmap</a></li>
+              <li><a href="#ch12"><span class="num">12</span> Legal Governance, Risks &amp; Channels</a></li>
+            </ul>
+          </aside>
+
+          <div class="doc-body">
+            <!-- CHAPTER 01 -->
+            <section id="ch01" class="wp-section">
+              <span class="section-kicker">Chapter 01</span>
+              <h2>Executive Summary &amp; Vision</h2>
+              <p>
+                <strong>VROX Network</strong> is a community-first Web3 platform engineered to bridge the gap between complex decentralized infrastructure and everyday smartphone users worldwide. As digital ownership becomes central to the global economy, VROX delivers a transparent, mobile-native, and energy-efficient gateway allowing individuals to learn, engage, and build community stake without specialized mining rigs or capital-intensive private sales.
+              </p>
+              <p>
+                Anchored on the high-performance <strong>Solana Blockchain (SPL Token Standard)</strong> and supported by enterprise-grade Supabase cloud architecture, VROX combines zero-battery cloud-mining virtualization, verified anti-Sybil Pioneer onboarding, a utility-rich mobile ecosystem, strict anti-dumping team vesting, and multi-layered deflationary burn covenants. Our mission is straightforward: distribute the fixed <strong>20,000,000,000 $VROX</strong> supply broadly to real, verified human Pioneers rather than whales or venture monopolies.
+              </p>
+              <div class="callout callout-teal">
+                <span class="callout-title">Whitepaper v2.0 Upgrade Summary</span>
+                <p style="margin:0;">
+                  Version 2.0 expands the original v1.2 edition from 10 to 12 chapters, aligns the complete <strong>5-pool 100% tokenomics matrix</strong> (restoring explicit 15% Team disclosure inside the allocation table), documents our live server-authoritative UTC reward engine, introduces the Utility &amp; Revenue Flywheel, details our 4-stage Mainnet migration path, and harmonizes legal governance directly with our <strong>Terms of Service v2.0</strong> and <strong>Privacy Policy v2.0</strong>.
+                </p>
               </div>
-              <p>This virtualization ensures that rewards are distributed based on time and engagement rather than who has the most expensive computer. This is the ultimate form of democratic distribution.</p>
-            </div>
-          </section>
+            </section>
 
-          <section id="technology" class="wp-section">
-            <h2>Why Solana Blockchain?</h2>
-            <div class="wp-content">
-              <p>For a project with a target of millions of users, choosing the right blockchain is critical. Vrox Network has selected the <strong>Solana Blockchain</strong> for several technical advantages:</p>
-              <ul class="wp-list">
-                <li><strong>Proof of History (PoH):</strong> Solana's unique PoH mechanism allows the network to process transactions with sub-second finality, providing the "instant" feel necessary for mobile apps.</li>
-                <li><strong>Extreme Throughput:</strong> With 65,000+ TPS capability, Solana can handle our entire global community's withdrawal requests and on-chain interactions without congestion.</li>
-                <li><strong>Zero-Fee Philosophy:</strong> Transaction fees on Solana are negligible. This allows Vrox Network to cover the transaction costs for its users, enabling seamless withdrawals to any Solana address.</li>
-                <li><strong>Ecosystem Maturation:</strong> Solana hosts the most vibrant DEXs (Raydium, Jupiter) and mobile-first initiatives, making it the perfect home for $VROX.</li>
+            <!-- CHAPTER 02 -->
+            <section id="ch02" class="wp-section">
+              <span class="section-kicker">Chapter 02</span>
+              <h2>The Mining Dilemma &amp; Web3 Access Gap</h2>
+              <p>
+                Bitcoin pioneered decentralized digital scarcity, yet conventional Proof-of-Work (PoW) mining has evolved into an industrialized sector dominated by institutional server farms. Everyday individuals face four compounding barriers to entry:
+              </p>
+              <ul>
+                <li><strong>Industrial Monopolization:</strong> Capital-heavy ASIC facilities dominate global hashrate, pricing out ordinary participants before they begin.</li>
+                <li><strong>Hardware Obsolescence:</strong> Specialized mining chips rapidly depreciate, turning hardware ownership into a high-risk capital expenditure rather than inclusive access.</li>
+                <li><strong>Environmental Hostility:</strong> Extreme electricity consumption and thermal waste conflict with global sustainability initiatives and mobile-first efficiency.</li>
+                <li><strong>Technical Complexity:</strong> Managing command-line nodes, cooling rigs, RPC configurations, and seed-phrase custody intimidates the vast majority of global smartphone users.</li>
               </ul>
-            </div>
-          </section>
-          <div class="page-number">03</div>
-        </article>
+              <p>
+                At the same time, many token launches exclude retail participants through insider pre-sales and short vesting schedules. VROX Network solves both sides of the access gap simultaneously: <strong>fair smartphone-based distribution with zero private VC round access to the Community Pool</strong>, paired with an accessible educational hub built directly into the app.
+              </p>
+            </section>
 
-        <!-- PAGE 4: TOKENOMICS & VESTING (LONG) -->
-        <article class="whitepaper-page" style="position: relative;">
-          <section id="tokenomics" class="wp-section">
-            <h2>Economy & Allocation</h2>
-            <div class="wp-content">
-              <p>The $VROX economy is engineered for long-term scarcity and value retention. We have strategically reduced the supply to create a premium asset class within the Solana ecosystem.</p>
-              <div class="highlight-box">
-                <h3 style="margin: 0; color: #FFFFFF;">Fixed Total Supply: 20,000,000,000 $VROX</h3>
+            <!-- CHAPTER 03 -->
+            <section id="ch03" class="wp-section">
+              <span class="section-kicker">Chapter 03</span>
+              <h2>Cloud-Mining Architecture &amp; Reward Engine</h2>
+              <p>
+                Instead of executing destructive Proof-of-Work hashing on device hardware, VROX utilizes <strong>Proprietary Cloud-Mining Virtualization</strong> (&ldquo;100% Green Mining&rdquo;). Pioneers confirm active participation once every 24 hours with a single tap; zero local CPU, GPU, or battery mining occurs.
+              </p>
+              <div class="callout callout-teal">
+                <span class="callout-title">Core Design Principle</span>
+                <p style="margin:0; color:#FFFFFF; font-weight:600;">
+                  &ldquo;We have decoupled network participation from expensive hardware ownership, aligning distribution around consistency, verified humanity, and genuine community contribution.&rdquo;
+                </p>
               </div>
-              <h3>Strategic Distribution:</h3>
-              <ul class="wp-list">
-                <li><strong>60% Community Rewards (12 Billion):</strong> The largest portion, reserved entirely for Pioneers. This includes cloud mining rewards, referral bonuses, and mini-game incentives. No private sale or VC round has access to this pool.</li>
-                <li><strong>15% Ecosystem Growth (3 Billion):</strong> Reserved for app development, cloud infrastructure scaling, withdrawal gas-fee coverage, and ongoing community features.</li>
-                <li><strong>5% Liquidity Management (1 Billion):</strong> Locked for providing depth on Solana DEXs and CEXs, ensuring users can trade with minimal slippage.</li>
-                <li><strong>5% Marketing & Outreach (1 Billion):</strong> Funding for global ambassador programs and strategic Solana-ecosystem partnerships.</li>
-              </ul>
-            </div>
-          </section>
 
-          <section id="vesting" class="wp-section">
-            <h2>Team Integrity & Vesting Protocols</h2>
-            <div class="wp-content">
-              <p>To ensure the highest level of trust and to prevent any "Market Manipulation" or "Team Dumping," the <strong>15% Team & Advisor Allocation (3 Billion)</strong> is subject to the most rigorous vesting schedule in the industry:</p>
-              <ul class="wp-list">
-                <li><strong>12-Month Cliff:</strong> The team receives 0 tokens for the first year post-launch. This ensures that the team remains focused on development and ecosystem growth before realizing any financial benefit.</li>
-                <li><strong>4-Year Linear Vesting:</strong> Post-cliff, tokens are released gradually over 48 months. This prevents a large supply shock and aligns the team's long-term interests with the token's price stability.</li>
-              </ul>
-              <div class="highlight-box">
-                <p style="margin: 0; color: #EF5350; font-weight: 700;">"Our vesting protocol is designed to protect the community. The team cannot sell their tokens to suppress the price during the critical early stages of the project."</p>
+              <h3>3.1 Server-Authoritative UTC Processing</h3>
+              <p>
+                Every session start, sync, boost activation, and finalization executes inside our isolated Supabase <code class="inline">mining-processor</code> Edge Function running under privileged server credentials. All accruals rely exclusively on synchronized <strong>UTC server timestamps</strong> and <strong>optimistic concurrency guards</strong> (<code class="inline">last_start_time</code> / <code class="inline">last_sync_time</code> checks), eliminating client-side clock spoofing, memory editing, and duplicate reward race conditions.
+              </p>
+
+              <h3>3.2 Live Reward Rate Formula</h3>
+              <div class="formula-card">
+                <strong>baseRate</strong> = global network base rate from <code class="inline">admin_stats</code> (dynamically scaled by milestones)<br />
+                <strong>referralBonus</strong> = activeReferredCount &times; 0.25 &times; baseRate &nbsp;<em>(+25% per active referral, non-compounding)</em><br />
+                <strong>boostBonus</strong> = 0.10 &times; baseRate &nbsp;<em>(when optional 1-hour boost window is active; stackable)</em><br />
+                <strong>hourlyRate</strong> = baseRate + referralBonus + (boostActive ? boostBonus : 0)<br />
+                <strong>sessionWindow</strong> = 24 hours (86,400 seconds) per tap &bull; Auto-finalized on server expiry
               </div>
-            </div>
-          </section>
-          <div class="page-number">04</div>
-        </article>
 
-        <!-- PAGE 5: BURNING & KYC (SECURITY FOCUS) -->
-        <article class="whitepaper-page" style="position: relative;">
-          <section id="burning" class="wp-section">
-            <h2>Deflationary Protocols</h2>
-            <div class="wp-content">
-              <p>Vrox Network employs a <strong>Hyper-Deflationary Mechanism</strong> to drive value to our holders. Unlike traditional coins that increase supply, $VROX is designed to shrink:</p>
-              <ul class="wp-list">
-                <li><strong>The 60% Mined Threshold Burn:</strong> We only intend to launch when our Pioneers have mined a significant portion of the community supply. Any portion of the 12 Billion community tokens that remains unmined at the time of TGE will be <strong>Immediately and Permanently Burned</strong>.</li>
-                <li><strong>Periodic Buy-back & Burn:</strong> A dedicated portion of ecosystem and in-app ad revenue is allocated to periodically buy back $VROX from the open market and permanently burn it, supporting long-term scarcity.</li>
-                <li><strong>Fixed Supply & Revoked Authorities:</strong> $VROX is deployed as a standard Solana SPL token with a hard-capped supply and revoked mint authority—meaning no additional tokens can ever be created.</li>
+              <h3>3.3 Early Bird Recognition &amp; Balance Separation</h3>
+              <ul>
+                <li><strong>Early Bird Status:</strong> The first <strong>10,000 qualifying Pioneers</strong> receive the permanent Early Bird Adopter badge, recognizing foundational network contributors.</li>
+                <li><strong>Unverified vs. Transferable Balances:</strong> Referral bonuses tied to invited accounts remain contingent/unverified until those invited Pioneers independently pass mandatory KYC verification. Rewards generated by fake, banned, or unverified referral accounts are automatically excluded or clawed back prior to Phase 4 Mainnet migration.</li>
               </ul>
-            </div>
-          </section>
+            </section>
 
-          <section id="kyc" class="wp-section">
-            <h2>Pioneer Verification & Data Security</h2>
-            <div class="wp-content">
-              <p>To maintain a fair, bot-free ecosystem, <strong>Pioneer Verification (KYC) & Anti-Bot Screening</strong> is required before any mainnet withdrawal. We follow a strict "Privacy-First" approach to protecting user data:</p>
-              <h3>Supabase Enterprise Security</h3>
-              <p>Our infrastructure runs on <strong>Supabase</strong> with <strong>AES-256 encryption</strong> at rest and SSL/TLS encryption in transit, keeping account records, mining balances, and verification data protected at every step.</p>
-              <h3>The "Verify & Purge" Commitment</h3>
-              <ul class="wp-list">
-                <li><strong>Anti-Bot & Fair-Use Screening:</strong> Automated activity checks and Pioneer verification protect the community pool from fake accounts, emulators, and farming bots.</li>
-                <li><strong>Minimal Data Retention:</strong> If any verification documents or identity checks are required during Pioneer verification, <strong>sensitive copies are automatically purged</strong> once verification is complete.</li>
-                <li><strong>Zero Data Selling:</strong> Vrox Network will never sell, rent, or trade your personal data. We only collect what is strictly necessary for account security and fair distribution.</li>
+            <!-- CHAPTER 04 -->
+            <section id="ch04" class="wp-section">
+              <span class="section-kicker">Chapter 04</span>
+              <h2>The VROX Utility Ecosystem &amp; Sustainable Revenue Flywheel</h2>
+              <p>
+                Long-term network resilience demands more than a passive timer button. VROX Network embeds a multi-layered engagement, learning, and community ecosystem inside <code class="inline">com.vryonix</code>, accessible in <strong>15+ languages</strong> to serve global Pioneers natively:
+              </p>
+
+              <div class="feature-cards">
+                <div class="mini-card">
+                  <h4>Arcade Mini-Games &amp; Lucky Wheel</h4>
+                  <p>Interactive skill games (<em>Vrox Miner, Dino Runner, Space Strike, Arrow Shooter, Coin Slicer</em>) plus daily Lucky Wheel spins and milestone Quests driving organic daily retention.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Web3 Knowledge Hub (20+ Guides)</h4>
+                  <p>Structured educational guides covering DeFi, Staking, Restaking, Cold Wallets, Smart Contracts, Tokenomics, Security, DePIN &amp; AI, and P2P safety.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Live Market Index &amp; News</h4>
+                  <p>Read-only CoinGecko and Binance public market feeds paired with curated crypto news so Pioneers stay informed inside one unified dashboard.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>VROX AI Assistant</h4>
+                  <p>In-app guidance surface highlighting live mining status, boost timers, daily quests, and top available survey/reward opportunities without leaking private data.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Moderated Community Chat</h4>
+                  <p>Real-time Pioneer chat with optional image sharing, role/Early Bird badges, country indicators, and anti-scam moderation rules.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Leaderboards &amp; USDT Campaigns</h4>
+                  <p>Global and Country leaderboards plus periodic <strong>Referral Elite</strong> campaigns rewarding top verified community builders with real promotional USDT prize pools.</p>
+                </div>
+              </div>
+
+              <h3>4.1 Sustainable Zero-Fee Revenue Flywheel</h3>
+              <p>
+                Rather than selling tokens to cover server bills or charging Pioneers withdrawal fees, VROX operates a transparent, opt-in monetization flywheel powered by <strong>Google AdMob</strong> (with Meta Audience Network mediation) and voluntary <strong>CPX Research</strong> market research surveys. Generated ecosystem revenue cycles back into: (1) cloud infrastructure and security audits, (2) ongoing product development and community campaigns, (3) sponsoring Solana withdrawal transaction fees, and (4) funding periodic open-market <strong>$VROX Buy-Back &amp; Burn</strong> initiatives post-TGE.
+              </p>
+            </section>
+
+            <!-- CHAPTER 05 -->
+            <section id="ch05" class="wp-section">
+              <span class="section-kicker">Chapter 05</span>
+              <h2>Why Solana Blockchain?</h2>
+              <p>
+                Distributing tokens to hundreds of thousands&mdash;and ultimately millions&mdash;of mobile Pioneers requires Layer-1 settlement infrastructure built for high concurrency and negligible transaction fees. VROX Network selected the <strong>Solana Blockchain</strong> for four decisive technical advantages:
+              </p>
+              <ul>
+                <li><strong>Proof of History (PoH) &amp; Sub-Second Finality:</strong> Solana&rsquo;s cryptographic clock coordinates validator ordering for rapid finality, delivering the instant confirmation experience mobile users expect.</li>
+                <li><strong>Massive Throughput (65,000+ TPS Capability):</strong> Built to scale alongside global withdrawal waves, DEX swaps, and community utility transactions without crippling network bottlenecks.</li>
+                <li><strong>Near-Zero Transaction Fees:</strong> Fractions-of-a-cent SPL transfer costs enable VROX Network to sponsor gas-free withdrawals from our Ecosystem reserve for eligible verified Pioneers.</li>
+                <li><strong>Hard-Capped SPL Standard &amp; Ecosystem Depth:</strong> $VROX deploys as a standard Solana SPL token with <strong>permanently revoked mint authority</strong> (preventing any future inflation) and integrates natively with leading Solana infrastructure including <strong>Raydium, Jupiter, and Phantom Wallet</strong>.</li>
               </ul>
-            </div>
-          </section>
-          <div class="page-number">05</div>
-        </article>
+            </section>
 
-        <!-- PAGE 6: ROADMAP & LEGAL -->
-        <article class="whitepaper-page" style="position: relative;">
-          <section id="roadmap" class="wp-section">
-            <h2>Milestone Roadmap</h2>
-            <div class="wp-content">
-              <p>Our roadmap is defined by <strong>Community Success</strong> rather than calendar dates. This ensures a healthy launch when the network is truly ready.</p>
+            <!-- CHAPTER 06 -->
+            <section id="ch06" class="wp-section">
+              <span class="section-kicker">Chapter 06</span>
+              <h2>Tokenomics &amp; Strategic Allocation</h2>
+              <p>
+                The $VROX economy is engineered around strict supply finality, community ownership, and zero insider dilution. Total supply is permanently hard-capped at <strong>20,000,000,000 $VROX (20 Billion)</strong> across five transparent pools totaling exactly <strong>100%</strong>:
+              </p>
 
-              <h3>Phase 1: Foundation & Community (Active)</h3>
-              <p>Official App Launch on Play Store, Cloud Mining Infrastructure Activation, Global Community Onboarding, and reaching 50,000+ Active Pioneers.</p>
+              <div class="alloc-bar" aria-label="Visual allocation bar: 60% Community, 15% Team, 15% Ecosystem, 5% Liquidity, 5% Marketing">
+                <div class="alloc-seg-comm" title="Community & Mining Rewards: 60%"></div>
+                <div class="alloc-seg-team" title="Team & Advisors: 15%"></div>
+                <div class="alloc-seg-eco" title="Ecosystem & Development: 15%"></div>
+                <div class="alloc-seg-liq" title="Liquidity & Exchanges: 5%"></div>
+                <div class="alloc-seg-mkt" title="Marketing & Partnerships: 5%"></div>
+              </div>
 
-              <h3>Phase 2: Growth & Utility</h3>
-              <p>Community Quests, Leaderboards & Referral Campaigns, Ecosystem Reward Expansion & Mini-Games, Global Community Marketing Push, and reaching 200,000+ Active Pioneers.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Allocation Pool</th>
+                      <th>Share</th>
+                      <th>Token Amount ($VROX)</th>
+                      <th>Vesting / Release Schedule</th>
+                      <th>Core Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="dot-swatch" style="background:#C084FC;"></span><strong>Community &amp; Mining Rewards</strong></td>
+                      <td><strong>60%</strong></td>
+                      <td>12,000,000,000</td>
+                      <td>Earned via cloud mining, referrals, quests, mini-games &amp; airdrops; unmined remainder <strong>burned at TGE</strong></td>
+                      <td>Broad Pioneer ownership; zero private/VC sale access</td>
+                    </tr>
+                    <tr>
+                      <td><span class="dot-swatch" style="background:#38BDF8;"></span><strong>Team &amp; Advisors</strong></td>
+                      <td><strong>15%</strong></td>
+                      <td>3,000,000,000</td>
+                      <td><strong>12-Month Cliff + 48-Month Linear Vesting</strong> (0% Year 1)</td>
+                      <td>Long-term core alignment &amp; anti-dumping protection</td>
+                    </tr>
+                    <tr>
+                      <td><span class="dot-swatch" style="background:#2DD4BF;"></span><strong>Ecosystem &amp; Development</strong></td>
+                      <td><strong>15%</strong></td>
+                      <td>3,000,000,000</td>
+                      <td>Milestone-governed operational reserve</td>
+                      <td>App engineering, cloud scaling, audits &amp; withdrawal gas sponsorship</td>
+                    </tr>
+                    <tr>
+                      <td><span class="dot-swatch" style="background:#FBBF24;"></span><strong>Liquidity &amp; Exchanges</strong></td>
+                      <td><strong>5%</strong></td>
+                      <td>1,000,000,000</td>
+                      <td>Locked/deployed for TGE market depth</td>
+                      <td>Solana DEX pools (Raydium / Jupiter) &amp; CEX liquidity</td>
+                    </tr>
+                    <tr>
+                      <td><span class="dot-swatch" style="background:#FB7185;"></span><strong>Marketing &amp; Partnerships</strong></td>
+                      <td><strong>5%</strong></td>
+                      <td>1,000,000,000</td>
+                      <td>Strategic growth deployment</td>
+                      <td>Global ambassadors, regional outreach &amp; Solana alliances</td>
+                    </tr>
+                    <tr>
+                      <td><strong>TOTAL FIXED SUPPLY</strong></td>
+                      <td><strong>100%</strong></td>
+                      <td><strong>20,000,000,000</strong></td>
+                      <td><strong>Mint Authority Revoked</strong></td>
+                      <td><strong>Zero Inflation &bull; Hard Cap</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
 
-              <h3>Phase 3: Pre-Launch & Verification</h3>
-              <p><strong>$VROX SPL Token Deployment on Solana</strong>, Withdrawal System Testing & Solana Address Binding, <strong>Pioneer Verification (KYC) & Anti-Bot Cleanup</strong>, and Global Marketing & Community Partnerships.</p>
+            <!-- CHAPTER 07 -->
+            <section id="ch07" class="wp-section">
+              <span class="section-kicker">Chapter 07</span>
+              <h2>Team Integrity &amp; Anti-Dumping Vesting Protocol</h2>
+              <p>
+                Insider supply shocks destroy early community trust across Web3. To align VROX Network&rsquo;s founders, engineers, and advisors strictly with long-term ecosystem success, the entire <strong>15% Team &amp; Advisor Allocation (3,000,000,000 $VROX)</strong> is governed by a rigorous vesting commitment designed for transparent on-chain verifiability:
+              </p>
+              <ul>
+                <li><strong>12-Month Absolute Cliff (Months 1&ndash;12):</strong> The team receives <strong>0% (0 $VROX)</strong> for the entire first year following Solana Mainnet TGE. No early unlocks, no OTC liquidations, and no premature selling pressure.</li>
+                <li><strong>48-Month Linear Vesting (Months 13&ndash;60):</strong> Following the cliff, team allocations unlock linearly at approximately <strong>2.083% of the Team pool per month</strong> (~62,500,000 $VROX/month) over four full years, ensuring predictable, transparent release dynamics.</li>
+                <li><strong>Total Alignment Window:</strong> Full unlocking requires <strong>5 full years (60 months)</strong> post-TGE, ensuring team incentives are bound directly to sustained utility, adoption, and trust.</li>
+              </ul>
+              <div class="callout callout-red">
+                <span class="callout-title">Community Protection Covenant</span>
+                <p style="margin:0; color:#FFFFFF; font-weight:600;">
+                  &ldquo;Our vesting architecture guarantees that core contributors cannot extract early liquidity at the expense of Pioneers during the network&rsquo;s critical growth years.&rdquo;
+                </p>
+              </div>
+            </section>
 
-              <h3>Phase 4: TGE & Mainnet Launch</h3>
-              <p>Solana Mainnet Launch & TGE, DEX Liquidity Launch (Raydium / Jupiter) & Exchange Applications, <strong>Massive Burn of All Unmined Supply</strong>, and Gas-Free Withdrawals to Any External Solana Address.</p>
-            </div>
-          </section>
+            <!-- CHAPTER 08 -->
+            <section id="ch08" class="wp-section">
+              <span class="section-kicker">Chapter 08</span>
+              <h2>Hyper-Deflationary &amp; Burn Mechanics</h2>
+              <p>
+                Unlike inflationary models that steadily dilute early holders, $VROX is designed exclusively to <strong>shrink from its fixed 20 Billion ceiling</strong> through four permanent supply-contraction mechanisms:
+              </p>
+              <ul>
+                <li><strong>Phase 4 Unmined Community Pool Burn:</strong> Every single token out of the 12,000,000,000 $VROX Community Pool that has not been legitimately mined and verified by Phase 4 TGE will be <strong>immediately and permanently burned</strong> on-chain.</li>
+                <li><strong>Forfeited Sybil, Bot &amp; Failed-KYC Burn:</strong> Balances confiscated from multi-account farms, emulators, scripted bots, or accounts failing mandatory KYC are permanently excluded from migration rather than recycled to insiders.</li>
+                <li><strong>Periodic Revenue Buy-Back &amp; Burn:</strong> A dedicated portion of sustainable ecosystem and advertising revenues is allocated post-TGE to periodically acquire $VROX from the open market and execute verifiable permanent burn transactions.</li>
+                <li><strong>Revoked Mint Authority (Zero Inflation):</strong> Upon SPL token deployment, the Solana mint authority is permanently revoked&mdash;mathematically guaranteeing that <strong>zero new $VROX tokens can ever be minted</strong>.</li>
+              </ul>
+            </section>
 
-          <section id="legal" class="wp-section">
-            <h2>Regulatory & Risks</h2>
-            <div class="wp-content" style="font-size: 0.95rem; color: #9B9B9B;">
-              <p>Participating in the Vrox Network involves risks inherent to the cryptocurrency industry. The $VROX token currently functions as a loyalty and community reward within a pre-mainnet environment. It does not possess any guaranteed financial value until the completion of the Token Generation Event (TGE) and subsequent exchange listings.</p>
-              <p>Vrox Network complies with all applicable local and international laws. Users are responsible for their own tax obligations and local legal compliance. Our commitment to Pioneer verification and anti-fraud compliance is part of our strategy to build a long-term, trusted community in the Solana ecosystem.</p>
-            </div>
-          </section>
+            <!-- CHAPTER 09 -->
+            <section id="ch09" class="wp-section">
+              <span class="section-kicker">Chapter 09</span>
+              <h2>Anti-Sybil Defense, Mandatory KYC &amp; &ldquo;Verify &amp; Purge&rdquo; Privacy</h2>
+              <p>
+                Fair distribution collapses if automated bots or single actors can claim thousands of accounts. VROX Network enforces a layered security architecture anchored by our <strong>&ldquo;One Pioneer, One Account&rdquo;</strong> policy:
+              </p>
+              <ul>
+                <li><strong>Device &amp; Backend Integrity:</strong> Local tamper/root/emulator detection (<code class="inline">SecurityUtils</code>), server-authoritative UTC mining calculations, Play Install Referrer validation, and automated anomaly audits deter farming at the source.</li>
+                <li><strong>Supabase Enterprise Security:</strong> All backend databases and storage run on Supabase with <strong>AES-256 encryption at rest</strong>, <strong>TLS 1.2+/HTTPS encryption in transit</strong>, JWT authentication, and strict PostgreSQL Row-Level Security (RLS).</li>
+                <li><strong>Google UMP Consent Compliance:</strong> Certified privacy consent management for EEA, UK, Swiss, and US State Pioneers accessible anytime via <em>Settings &rarr; Ad Privacy &amp; Consent</em>.</li>
+                <li><strong>Mandatory KYC &amp; &ldquo;Verify &amp; Purge&rdquo;:</strong> Prior to Phase 4 withdrawal, accredited verification confirms real human uniqueness (18+) and sanctions compliance. Immediately upon verification completion, <strong>raw ID images and liveness artifacts are automatically and permanently purged</strong>&mdash;leaving only a Verified flag, non-reversible uniqueness hash, and bound Solana address.</li>
+                <li><strong>Zero Data Selling &amp; Atomic Account Deletion:</strong> VROX never sells personal data to brokers. Pioneers may execute instant, permanent self-service account deletion anytime via <em>Settings &rarr; Delete Account</em>. Full details are codified in our <a href="/privacy-policy/">Privacy Policy v2.0</a>.</li>
+              </ul>
+            </section>
 
-          <footer style="text-align: center; margin-top: 60px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #00D9C0;">
-            © 2026 VROX NETWORK GLOBAL • DECENTRALIZED FUTURE
-          </footer>
-          <div class="page-number">06</div>
-        </article>
+            <!-- CHAPTER 10 -->
+            <section id="ch10" class="wp-section">
+              <span class="section-kicker">Chapter 10</span>
+              <h2>Pre-Mainnet to Solana Mainnet Migration Architecture</h2>
+              <p>
+                Transitioning millions of off-chain ledger entries cleanly onto Solana Mainnet demands disciplined, staged execution. Rather than rushing an unaudited launch, VROX follows a four-stage migration pipeline:
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Stage</th>
+                      <th>Network State</th>
+                      <th>Core Technical Milestones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Stage 1</strong></td>
+                      <td>Pre-Mainnet Distribution <span class="badge-active">ACTIVE</span></td>
+                      <td>Global cloud mining in off-chain Supabase ledger; quests, mini-games, Lucky Wheel, Referral Elite campaigns, and continuous bot/fraud audits.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Stage 2</strong></td>
+                      <td>SPL Deployment &amp; Wallet Binding</td>
+                      <td>Solana SPL token contract creation, security audit verification, permanent revocation of mint authority, withdrawal queue testing, and Pioneer Solana address binding.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Stage 3</strong></td>
+                      <td>KYC Settlement &amp; Sybil Cleanup</td>
+                      <td>Mandatory Pioneer Verification (&ldquo;Verify &amp; Purge&rdquo;), separation of verified transferable balances from forfeited/unverified referral balances, and snapshot locking.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Stage 4</strong></td>
+                      <td>Open Solana Mainnet &amp; TGE</td>
+                      <td>Immediate verifiable burn of all unmined &amp; forfeited supply, DEX liquidity provisioning (Raydium / Jupiter), CEX applications, and gas-sponsored SPL withdrawals to external Solana wallets.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- CHAPTER 11 -->
+            <section id="ch11" class="wp-section">
+              <span class="section-kicker">Chapter 11</span>
+              <h2>Milestone-Driven Roadmap</h2>
+              <p>
+                Our roadmap is defined by <strong>Community Success &amp; Technical Readiness</strong> rather than arbitrary calendar dates, guaranteeing that Solana Mainnet launches only when security, liquidity, and verified Pioneer density are genuinely ready:
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Focus Area</th>
+                      <th>Key Verified Deliverables</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Phase 1</strong> <span class="badge-active">ACTIVE</span></td>
+                      <td>Foundation &amp; Community</td>
+                      <td>Official App Launch on Play Store &bull; Cloud Mining Infrastructure Activation &bull; Global Community Onboarding &bull; Reaching <strong>50,000+ Active Pioneers</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Phase 2</strong></td>
+                      <td>Growth &amp; Utility</td>
+                      <td>Community Quests, Leaderboards &amp; Referral Campaigns &bull; Ecosystem Reward Expansion &amp; Mini-Games &bull; Global Community Marketing Push &bull; Reaching <strong>200,000+ Active Pioneers</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Phase 3</strong></td>
+                      <td>Pre-Launch &amp; Verification</td>
+                      <td><strong>$VROX SPL Token Deployment on Solana</strong> &bull; Withdrawal System Testing &amp; Solana Address Binding &bull; <strong>Pioneer Verification (KYC) &amp; Anti-Bot Cleanup</strong> &bull; Global Marketing &amp; Community Partnerships</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Phase 4</strong></td>
+                      <td>TGE &amp; Mainnet Launch</td>
+                      <td>Solana Mainnet Launch &amp; TGE &bull; DEX Liquidity Launch (Raydium / Jupiter) &amp; Exchange Applications &bull; <strong>Massive Burn of All Unmined Supply</strong> &bull; Gas-Free Withdrawals to Any External Solana Address</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- CHAPTER 12 -->
+            <section id="ch12" class="wp-section">
+              <span class="section-kicker">Chapter 12</span>
+              <h2>Legal Governance, Risk Disclosures &amp; Official Channels</h2>
+              <p>
+                Participating in the VROX Network ecosystem involves standard considerations associated with decentralized Web3 networks and digital assets. During Phases 1&ndash;3, $VROX operates as an off-chain community reward earned free of charge ahead of the Phase 4 Solana Mainnet Launch and SPL Token Generation Event (TGE). Once $VROX transitions on-chain alongside our Phase 4 DEX liquidity provisioning (Raydium / Jupiter) and exchange applications, its market price is determined transparently by open-market supply and demand rather than being fixed by VROX Network. Nothing in this Whitepaper constitutes financial, investment, legal, or tax advice.
+              </p>
+              <p>
+                Users are solely responsible for compliance with applicable local laws, sanctions rules, and personal tax obligations, and acknowledge the permanent, irreversible immutability of public Solana blockchain transactions once Mainnet withdrawals occur. In the event of any discrepancy between summaries in this Whitepaper and binding legal instruments, our <a href="/terms/">Terms of Service v2.0</a> and <a href="/privacy-policy/">Privacy Policy v2.0</a> strictly govern.
+              </p>
+
+              <div class="callout callout-amber">
+                <span class="callout-title">Official Anti-Scam Warning</span>
+                <p style="margin:0;">
+                  VROX Network has <strong>no private pre-sale</strong>, <strong>no unauthorized token contract live before Phase 3 official announcement</strong>, and will <strong>never</strong> ask for your seed phrase, private key, or Google password. Verify every update exclusively through the official links below.
+                </p>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Resource / Channel</th>
+                      <th>Official Verified Destination</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Privacy Policy v2.0</strong></td>
+                      <td><a href="/privacy-policy/">https://vroxnetwork.com/privacy-policy/</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Terms of Service v2.0</strong></td>
+                      <td><a href="/terms/">https://vroxnetwork.com/terms/</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Official Support Center</strong></td>
+                      <td><a href="/support/">https://vroxnetwork.com/support/</a> &bull; <a href="mailto:support@vroxnetwork.com">support@vroxnetwork.com</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Business &amp; Partnerships</strong></td>
+                      <td><a href="mailto:marketing@vroxnetwork.com">marketing@vroxnetwork.com</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Community Channels</strong></td>
+                      <td><a href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer">Telegram (t.me/Vrox28)</a> &bull; <a href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer">X (@vroxofficial)</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p style="text-align:center; margin-top:28px; font-family:var(--font-mono); font-size:0.78rem; color:var(--teal); letter-spacing:0.08em;">
+                &copy; 2026 VROX NETWORK GLOBAL &bull; WHITEPAPER v2.0 &bull; DECENTRALIZED FUTURE ON SOLANA
+              </p>
+            </section>
+          </div>
+        </div>
       </main>
 
       <footer class="footer">
-        <div class="page-container">
-          <p class="footer-copy">&copy; 2026 VROX Network Global. Empowering the decentralized future on Solana.</p>
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-brand">
+                <img src="/public/assets/logo-vrox.png" alt="VROX Network" />
+                <span>VROX Network</span>
+              </div>
+              <p class="footer-description">Decentralized cloud-mining virtualization platform engineered for global scale on the Solana blockchain.</p>
+              <div class="social-buttons">
+                <a class="social-button" href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                  <img src="/public/assets/icon-telegram.png" alt="Telegram" />
+                </a>
+                <a class="social-button" href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.637 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932L18.901 1.153ZM17.61 20.644h2.039L6.486 3.24H4.298L17.61 20.644Z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="footer-title">Platform</h4>
+              <ul class="footer-links">
+                <li><a href="/#about">About Us</a></li>
+                <li><a href="/whitepaper/">Official Whitepaper</a></li>
+                <li><a href="/knowledge-hub/">Knowledge Hub</a></li>
+                <li><a href="/#roadmap">Roadmap</a></li>
+                <li><a href="/download/">Download App</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-title">Legal</h4>
+              <ul class="footer-links">
+                <li><a href="/privacy-policy/">Privacy Policy v2.0</a></li>
+                <li><a href="/terms/">Terms of Service v2.0</a></li>
+                <li><a href="/app-ads.txt">App-Ads.txt</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-title">Community</h4>
+              <ul class="footer-links">
+                <li><a href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer">Telegram Channel</a></li>
+                <li><a href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                <li><a href="/support/">Support Center</a></li>
+                <li><a href="mailto:support@vroxnetwork.com">support@vroxnetwork.com</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 VROX Network Global. All rights reserved. Empowering the decentralized future on Solana.</p>
+            <p class="footer-copy">Official Whitepaper v2.0 &bull; December 29, 2026</p>
+          </div>
         </div>
       </footer>
     </div>
 
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
     <script>
-      // Smooth scroll for TOC links
-      document.querySelectorAll('.toc-link').forEach(anchor => {
-          anchor.addEventListener('click', function (e) {
-              e.preventDefault();
-              document.querySelector(this.getAttribute('href')).scrollIntoView({
-                  behavior: 'smooth'
-              });
+      (function () {
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const progressBar = document.getElementById('reading-progress');
+        const backToTop = document.getElementById('back-to-top');
+        const tocLinks = Array.from(document.querySelectorAll('#sidebar-toc a'));
+        const sections = tocLinks
+          .map((link) => document.querySelector(link.getAttribute('href')))
+          .filter(Boolean);
+
+        if (mobileToggle && mobileMenu) {
+          mobileToggle.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
           });
-      });
+          mobileMenu.addEventListener('click', (e) => {
+            if (e.target && e.target.matches('a')) {
+              mobileMenu.classList.remove('open');
+              mobileToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        document.querySelectorAll('.toc-mobile a').forEach((link) => {
+          link.addEventListener('click', () => {
+            const details = link.closest('details');
+            if (details) details.open = false;
+          });
+        });
+
+        function updateScrollUI() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) progressBar.style.width = pct + '%';
+          if (backToTop) backToTop.classList.toggle('visible', scrollTop > 400);
+        }
+
+        window.addEventListener('scroll', updateScrollUI, { passive: true });
+        updateScrollUI();
+
+        if (backToTop) {
+          backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if ('IntersectionObserver' in window && sections.length > 0) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((entry) => entry.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+              if (visible.length > 0) {
+                const activeId = '#' + visible[0].target.id;
+                tocLinks.forEach((a) => {
+                  a.classList.toggle('active', a.getAttribute('href') === activeId);
+                });
+              }
+            },
+            { rootMargin: '-100px 0px -65% 0px', threshold: [0, 0.25] }
+          );
+          sections.forEach((sec) => observer.observe(sec));
+          tocLinks[0].classList.add('active');
+        }
+      })();
     </script>
   </body>
 </html>

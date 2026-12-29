@@ -3,18 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy Policy | VROX Network - Data Security & Purge Commitment</title>
-    <meta name="description" content="Read our Privacy Policy. Discover how VROX Network protects Pioneer data using Supabase AES-256 encryption and our strict Verify & Purge document policy.">
-    <link rel="canonical" href="https://vroxnetwork.com/privacy-policy/">
+    <title>Privacy Policy v2.0 | VROX Network — Data Protection, KYC &amp; Verify &amp; Purge</title>
+    <meta name="description" content="Official Privacy Policy v2.0 for VROX Network (com.vryonix and vroxnetwork.com). Learn how we collect, encrypt, protect, and purge Pioneer data, manage GDPR/CCPA rights, Google UMP ad consent, CPX Research surveys, and Verify & Purge KYC." />
+    <link rel="canonical" href="https://vroxnetwork.com/privacy-policy/" />
+    <meta property="og:title" content="Privacy Policy v2.0 | VROX Network" />
+    <meta property="og:description" content="Institutional-grade data protection, AES-256 Supabase encryption, Google UMP consent, and Verify & Purge KYC commitment for VROX Network Pioneers." />
+    <meta property="og:url" content="https://vroxnetwork.com/privacy-policy/" />
+    <meta property="og:type" content="website" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Privacy Policy",
+      "name": "VROX Network Privacy Policy v2.0",
       "url": "https://vroxnetwork.com/privacy-policy/",
-      "description": "Read the Privacy Policy and Data Security terms of VROX Network.",
+      "description": "Comprehensive Privacy Policy, Data Protection Notice, Sub-Processor Disclosure, and Verify & Purge KYC terms for VROX Network.",
+      "datePublished": "2026-08-30",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VROX Network Global",
+        "url": "https://vroxnetwork.com/",
+        "email": "support@vroxnetwork.com"
+      },
       "isPartOf": {
         "@type": "WebSite",
         "name": "VROX Network",
@@ -24,21 +37,36 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="16x16">
-    <link rel="shortcut icon" href="/assets/favicon-search.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-search.png">
+    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/assets/favicon-search.png" sizes="16x16" />
+    <link rel="shortcut icon" href="/assets/favicon-search.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-search.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
     <style>
       :root {
         color-scheme: dark;
-        font-family: 'Inter', system-ui, sans-serif;
-        background: #0B0817;
-        color: #FFFFFF;
-        line-height: 1.6;
+        --bg-deep: #0B0817;
+        --bg-card: rgba(16, 12, 34, 0.72);
+        --bg-card-solid: #100C22;
+        --teal: #00D9C0;
+        --teal-dim: rgba(0, 217, 192, 0.12);
+        --emerald: #4ADE80;
+        --amber: #FBBF24;
+        --amber-dim: rgba(251, 191, 36, 0.1);
+        --red: #FB7185;
+        --red-dim: rgba(251, 113, 133, 0.1);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(0, 217, 192, 0.28);
+        --text-primary: #FFFFFF;
+        --text-body: #D1D5DB;
+        --text-muted: #9CA3AF;
+        --font-display: 'DM Sans', system-ui, sans-serif;
+        --font-sans: 'Inter', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
       }
 
       *, *::before, *::after {
@@ -52,8 +80,10 @@
       body {
         margin: 0;
         min-height: 100vh;
-        background: #0B0817;
-        color: #FFFFFF;
+        background: var(--bg-deep);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.8;
         overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
       }
@@ -67,13 +97,28 @@
         content: '';
         position: fixed;
         inset: 0;
-        background-image: radial-gradient(circle at 20% 10%, rgba(0, 217, 192, 0.15) 0, transparent 20%),
-          radial-gradient(circle at 80% 15%, rgba(74, 222, 128, 0.1) 0, transparent 15%),
-          radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.05) 0, transparent 25%);
-        opacity: 0.8;
+        background-image:
+          radial-gradient(circle at 18% 8%, rgba(0, 217, 192, 0.13) 0, transparent 28%),
+          radial-gradient(circle at 82% 14%, rgba(74, 222, 128, 0.09) 0, transparent 24%),
+          radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.06) 0, transparent 30%);
         pointer-events: none;
+        z-index: 0;
       }
 
+      /* Reading Progress Bar */
+      .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--emerald) 0%, var(--teal) 100%);
+        z-index: 1200;
+        transition: width 0.08s linear;
+        box-shadow: 0 0 12px rgba(0, 217, 192, 0.6);
+      }
+
+      /* Navigation */
       .nav-bar {
         position: fixed;
         inset: 0 0 auto 0;
@@ -84,75 +129,88 @@
         height: 72px;
         padding: 0 24px;
         background: rgba(11, 8, 23, 0.92);
-        border-bottom: 1px solid rgba(255,255,255,0.08);
-        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(14px);
       }
 
       .nav-brand {
         display: inline-flex;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
         text-decoration: none;
       }
 
       .nav-brand img {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
       }
 
       .nav-brand span {
-        font-family: 'DM Sans', sans-serif;
+        font-family: var(--font-display);
         font-size: 18px;
         font-weight: 700;
-        color: #FFFFFF;
+        color: var(--text-primary);
+        letter-spacing: -0.01em;
       }
 
       .nav-links {
         display: none;
         align-items: center;
-        gap: 32px;
+        gap: 28px;
       }
 
       .nav-link {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 500;
-        color: rgba(255,255,255,0.7);
+        color: rgba(255, 255, 255, 0.72);
         text-decoration: none;
         transition: color 0.2s;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.06em;
       }
 
-      .nav-link:hover {
-        color: #00D9C0;
+      .nav-link:hover, .nav-link.active {
+        color: var(--teal);
       }
 
       .nav-action {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 10px 20px;
+        padding: 9px 20px;
         border-radius: 99px;
-        background: linear-gradient(135deg, #4ADE80 0%, #00D9C0 100%);
+        background: linear-gradient(135deg, var(--emerald) 0%, var(--teal) 100%);
         color: #0B0817;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 13px;
+        text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .nav-action:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(0, 217, 192, 0.35);
       }
 
       .mobile-toggle {
         display: inline-flex;
         flex-direction: column;
+        justify-content: center;
         gap: 6px;
-        width: 30px;
+        width: 36px;
+        height: 36px;
         cursor: pointer;
-        border: none;
-        background: none;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 8px;
       }
 
       .mobile-toggle span {
         display: block;
         width: 100%;
-        height: 3px;
+        height: 2px;
         background: #FFFFFF;
         border-radius: 999px;
       }
@@ -167,7 +225,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 32px;
+        gap: 28px;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.25s ease;
@@ -179,120 +237,725 @@
       }
 
       .mobile-menu a {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 1.8rem;
+        font-family: var(--font-display);
+        font-size: 1.65rem;
         font-weight: 700;
         color: #FFFFFF;
         text-decoration: none;
+        transition: color 0.2s;
       }
 
-      .content-section {
-        padding: 160px 24px 100px;
+      .mobile-menu a:hover {
+        color: var(--teal);
+      }
+
+      /* Container & Header */
+      .doc-wrapper {
         position: relative;
-      }
-
-      .content-inner {
-        max-width: 900px;
+        z-index: 1;
+        max-width: 1240px;
         margin: 0 auto;
+        padding: 112px 24px 96px;
       }
 
-      .content-title {
-        font-family: 'DM Sans', sans-serif;
-        font-size: clamp(2.5rem, 6vw, 3.5rem);
-        font-weight: 700;
-        margin: 0 0 16px;
-        letter-spacing: -0.02em;
-      }
-
-      .content-subtitle {
-        color: #00D9C0;
-        font-family: 'JetBrains Mono', monospace;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        font-size: 0.9rem;
-        margin-bottom: 60px;
-      }
-
-      .policy-section {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+      .doc-hero {
+        background: linear-gradient(160deg, rgba(18, 14, 38, 0.9) 0%, rgba(11, 20, 34, 0.85) 100%);
+        border: 1px solid var(--border-strong);
         border-radius: 24px;
-        padding: 40px;
-        margin-bottom: 32px;
-        text-align: left;
+        padding: 44px 40px;
+        margin-bottom: 36px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       }
 
-      .policy-section h3 {
-        color: #00D9C0;
-        font-size: 1.5rem;
-        margin: 0 0 20px;
-        display: flex;
+      .doc-badge {
+        display: inline-flex;
         align-items: center;
-        gap: 15px;
-      }
-
-      .policy-section h3::before {
-        content: '';
-        width: 4px;
-        height: 24px;
-        background: #00D9C0;
-        border-radius: 2px;
-      }
-
-      .policy-content p {
-        color: #D1D5DB;
-        line-height: 1.7;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 99px;
+        background: var(--teal-dim);
+        border: 1px solid rgba(0, 217, 192, 0.35);
+        color: var(--teal);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
         margin-bottom: 20px;
       }
 
-      .policy-content ul {
+      .doc-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 0 0 16px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #CFFAFE 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .doc-lead {
+        font-size: 1.05rem;
+        color: var(--text-body);
+        max-width: 820px;
+        margin: 0 0 28px;
+      }
+
+      .doc-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        padding: 18px 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 24px;
+      }
+
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .meta-label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+      }
+
+      .meta-value {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #FFFFFF;
+      }
+
+      .cross-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .cross-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 15px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-body);
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .cross-pill:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+        background: var(--teal-dim);
+      }
+
+      .cross-pill.current {
+        border-color: rgba(0, 217, 192, 0.55);
+        background: var(--teal-dim);
+        color: var(--teal);
+        font-weight: 600;
+      }
+
+      .cross-pill.print-btn {
+        cursor: pointer;
+        font-family: inherit;
+        margin-left: auto;
+      }
+
+      /* Two-Column Layout */
+      .doc-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .doc-grid {
+          grid-template-columns: 280px minmax(0, 1fr);
+          gap: 36px;
+        }
+      }
+
+      /* Desktop Sticky Sidebar TOC */
+      .toc-sidebar {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        .toc-sidebar {
+          display: block;
+          position: sticky;
+          top: 96px;
+          max-height: calc(100vh - 120px);
+          overflow-y: auto;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 18px;
+          padding: 20px 16px;
+          backdrop-filter: blur(12px);
+        }
+      }
+
+      .toc-sidebar::-webkit-scrollbar {
+        width: 5px;
+      }
+      .toc-sidebar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 99px;
+      }
+
+      .toc-heading {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--teal);
+        margin: 0 0 14px;
+        padding: 0 8px;
+      }
+
+      .toc-list {
         list-style: none;
         padding: 0;
         margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
       }
 
-      .policy-content li {
+      .toc-list a {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        padding: 7px 10px;
+        border-radius: 9px;
+        font-size: 0.81rem;
+        line-height: 1.38;
+        color: var(--text-muted);
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        transition: all 0.18s ease;
+      }
+
+      .toc-list a span.num {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: rgba(0, 217, 192, 0.65);
+        flex-shrink: 0;
+        min-width: 22px;
+      }
+
+      .toc-list a:hover {
+        color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .toc-list a.active {
+        color: #FFFFFF;
+        background: var(--teal-dim);
+        border-left-color: var(--teal);
+        font-weight: 600;
+      }
+
+      /* Mobile Collapsible TOC */
+      .toc-mobile {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin-bottom: 24px;
+        overflow: hidden;
+      }
+
+      @media (min-width: 1024px) {
+        .toc-mobile {
+          display: none;
+        }
+      }
+
+      .toc-mobile summary {
+        padding: 16px 20px;
+        cursor: pointer;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--teal);
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .toc-mobile summary::after {
+        content: '+';
+        font-size: 1.1rem;
+        color: var(--text-muted);
+      }
+
+      .toc-mobile[open] summary::after {
+        content: '−';
+      }
+
+      .toc-mobile .toc-list {
+        padding: 0 14px 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      /* Document Sections */
+      .doc-body {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+      }
+
+      .policy-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 34px 36px;
+        backdrop-filter: blur(10px);
+        scroll-margin-top: 96px;
+      }
+
+      .section-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--teal);
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .policy-section h2 {
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin: 0 0 18px;
+        line-height: 1.3;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .policy-section h2::before {
+        content: '';
+        width: 4px;
+        height: 22px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, var(--emerald) 0%, var(--teal) 100%);
+        flex-shrink: 0;
+      }
+
+      .policy-section h3 {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 600;
+        color: #E5E7EB;
+        margin: 26px 0 10px;
+      }
+
+      .policy-section p {
+        color: var(--text-body);
+        font-size: 0.96rem;
+        margin: 0 0 15px;
+      }
+
+      .policy-section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .policy-section a {
+        color: var(--teal);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .policy-section a:hover {
+        color: var(--emerald);
+      }
+
+      .policy-section ul, .policy-section ol {
+        margin: 12px 0 18px;
+        padding-left: 0;
+        list-style: none;
+      }
+
+      .policy-section ul li {
         position: relative;
-        padding-left: 24px;
-        margin-bottom: 12px;
-        color: #D1D5DB;
+        padding-left: 22px;
+        margin-bottom: 10px;
+        color: var(--text-body);
+        font-size: 0.95rem;
       }
 
-      .policy-content li::before {
+      .policy-section ul li::before {
         content: '▹';
         position: absolute;
         left: 0;
-        color: #00D9C0;
+        top: 0;
+        color: var(--teal);
+        font-weight: 700;
       }
 
-      .highlight-box {
-        background: rgba(0, 217, 192, 0.05);
-        border-left: 4px solid #00D9C0;
-        padding: 24px;
-        border-radius: 0 12px 12px 0;
-        margin: 24px 0;
+      .policy-section ol {
+        counter-reset: item;
       }
 
+      .policy-section ol li {
+        counter-increment: item;
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 10px;
+        color: var(--text-body);
+        font-size: 0.95rem;
+      }
+
+      .policy-section ol li::before {
+        content: counter(item) ".";
+        position: absolute;
+        left: 0;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--teal);
+        font-weight: 600;
+      }
+
+      /* Definition List */
+      .def-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .def-card {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 14px 18px;
+      }
+
+      .def-term {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: #FFFFFF;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+
+      .def-desc {
+        color: var(--text-body);
+        font-size: 0.92rem;
+        margin: 0;
+      }
+
+      /* Callouts */
+      .callout {
+        padding: 18px 22px;
+        border-radius: 14px;
+        margin: 20px 0;
+        font-size: 0.94rem;
+      }
+
+      .callout-title {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .callout-teal {
+        background: rgba(0, 217, 192, 0.07);
+        border: 1px solid rgba(0, 217, 192, 0.25);
+        border-left: 4px solid var(--teal);
+      }
+      .callout-teal .callout-title { color: var(--teal); }
+
+      .callout-amber {
+        background: var(--amber-dim);
+        border: 1px solid rgba(251, 191, 36, 0.28);
+        border-left: 4px solid var(--amber);
+      }
+      .callout-amber .callout-title { color: var(--amber); }
+
+      .callout-red {
+        background: var(--red-dim);
+        border: 1px solid rgba(251, 113, 133, 0.3);
+        border-left: 4px solid var(--red);
+      }
+      .callout-red .callout-title { color: var(--red); }
+
+      /* Responsive Tables */
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 18px 0;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+        font-size: 0.88rem;
+      }
+
+      thead {
+        background: rgba(0, 217, 192, 0.08);
+      }
+
+      th {
+        text-align: left;
+        padding: 13px 15px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--teal);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      td {
+        padding: 13px 15px;
+        color: var(--text-body);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      code.inline {
+        font-family: var(--font-mono);
+        font-size: 0.84em;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #A7F3D0;
+      }
+
+      /* Back to Top */
+      .back-to-top {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 217, 192, 0.5);
+        background: rgba(16, 12, 34, 0.92);
+        color: var(--teal);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+        transition: all 0.22s ease;
+        z-index: 900;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .back-to-top:hover {
+        background: var(--teal);
+        color: #0B0817;
+      }
+
+      /* Institutional Multi-Column Footer */
       .footer {
-        padding: 80px 0 40px;
-        border-top: 1px solid rgba(255,255,255,0.06);
-        text-align: center;
+        position: relative;
+        z-index: 1;
+        background: rgba(6, 4, 15, 0.9);
+        border-top: 1px solid var(--border);
+        padding: 64px 24px 36px;
+      }
+
+      .footer-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 36px;
+        margin-bottom: 42px;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .footer-brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+      }
+
+      .footer-brand span {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #FFFFFF;
+      }
+
+      .footer-description {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin: 0 0 16px;
+      }
+
+      .social-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .social-button {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .social-button img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .social-button:hover {
+        border-color: var(--teal);
+        background: var(--teal-dim);
+        color: var(--teal);
+      }
+
+      .footer-title {
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 14px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.88rem;
+        transition: color 0.2s;
+      }
+
+      .footer-links a:hover {
+        color: var(--teal);
+      }
+
+      .footer-bottom {
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
       }
 
       .footer-copy {
-        color: rgba(255,255,255,0.35);
-        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.42);
+        font-size: 0.84rem;
+        margin: 0;
       }
 
       @media (min-width: 768px) {
         .nav-links { display: flex; }
         .mobile-toggle { display: none; }
       }
+
+      @media (max-width: 640px) {
+        .doc-wrapper { padding: 96px 14px 64px; }
+        .doc-hero { padding: 28px 20px; }
+        .policy-section { padding: 24px 18px; }
+        .policy-section h2 { font-size: 1.3rem; }
+        .cross-pill.print-btn { margin-left: 0; }
+      }
+
+      @media print {
+        body, .page-shell { background: #FFFFFF !important; color: #111827 !important; }
+        .page-shell::before, .nav-bar, .mobile-menu, .toc-sidebar, .toc-mobile, .reading-progress, .back-to-top, .cross-pill.print-btn { display: none !important; }
+        .doc-wrapper { max-width: 100%; padding: 0; }
+        .doc-grid { display: block; }
+        .doc-hero, .policy-section { background: #FFFFFF !important; border: 1px solid #D1D5DB !important; box-shadow: none !important; break-inside: avoid; }
+        .doc-title { -webkit-text-fill-color: #111827 !important; color: #111827 !important; }
+        .policy-section h2, .policy-section h3, .def-term, .meta-value { color: #111827 !important; }
+        .policy-section p, .policy-section li, td, .def-desc { color: #374151 !important; }
+        .footer { background: #FFFFFF !important; border-top: 1px solid #D1D5DB !important; color: #374151 !important; }
+        .footer-copy, .footer-links a, .footer-description { color: #374151 !important; }
+      }
     </style>
   </head>
   <body>
+    <div class="reading-progress" id="reading-progress"></div>
+
     <div class="page-shell">
-      <nav class="nav-bar">
+      <nav class="nav-bar" aria-label="Main navigation">
         <a href="/" class="nav-brand">
           <img src="/public/assets/logo-vrox.png" alt="VROX Network Logo" />
           <span>VROX Network</span>
@@ -304,95 +967,841 @@
           <a href="/support/" class="nav-link">Support</a>
           <a href="/download/" class="nav-action">Download App</a>
         </div>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu">
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
           <span></span>
-          <span style="margin-top: 6px;"></span>
+          <span></span>
         </button>
       </nav>
 
-      <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
         <a href="/">Home</a>
         <a href="/whitepaper/">Whitepaper</a>
         <a href="/knowledge-hub/">Learn</a>
         <a href="/support/">Support</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
         <a href="/download/">Download App</a>
       </div>
 
-      <main class="content-section">
-        <div class="content-inner">
-          <h1 class="content-title">Privacy Policy</h1>
-          <p class="content-subtitle">Last Updated: August 30, 2026</p>
+      <main class="doc-wrapper">
+        <header class="doc-hero">
+          <div class="doc-badge">LEGAL GOVERNANCE &bull; PRIVACY POLICY v2.0</div>
+          <h1 class="doc-title">Privacy Policy</h1>
+          <p class="doc-lead">
+            This Privacy Policy explains how <strong>VROX Network Global</strong> collects, uses, encrypts, stores, shares, and permanently deletes information when you access or use the VROX Network Android application (<code class="inline">com.vryonix</code>), the official website (<code class="inline">vroxnetwork.com</code>), community services, and related Solana ecosystem interfaces.
+          </p>
 
-          <div class="policy-section">
-            <h3>Our Security Philosophy</h3>
-            <div class="policy-content">
-              <p>At VROX Network, we believe that decentralized empowerment starts with individual privacy. Our infrastructure is engineered to be as secure as the Solana blockchain itself. We utilize <strong>Supabase</strong> with industry-leading <strong>AES-256 encryption</strong> to ensure your account data remains confidential and inaccessible to unauthorized parties.</p>
+          <div class="doc-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Effective Date</span>
+              <span class="meta-value">December 29, 2026</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Last Updated</span>
+              <span class="meta-value">December 29, 2026</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Applies To</span>
+              <span class="meta-value">Android App (com.vryonix) &amp; Web</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Version</span>
+              <span class="meta-value">v2.0 (Global Enterprise Edition)</span>
             </div>
           </div>
 
-          <div class="policy-section">
-            <h3>Information Collection</h3>
-            <div class="policy-content">
-              <p>To provide a high-integrity ecosystem for our Pioneers, we collect the following limited information:</p>
+          <div class="cross-nav" aria-label="Related legal documents">
+            <a href="/privacy-policy/" class="cross-pill current">Privacy Policy v2.0</a>
+            <a href="/terms/" class="cross-pill">Terms of Service v2.0</a>
+            <a href="/whitepaper/" class="cross-pill">Official Whitepaper v2.0</a>
+            <a href="/support/" class="cross-pill">Support Center</a>
+            <button type="button" class="cross-pill print-btn" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </header>
+
+        <details class="toc-mobile">
+          <summary>Table of Contents (16 Sections)</summary>
+          <ul class="toc-list">
+            <li><a href="#s1"><span class="num">01</span> Introduction, Scope &amp; Controller</a></li>
+            <li><a href="#s2"><span class="num">02</span> Key Definitions</a></li>
+            <li><a href="#s3"><span class="num">03</span> Information We Collect</a></li>
+            <li><a href="#s4"><span class="num">04</span> Purposes &amp; Legal Bases</a></li>
+            <li><a href="#s5"><span class="num">05</span> KYC &amp; Verify &amp; Purge Protocol</a></li>
+            <li><a href="#s6"><span class="num">06</span> Ads, Mediation, Surveys &amp; UMP</a></li>
+            <li><a href="#s7"><span class="num">07</span> Sub-Processors &amp; Disclosures</a></li>
+            <li><a href="#s8"><span class="num">08</span> Solana Blockchain Transparency</a></li>
+            <li><a href="#s9"><span class="num">09</span> Security &amp; Encryption Architecture</a></li>
+            <li><a href="#s10"><span class="num">10</span> Retention &amp; Account Deletion</a></li>
+            <li><a href="#s11"><span class="num">11</span> International Data Transfers</a></li>
+            <li><a href="#s12"><span class="num">12</span> Global &amp; Regional Privacy Rights</a></li>
+            <li><a href="#s13"><span class="num">13</span> Cookies &amp; Mobile Identifiers</a></li>
+            <li><a href="#s14"><span class="num">14</span> Children&rsquo;s Privacy (18+ Only)</a></li>
+            <li><a href="#s15"><span class="num">15</span> Policy Updates &amp; Amendments</a></li>
+            <li><a href="#s16"><span class="num">16</span> Contact Our Privacy Team</a></li>
+          </ul>
+        </details>
+
+        <div class="doc-grid">
+          <aside class="toc-sidebar" aria-label="Document sections">
+            <p class="toc-heading">Table of Contents</p>
+            <ul class="toc-list" id="sidebar-toc">
+              <li><a href="#s1"><span class="num">01</span> Introduction, Scope &amp; Controller</a></li>
+              <li><a href="#s2"><span class="num">02</span> Key Definitions</a></li>
+              <li><a href="#s3"><span class="num">03</span> Information We Collect</a></li>
+              <li><a href="#s4"><span class="num">04</span> Purposes &amp; Legal Bases</a></li>
+              <li><a href="#s5"><span class="num">05</span> KYC &amp; Verify &amp; Purge Protocol</a></li>
+              <li><a href="#s6"><span class="num">06</span> Ads, Mediation, Surveys &amp; UMP</a></li>
+              <li><a href="#s7"><span class="num">07</span> Sub-Processors &amp; Disclosures</a></li>
+              <li><a href="#s8"><span class="num">08</span> Solana Blockchain Transparency</a></li>
+              <li><a href="#s9"><span class="num">09</span> Security &amp; Encryption Architecture</a></li>
+              <li><a href="#s10"><span class="num">10</span> Retention &amp; Account Deletion</a></li>
+              <li><a href="#s11"><span class="num">11</span> International Data Transfers</a></li>
+              <li><a href="#s12"><span class="num">12</span> Global &amp; Regional Privacy Rights</a></li>
+              <li><a href="#s13"><span class="num">13</span> Cookies &amp; Mobile Identifiers</a></li>
+              <li><a href="#s14"><span class="num">14</span> Children&rsquo;s Privacy (18+ Only)</a></li>
+              <li><a href="#s15"><span class="num">15</span> Policy Updates &amp; Amendments</a></li>
+              <li><a href="#s16"><span class="num">16</span> Contact Our Privacy Team</a></li>
+            </ul>
+          </aside>
+
+          <div class="doc-body">
+            <!-- SECTION 1 -->
+            <section id="s1" class="policy-section">
+              <span class="section-kicker">Section 01</span>
+              <h2>Introduction, Scope &amp; Data Controller</h2>
+              <p>
+                <strong>VROX Network Global</strong> (&ldquo;<strong>VROX Network</strong>,&rdquo; &ldquo;<strong>we</strong>,&rdquo; &ldquo;<strong>us</strong>,&rdquo; or &ldquo;<strong>our</strong>&rdquo;) respects the privacy and digital sovereignty of every individual who participates in our ecosystem. We are committed to transparent, minimized, and security-first data practices designed to protect global community members (&ldquo;<strong>Pioneers</strong>&rdquo;) while preserving the fairness and integrity of the VROX Network reward distribution protocol.
+              </p>
+              <p>
+                For the purposes of applicable data protection legislation&mdash;including the European Union General Data Protection Regulation (<strong>GDPR</strong>), the UK GDPR, the Swiss Federal Act on Data Protection (<strong>FADP</strong>), the California Consumer Privacy Act as amended by the California Privacy Rights Act (<strong>CCPA/CPRA</strong>), and Brazil&rsquo;s Lei Geral de Prote&ccedil;&atilde;o de Dados (<strong>LGPD</strong>)&mdash;VROX Network Global acts as the <strong>Data Controller</strong> (or &ldquo;Business&rdquo; under CCPA/CPRA) for Personal Data processed directly through our Services, except where a third party explicitly acts as an independent data controller as disclosed in Sections 6 and 7.
+              </p>
+              <h3>1.1 Scope of This Privacy Policy</h3>
+              <p>This Privacy Policy governs Personal Data processed in connection with:</p>
               <ul>
-                <li><strong>Identity Data:</strong> Full Name and Country for regional community distribution and analytics.</li>
-                <li><strong>Authentication:</strong> Google Sign-In details are used to provide a secure and passwordless login experience.</li>
-                <li><strong>Mining Activity:</strong> Real-time session data to accurately credit your VROX rewards.</li>
-                <li><strong>KYC Documents:</strong> For Pioneers reaching the withdrawal threshold, we collect ID verification documents.</li>
+                <li>The <strong>VROX Network Android application</strong> (<code class="inline">com.vryonix</code>), distributed officially via the Google Play Store, including all cloud-mining virtualization screens, quests, arcade mini-games, Lucky Wheel, referral campaigns, leaderboards, community chat, VROX AI assistant, live crypto market index, news feeds, and Knowledge Hub modules;</li>
+                <li>The official website located at <a href="https://vroxnetwork.com/">https://vroxnetwork.com/</a>, including the Download portal, Official Whitepaper, Knowledge Hub, Support Center, and legal governance pages;</li>
+                <li>Official communications sent to or received from our verified email channels (<a href="mailto:support@vroxnetwork.com">support@vroxnetwork.com</a> and <a href="mailto:marketing@vroxnetwork.com">marketing@vroxnetwork.com</a>); and</li>
+                <li>Future Phase 3 and Phase 4 pre-mainnet verification workflows, Solana SPL wallet binding, and mainnet token migration interfaces.</li>
               </ul>
-            </div>
-          </div>
+              <p>
+                This Privacy Policy operates alongside and is incorporated by reference into our <a href="/terms/">Terms of Service v2.0</a> and should be read together with our <a href="/whitepaper/">Official Whitepaper v2.0</a>. Where any summary in the Whitepaper or app interface differs from this Privacy Policy regarding data processing, this Privacy Policy shall prevail.
+              </p>
+            </section>
 
-          <div class="policy-section">
-            <h3>The "Verify & Purge" Commitment</h3>
-            <div class="policy-content">
-              <p>VROX Network is committed to protecting your sensitive documents. Our <strong>Verify & Purge</strong> policy ensures that your privacy is never compromised:</p>
-              <div class="highlight-box">
-                <p style="margin: 0; font-weight: 600; color: #FFFFFF;">"Once your identity is successfully verified for Solana withdrawals, all uploaded ID images and sensitive documents are automatically and permanently deleted from our secure servers."</p>
+            <!-- SECTION 2 -->
+            <section id="s2" class="policy-section">
+              <span class="section-kicker">Section 02</span>
+              <h2>Key Definitions</h2>
+              <p>To ensure clarity and eliminate ambiguity, capitalized terms used throughout this Privacy Policy carry the meanings defined below:</p>
+              <div class="def-grid">
+                <div class="def-card">
+                  <div class="def-term">Personal Data (or Personal Information)</div>
+                  <p class="def-desc">Any information relating to an identified or identifiable natural person, including identifiers such as name, email address, unique username, device identifier, IP address, online identifiers, or government-issued verification credentials processed during KYC.</p>
+                </div>
+                <div class="def-card">
+                  <div class="def-term">Pioneer</div>
+                  <p class="def-desc">An eligible registered individual (aged 18 or older) who holds a verified, unique account within the VROX Network ecosystem and participates in cloud-mining sessions, community quests, or related features.</p>
+                </div>
+                <div class="def-card">
+                  <div class="def-term">Services</div>
+                  <p class="def-desc">Collectively, the VROX Network Android application (<code class="inline">com.vryonix</code>), the <code class="inline">vroxnetwork.com</code> website, backend APIs and Edge Functions, cloud-mining interface, community chat, educational hubs, and future Solana mainnet migration tools.</p>
+                </div>
+                <div class="def-card">
+                  <div class="def-term">Pre-Mainnet Balance</div>
+                  <p class="def-desc">Off-chain accounting units recorded in our secured Supabase database representing a Pioneer&rsquo;s accrued cloud-mining, referral, quest, mini-game, Lucky Wheel, survey, and ad-reward activity prior to the Phase 4 Solana Mainnet Token Generation Event (TGE).</p>
+                </div>
+                <div class="def-card">
+                  <div class="def-term">KYC Verification (Pioneer Verification)</div>
+                  <p class="def-desc">Identity verification, document authenticity review, liveness detection, and anti-bot/anti-Sybil screening required prior to transferring eligible $VROX balances to an external Solana wallet address.</p>
+                </div>
+                <div class="def-card">
+                  <div class="def-term">Public Blockchain Data</div>
+                  <p class="def-desc">Public Solana wallet addresses, SPL token balances, smart-contract interactions, burn proofs, and transaction hashes broadcast permanently to the decentralized Solana blockchain ledger.</p>
+                </div>
+                <div class="def-card">
+                  <div class="def-term">Sub-Processor (Service Provider)</div>
+                  <p class="def-desc">A vetted third-party vendor engaged under written contract to process Personal Data strictly on behalf of VROX Network (e.g., Supabase, Firebase, cloud security vendors) for specified infrastructure, analytics, or verification purposes.</p>
+                </div>
+                <div class="def-card">
+                  <div class="def-term">Processing</div>
+                  <p class="def-desc">Any automated or manual operation performed on Personal Data, including collection, recording, encryption, storage, retrieval, transmission, restriction, anonymization, erasure, or destruction.</p>
+                </div>
               </div>
-              <p>We only retain the 'Verified' status on your profile. We do not store your private documents longer than absolutely necessary for the verification process.</p>
-            </div>
-          </div>
+            </section>
 
-          <div class="policy-section">
-            <h3>Advertising & Analytics</h3>
-            <div class="policy-content">
-              <p>We use <strong>Google AdMob</strong> to support the development of our ecosystem. AdMob may collect your device's unique Advertising ID and IP address to prevent fraudulent activity and deliver relevant community-based announcements. VROX Network <strong>never sells</strong> your personal information to third-party data brokers.</p>
-            </div>
-          </div>
+            <!-- SECTION 3 -->
+            <section id="s3" class="policy-section">
+              <span class="section-kicker">Section 03</span>
+              <h2>Information We Collect</h2>
+              <p>
+                We apply the principle of <strong>data minimization</strong>: we collect only the categories of information strictly necessary to operate a reliable cloud-mining platform, enforce our &ldquo;One Pioneer, One Account&rdquo; integrity rule, provide requested features, comply with legal obligations, and keep the ecosystem free to access without charging Pioneers upfront fees.
+              </p>
 
-          <div class="policy-section">
-            <h3>Account Deletion Rights</h3>
-            <div class="policy-content">
-              <p>You have full sovereignty over your data. You can request account deletion directly within the app settings. Upon deletion, all your personal records, including profile data and mined balances, are <strong>permanently purged</strong> from the Supabase database within 24 hours.</p>
-            </div>
-          </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Specific Data Elements</th>
+                      <th>Collection Source</th>
+                      <th>Primary Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Identity &amp; Authentication</strong></td>
+                      <td>Google account ID, email address, display name, Google profile photo URL (via Android Credential Manager), Full Name, unique Username, Country, optional custom avatar</td>
+                      <td>Google Sign-In &amp; direct Pioneer input during profile setup</td>
+                      <td>Passwordless authentication, unique account creation, regional analytics, profile display</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Cloud Mining &amp; Rewards</strong></td>
+                      <td><code class="inline">balance</code>, <code class="inline">mining_rate</code>, <code class="inline">last_start_time</code>, <code class="inline">last_sync_time</code>, <code class="inline">boost_end_time</code>, <code class="inline">last_spin_time</code>, <code class="inline">claimed_rewards</code>, <code class="inline">referred_by</code>, <code class="inline">total_referrals</code>, <code class="inline">is_early_bird</code>, <code class="inline">ads_watched</code>, <code class="inline">created_at</code></td>
+                      <td>Server-authoritative Supabase Edge Functions &amp; database</td>
+                      <td>Accurate 24h UTC mining accrual, +25% referral multipliers, boosts, quests, Early Bird badge, leaderboards</td>
+                    </tr>
+                    <tr>
+                      <td><strong>User-Generated Content (UGC)</strong></td>
+                      <td>Community Chat messages, optional image attachments, username, country, role/status badge, feature suggestions, bug reports, support emails</td>
+                      <td>Direct Pioneer submission inside the app or via email</td>
+                      <td>Community communication, moderation, feature planning, customer assistance</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Device, Security &amp; Anti-Fraud</strong></td>
+                      <td><code class="inline">device_id</code>, IP address, Android OS version, app version, language locale, root/tamper/emulator signals (<code class="inline">SecurityUtils</code>), Play Install Referrer attribution</td>
+                      <td>Automatically generated during app installation and usage</td>
+                      <td>Sybil/bot prevention, multi-account enforcement, referral attribution, abuse mitigation</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Diagnostics &amp; Ad Telemetry</strong></td>
+                      <td>Crash stack traces, ANR diagnostics, app interaction events, Android Advertising ID (AAID), UMP consent signal, pseudonymous CPX survey UID</td>
+                      <td>Firebase Analytics, Crashlytics, AdMob, Meta Audience Network, CPX Research</td>
+                      <td>App stability, bug fixing, GDPR/US consent compliance, rewarded ad/survey attribution</td>
+                    </tr>
+                    <tr>
+                      <td><strong>KYC &amp; Mainnet Binding (Phase 3/4)</strong></td>
+                      <td>Government ID document images, selfie/liveness check data (auto-purged after verification), non-reversible uniqueness hash, Verified status flag, bound external Solana address</td>
+                      <td>Voluntary submission prior to Phase 4 Mainnet withdrawal</td>
+                      <td>Mandatory anti-bot/AML verification &amp; accurate SPL token withdrawal routing</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-          <div class="policy-section">
-            <h3>Contact Our Security Team</h3>
-            <div class="policy-content">
-              <p>If you have any questions regarding your data sovereignty or our security protocols, please reach out to: <a href="mailto:support@vroxnetwork.com" style="color: #00D9C0; text-decoration: underline;">support@vroxnetwork.com</a></p>
-            </div>
+              <h3>3.1 Account Registration &amp; Profile Media</h3>
+              <p>
+                Authentication is performed passwordlessly using <strong>Google Sign-In via Android Credential Manager</strong>; VROX Network never collects or stores your Google password. During onboarding, you supply your Full Name, choose a unique Username, and select your Country. If you upload a custom profile avatar, the image is cropped locally on your device via <strong>uCrop</strong> before being transmitted securely over TLS to encrypted Supabase Storage.
+              </p>
+
+              <h3>3.2 Cloud-Mining, Referral &amp; Ecosystem Activity</h3>
+              <p>
+                All mining sessions are computed server-side inside our trusted Supabase <code class="inline">mining-processor</code> Edge Function using authoritative UTC server timestamps and optimistic concurrency guards to eliminate clock spoofing and double-crediting. We record referral relationships (<code class="inline">referred_by</code>) using both manual invite entry and the <strong>Google Play Install Referrer API</strong> so that inviting Pioneers accurately receive eligible referral boosts. Gameplay scores, quest completions, Lucky Wheel cooldowns, and Early Bird status (first 10,000 Pioneers) are stored strictly to deliver platform rewards and verify fairness during pre-mainnet audits.
+              </p>
+
+              <h3>3.3 Community Chat &amp; Public Visibility</h3>
+              <p>
+                Information you choose to display in your public Pioneer profile&mdash;specifically your <strong>Username, Full Name (if shown), Country, Avatar, Role/Early Bird Badge, and Leaderboard rank</strong>&mdash;along with any text messages or optional images you post in Community Chat or Feature Suggestions, is visible to other authenticated Pioneers. Do not share government ID numbers, phone numbers, home addresses, financial details, email addresses, or wallet seed phrases in public community areas.
+              </p>
+
+              <h3>3.4 Security, Anti-Tamper &amp; Telemetry Data</h3>
+              <p>
+                To safeguard the 12 Billion $VROX Community Pool against automated farms, cloned apps, and emulators, the app performs local integrity screening (<code class="inline">SecurityUtils</code>) detecting common root binaries and tampered build signatures, and records pseudonymous device/network signals (<code class="inline">device_id</code>, IP address, app version, OS version). We also integrate <strong>Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> to measure feature adoption, diagnose crashes, and improve performance across Android devices (API 24+).
+              </p>
+
+              <h3>3.5 Android System Permissions &amp; Local Storage</h3>
+              <p>The VROX Network Android app requests only the minimum permissions necessary for core functionality:</p>
+              <ul>
+                <li><code class="inline">INTERNET</code> and <code class="inline">ACCESS_NETWORK_STATE</code>: Required to sync cloud-mining sessions, load live market prices, chat, quests, and verify network connectivity.</li>
+                <li><code class="inline">POST_NOTIFICATIONS</code>, <code class="inline">SCHEDULE_EXACT_ALARM</code>, <code class="inline">WAKE_LOCK</code>, and <code class="inline">VIBRATE</code>: Used solely to deliver optional local reminders when a 24-hour mining session or 1-hour boost window ends. Reminders can be disabled at any time under <strong>Settings &rarr; Notifications</strong>.</li>
+                <li><strong>System Photo Picker (Scoped Access)</strong>: Invoked only when you voluntarily select an image for your profile avatar or a Community Chat attachment. We do not continuously scan or read your device photo gallery.</li>
+                <li><strong>On-Device Cache (Room DB &amp; SharedPreferences)</strong>: Used to cache recent chat messages, transaction display history, UI preferences, language selection (15+ languages), and notification toggles for responsive performance.</li>
+              </ul>
+              <p>We do <strong>not</strong> access precise GPS location, microphone audio, SMS messages, call logs, device contacts, or background camera feeds.</p>
+
+              <h3>3.6 Live Crypto Market Feeds &amp; VROX AI Assistant</h3>
+              <p>
+                The Market Index and Crypto News screens fetch public, read-only ticker and article feeds from providers such as CoinGecko and Binance without transmitting your name, email, or account identifiers. Interactions with the in-app <strong>VROX AI Assistant</strong> operate locally against your in-app state (such as mining status, quest/survey availability, and reward highlights) to personalize guidance without selling prompts or profiling you externally.
+              </p>
+            </section>
+
+            <!-- SECTION 4 -->
+            <section id="s4" class="policy-section">
+              <span class="section-kicker">Section 04</span>
+              <h2>How We Use Information &amp; Legal Bases (GDPR Article 6)</h2>
+              <p>
+                Where GDPR, UK GDPR, FADP, or equivalent frameworks apply, we process Personal Data strictly on one or more of the following lawful bases:
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Processing Activity</th>
+                      <th>Lawful Basis</th>
+                      <th>Explanation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Account authentication, profile setup, cloud-mining session tracking, quests, mini-games, Lucky Wheel, and referral reward calculations</td>
+                      <td><strong>Performance of a Contract</strong> (Art. 6(1)(b))</td>
+                      <td>Necessary to deliver the core Services and fulfill our Terms of Service agreement with you.</td>
+                    </tr>
+                    <tr>
+                      <td>Anti-Sybil defense, root/emulator detection, multi-account bans, rate-limiting, fraud audits, and DDoS/platform security</td>
+                      <td><strong>Legitimate Interests</strong> (Art. 6(1)(f))</td>
+                      <td>Protects the fair distribution of the fixed 20B $VROX supply and secures community infrastructure against abuse.</td>
+                    </tr>
+                    <tr>
+                      <td>App diagnostics, crash reporting, localization, UI optimization, and community feature planning</td>
+                      <td><strong>Legitimate Interests</strong> (Art. 6(1)(f))</td>
+                      <td>Maintains app reliability, stability, and user experience without overriding individual privacy rights.</td>
+                    </tr>
+                    <tr>
+                      <td>Personalized ads (AdMob &amp; Meta Mediation), EEA/UK/Swiss/US consent signals, optional push reminders, and voluntary CPX Research surveys</td>
+                      <td><strong>Consent</strong> (Art. 6(1)(a))</td>
+                      <td>Obtained prior to personalized ad processing via Google UMP SDK or your voluntary opt-in. Withdrawable at any time.</td>
+                    </tr>
+                    <tr>
+                      <td>Mandatory Phase 3/4 KYC verification, AML/sanctions screening, tax/accounting inquiries, responding to lawful court orders</td>
+                      <td><strong>Legal Obligation</strong> (Art. 6(1)(c)) &amp; <strong>Vital/Public Interest</strong></td>
+                      <td>Ensures compliance with applicable anti-fraud, sanctions, and financial integrity laws governing token withdrawals.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                We never engage in automated decision-making producing legal or similarly significant effects without human appeal review paths. If your account is flagged by automated anti-bot heuristics prior to Mainnet withdrawal, you may request manual review through <a href="mailto:support@vroxnetwork.com">support@vroxnetwork.com</a>.
+              </p>
+            </section>
+
+            <!-- SECTION 5 -->
+            <section id="s5" class="policy-section">
+              <span class="section-kicker">Section 05</span>
+              <h2>Pioneer Verification (KYC) &amp; Our &ldquo;Verify &amp; Purge&rdquo; Protocol</h2>
+              <p>
+                To preserve a strictly human-only, bot-free Solana ecosystem and deter Sybil attacks, cloning farms, and sanctioned activity, <strong>Mandatory Pioneer Verification (KYC)</strong> is required before any Phase 4 withdrawal of $VROX tokens to an external Solana wallet address.
+              </p>
+
+              <div class="callout callout-teal">
+                <span class="callout-title">Our &ldquo;Verify &amp; Purge&rdquo; Commitment</span>
+                <p style="margin:0; color:#FFFFFF; font-weight:600;">
+                  &ldquo;Once your identity is successfully verified (or a final verification decision is completed), all raw uploaded government ID images, selfie frames, and biometric/liveness check artifacts processed on our verification infrastructure are automatically and permanently purged.&rdquo;
+                </p>
+              </div>
+
+              <h3>5.1 What Happens During &amp; After Verification</h3>
+              <ul>
+                <li><strong>During Verification:</strong> Accredited verification workflows validate document authenticity, check that the Pioneer is at least 18 years of age, confirm uniqueness (one real human = one verified account), and screen against applicable international sanctions watchlists (e.g., OFAC, UN, EU, UK).</li>
+                <li><strong>Immediately Upon Completion (Purge Phase):</strong> Raw ID photographs and temporary liveness/biometric captures are automatically scheduled for permanent cryptographic deletion from active verification storage.</li>
+                <li><strong>Minimal Post-Verification Record:</strong> Following purge, VROX Network retains only: (a) a boolean <code class="inline">verified</code> status flag, (b) a timestamp of verification completion, (c) a non-reversible cryptographic uniqueness hash (preventing the same ID from verifying multiple accounts&mdash;cannot be reversed into an image or name), and (d) your voluntarily bound Solana wallet address.</li>
+              </ul>
+
+              <h3>5.2 Statutory &amp; Dispute Exceptions</h3>
+              <p>
+                In narrow, legally mandated circumstances&mdash;such as an active fraud investigation, suspected forged documentation, a binding subpoena, court order, or statutory AML record-keeping rule applicable in a specific jurisdiction&mdash;verification artifacts or audit logs may be isolated under strict encrypted access controls solely for the duration required by law before permanent destruction.
+              </p>
+            </section>
+
+            <!-- SECTION 6 -->
+            <section id="s6" class="policy-section">
+              <span class="section-kicker">Section 06</span>
+              <h2>Advertising, Mediation, Rewarded Surveys &amp; Google UMP Consent</h2>
+              <p>
+                VROX Network is completely free to download and mine&mdash;we never ask Pioneers to purchase hardware or pay entry fees. To sustain cloud servers, security infrastructure, withdrawal gas-fee sponsorship, and periodic open-market token buy-back &amp; burn programs, the app integrates privacy-governed advertising and voluntary market research SDKs.
+              </p>
+
+              <div class="callout callout-teal">
+                <span class="callout-title">Strict Zero-Sale Commitment</span>
+                <p style="margin:0;">
+                  VROX Network <strong>never sells, rents, leases, or trades</strong> your name, email address, profile data, chat content, or KYC credentials to third-party data brokers. Advertising SDKs operate solely under standard mobile app monetization terms and consent frameworks.
+                </p>
+              </div>
+
+              <h3>6.1 Google AdMob &amp; Meta Audience Network Mediation</h3>
+              <p>
+                The Android app uses the <strong>Google Mobile Ads (GMA) Next-Gen SDK</strong> with <strong>Meta Audience Network</strong> mediation (App IDs configured cleanly in our manifest and transparently authorized via <a href="/app-ads.txt">vroxnetwork.com/app-ads.txt</a>). Depending on your consent status and device settings, these ad networks may process device type, IP address (for general country/region inference and fraud prevention), Android Advertising ID (AAID), ad interaction metrics, and diagnostic data to render banner, native, interstitial, or voluntary rewarded ads.
+              </p>
+
+              <h3>6.2 Google User Messaging Platform (UMP) Consent Management</h3>
+              <p>
+                For Pioneers located in the <strong>European Economic Area (EEA), the United Kingdom, Switzerland, and applicable US states</strong> with privacy opt-out laws, we deploy Google&rsquo;s certified <strong>User Messaging Platform (UMP) SDK</strong> before requesting personalized advertisements. You can review, modify, or withdraw your advertising consent preferences at any time inside the app via:
+              </p>
+              <p style="padding-left:16px; border-left:3px solid var(--teal); color:#FFFFFF;">
+                <strong>In-App Path:</strong> Open VROX Network &rarr; Menu &rarr; <strong>Settings</strong> &rarr; <strong>Ad Privacy &amp; Consent</strong>
+              </p>
+              <p>
+                Note: If you decline personalized advertising, you may still see non-personalized contextual ads, and your core cloud-mining eligibility remains unaffected.
+              </p>
+
+              <h3>6.3 Voluntary CPX Research Surveys (MakeOpinion GmbH)</h3>
+              <p>
+                Within the <strong>Earn More / Surveys</strong> section, Pioneers may voluntarily complete market research surveys provided by <strong>CPX Research (MakeOpinion GmbH)</strong>. When initialized, VROX Network transmits only your <strong>pseudonymous internal user identifier (UID)</strong>&mdash;never your email address, Google name, or KYC documents&mdash;so completed surveys can trigger server-to-server postback rewards. <strong>CPX Research acts as an independent data controller</strong> for demographic answers and profile questions you voluntarily submit inside the survey interface. Please review <a href="https://www.cpx-research.com/main/en/privacy.php" target="_blank" rel="noopener noreferrer">CPX Research&rsquo;s Privacy Policy</a> before participating.
+              </p>
+
+              <h3>6.4 Controlling Your Android Advertising ID</h3>
+              <p>
+                On Android devices, you can reset or delete your Advertising ID at any time by navigating to <strong>Device Settings &rarr; Google &rarr; Ads</strong> (or <strong>Privacy &rarr; Ads</strong> on newer Android versions) and selecting <em>&ldquo;Reset advertising ID&rdquo;</em> or <em>&ldquo;Delete advertising ID.&rdquo;</em>
+              </p>
+            </section>
+
+            <!-- SECTION 7 -->
+            <section id="s7" class="policy-section">
+              <span class="section-kicker">Section 07</span>
+              <h2>Third-Party Service Providers, Sub-Processors &amp; Disclosures</h2>
+              <p>
+                We carefully vet third-party infrastructure, security, monetization, and verification partners. Below is our current transparency matrix of sub-processors and independent partners integrated into VROX Network:
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Provider</th>
+                      <th>Role / Category</th>
+                      <th>Data Processed</th>
+                      <th>Privacy Policy</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Supabase, Inc.</strong></td>
+                      <td>Cloud backend, Postgres DB, Auth, Storage, Realtime &amp; Edge Functions (Sub-Processor)</td>
+                      <td>Account profile, avatar, mining logs, chat messages, referral graph, <code class="inline">device_id</code>, encrypted auth tokens</td>
+                      <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google LLC</strong> (Credential Manager, Firebase Analytics &amp; Crashlytics, Play Install Referrer, Play Updates/Review)</td>
+                      <td>Authentication, diagnostics, install attribution &amp; app distribution</td>
+                      <td>OAuth identity token, email, display name, crash stack traces, app events, referrer token</td>
+                      <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google AdMob &amp; UMP SDK</strong></td>
+                      <td>Ad serving &amp; privacy consent management</td>
+                      <td>AAID, IP address (coarse geo), ad impressions, fraud signals, consent state</td>
+                      <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Ads Privacy</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Meta Platforms (Audience Network)</strong></td>
+                      <td>Ad mediation partner</td>
+                      <td>AAID, device metadata, IP address, ad interaction telemetry (subject to consent)</td>
+                      <td><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>MakeOpinion GmbH (CPX Research)</strong></td>
+                      <td>Voluntary rewarded surveys (Independent Controller)</td>
+                      <td>Pseudonymous internal UID, survey screening/answers voluntarily submitted by user</td>
+                      <td><a href="https://www.cpx-research.com/main/en/privacy.php" target="_blank" rel="noopener noreferrer">CPX Privacy</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>CoinGecko &amp; Binance Public APIs / News Feeds</strong></td>
+                      <td>Read-only market prices &amp; crypto news</td>
+                      <td>None (standard anonymous HTTPS requests for public pricing/news; IP seen by server transport)</td>
+                      <td><a href="https://www.coingecko.com/en/privacy" target="_blank" rel="noopener noreferrer">CoinGecko</a> / <a href="https://www.binance.com/en/privacy" target="_blank" rel="noopener noreferrer">Binance</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Accredited KYC Partners (Phase 3/4)</strong></td>
+                      <td>Identity &amp; anti-bot screening (Verify &amp; Purge)</td>
+                      <td>ID document &amp; liveness capture (purged post-verification); status flag &amp; uniqueness hash</td>
+                      <td>Disclosed at KYC launch inside app flow</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>7.1 Other Limited Disclosures</h3>
+              <p>Beyond the providers above, we may disclose Personal Data strictly when required or permitted by law:</p>
+              <ul>
+                <li><strong>Legal Process &amp; Law Enforcement:</strong> To comply with valid subpoenas, warrants, court orders, regulatory inquiries, sanctions enforcement, or binding legal obligations;</li>
+                <li><strong>Protection of Rights &amp; Safety:</strong> To investigate fraud, phishing, cyberattacks, account takeovers, violations of our Terms of Service, or imminent threats to the safety of Pioneers or the public;</li>
+                <li><strong>Corporate Reorganization:</strong> In connection with a merger, acquisition, spin-off, restructuring, or asset transfer, subject to confidentiality obligations and prior notice where Personal Data practices materially change;</li>
+                <li><strong>With Your Explicit Direction:</strong> Where you explicitly consent or direct us to share data (e.g., submitting a public chat message, verifying eligibility for an external USDT Referral Elite payout, or requesting a Solana mainnet withdrawal).</li>
+              </ul>
+            </section>
+
+            <!-- SECTION 8 -->
+            <section id="s8" class="policy-section">
+              <span class="section-kicker">Section 08</span>
+              <h2>Solana Blockchain Transparency &amp; Public Ledger Immutability</h2>
+              <div class="callout callout-amber">
+                <span class="callout-title">Important Blockchain Privacy Notice</span>
+                <p style="margin:0;">
+                  Blockchains are <strong>public, append-only, decentralized ledgers</strong>. Once Phase 4 withdrawals or on-chain interactions occur on the <strong>Solana Blockchain</strong>, your destination wallet address, withdrawal amount, timestamps, token holdings, and transaction hashes become permanently visible to anyone worldwide and <strong>cannot be edited, reversed, or erased</strong> by VROX Network&mdash;even if you subsequently delete your app account or submit a GDPR erasure request.
+                </p>
+              </div>
+              <p>
+                We strongly recommend that Pioneers maintain strict wallet hygiene: never reuse sensitive personal identifiers in public labels, never share your Solana private key or seed phrase with anyone (including individuals claiming to represent VROX support), and understand that off-chain account deletion removes records solely from VROX-controlled servers and databases, not from the public Solana ledger.
+              </p>
+            </section>
+
+            <!-- SECTION 9 -->
+            <section id="s9" class="policy-section">
+              <span class="section-kicker">Section 09</span>
+              <h2>Data Security &amp; Encryption Architecture</h2>
+              <p>
+                We implement layered technical and organizational safeguards aligned with modern cloud-security standards to protect Pioneer records against unauthorized access, alteration, disclosure, or destruction:
+              </p>
+              <ul>
+                <li><strong>Encryption at Rest:</strong> Database records and object storage hosted on Supabase are encrypted using industry-standard <strong>AES-256 encryption</strong>.</li>
+                <li><strong>Encryption in Transit:</strong> All communication between the Android app, website, Edge Functions, and third-party APIs is enforced over hardened <strong>TLS 1.2+ / HTTPS</strong> connections.</li>
+                <li><strong>Row-Level Security (RLS) &amp; JWT Auth:</strong> User-scoped database queries are protected by Supabase JSON Web Token (JWT) authentication and strict PostgreSQL Row-Level Security policies ensuring Pioneers can only access their own private records.</li>
+                <li><strong>Server-Authoritative Reward Logic:</strong> Sensitive balance adjustments, 24-hour mining accrual, referral multipliers, and boost windows execute exclusively inside privileged server-side Edge Functions with optimistic concurrency guards&mdash;preventing client-side tampering.</li>
+                <li><strong>Device Integrity Checks:</strong> Automated screening for rooted environments, test-key builds, and anomalous request patterns helps prevent unauthorized bot farms and credential stuffing.</li>
+                <li><strong>Access Control &amp; Least Privilege:</strong> Internal administrative access requires strong authentication, is limited to authorized core personnel with a legitimate operational need, and is logged for accountability.</li>
+              </ul>
+              <p>
+                <strong>Honest Security Disclaimer:</strong> While we apply rigorous safeguards, no internet transmission or electronic storage system can be guaranteed 100% impenetrable. You are responsible for securing your Android device, Google account (we strongly recommend enabling 2-Step Verification), and future Solana wallet recovery phrases.
+              </p>
+              <p>
+                <strong>Security Breach Notification:</strong> In the event of a confirmed Personal Data breach posing a material risk to Pioneer rights and freedoms, we will investigate immediately, remediate the vulnerability, and notify affected Pioneers and competent supervisory authorities within timeframes required by applicable law (e.g., within 72 hours under GDPR Article 33 where applicable).
+              </p>
+            </section>
+
+            <!-- SECTION 10 -->
+            <section id="s10" class="policy-section">
+              <span class="section-kicker">Section 10</span>
+              <h2>Data Retention &amp; Permanent Account Deletion</h2>
+              <p>
+                We retain Personal Data only for as long as necessary to fulfill the purposes outlined in this Privacy Policy, deliver active Services, prevent fraud, or satisfy legal obligations.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Data Category</th>
+                      <th>Retention Period</th>
+                      <th>Post-Expiry / Deletion Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Account profile, avatar &amp; cloud-mining balance records</td>
+                      <td>Duration of active account</td>
+                      <td>Atomically erased upon self-service deletion; encrypted backups expire within <strong>30 days</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Community Chat messages &amp; attachments</td>
+                      <td>While active (subject to moderation purge)</td>
+                      <td>Deleted or anonymized upon account purge; cached copies cleared locally</td>
+                    </tr>
+                    <tr>
+                      <td>Raw KYC ID images &amp; liveness captures</td>
+                      <td>Solely during active verification review</td>
+                      <td><strong>Automatically &amp; permanently purged</strong> immediately upon verification completion (&ldquo;Verify &amp; Purge&rdquo;)</td>
+                    </tr>
+                    <tr>
+                      <td>Minimal KYC flag &amp; non-reversible uniqueness hash</td>
+                      <td>Duration of network anti-Sybil &amp; compliance integrity</td>
+                      <td>Retained to prevent duplicate verification fraud; reviewed per legal statute</td>
+                    </tr>
+                    <tr>
+                      <td>Anti-fraud logs, ban records &amp; security telemetry</td>
+                      <td>Up to 24 months (or longer if active dispute/law)</td>
+                      <td>Overwritten or permanently anonymized after window expires</td>
+                    </tr>
+                    <tr>
+                      <td>Support emails &amp; legal notices</td>
+                      <td>Up to 36 months after ticket resolution</td>
+                      <td>Archived under restricted access, then permanently purged</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>10.1 How to Permanently Delete Your Account</h3>
+              <p>You retain full sovereignty over your VROX Network account and may initiate permanent deletion at any time using either method below:</p>
+              <ol>
+                <li><strong>Instant In-App Self-Service Deletion (Recommended):</strong> Open the VROX Network Android app &rarr; Menu &rarr; <strong>Settings</strong> &rarr; <strong>Delete Account</strong> &rarr; Confirm. This invokes our atomic <code class="inline">delete_user_account</code> Supabase RPC, which immediately erases your active profile, cloud-mining record, and account credentials from production tables and wipes your local Room database and SharedPreferences cache.</li>
+                <li><strong>Email Deletion Request:</strong> If you no longer have access to the app or device, email <a href="mailto:support@vroxnetwork.com?subject=%5BPrivacy%20%2F%20Account%20Deletion%20Request%5D">support@vroxnetwork.com</a> from the Google email linked to your account with the subject line <code class="inline">[Privacy / Account Deletion Request]</code>. We process verified email requests within <strong>30 calendar days</strong> (typically much faster).</li>
+              </ol>
+
+              <div class="callout callout-red">
+                <span class="callout-title">Irreversible Deletion &amp; Balance Forfeiture Warning</span>
+                <p style="margin:0;">
+                  Account deletion is <strong>permanent and irreversible</strong>. Upon confirmation, all unmigrated off-chain Pre-Mainnet $VROX balances, referral bonuses, quest progress, Early Bird status, and leaderboard rankings are <strong>permanently forfeited</strong> and cannot be restored. Encrypted disaster-recovery backups automatically cycle out and overwrite within <strong>30 days</strong>. Note that on-chain Solana transactions already executed prior to deletion remain permanently immutable on the blockchain.
+                </p>
+              </div>
+            </section>
+
+            <!-- SECTION 11 -->
+            <section id="s11" class="policy-section">
+              <span class="section-kicker">Section 11</span>
+              <h2>International Data Transfers</h2>
+              <p>
+                VROX Network serves a global community of Pioneers. Because our cloud infrastructure providers (including Supabase, Google/Firebase, and Meta) operate data centers across multiple jurisdictions&mdash;including the United States, the European Union, and Asia-Pacific regions&mdash;your Personal Data may be transferred to and processed in countries outside your country of residence.
+              </p>
+              <p>
+                Whenever Personal Data is transferred from the <strong>EEA, the United Kingdom, or Switzerland</strong> to countries without an adequacy decision, we ensure appropriate legal safeguards are in place with our Sub-Processors, including:
+              </p>
+              <ul>
+                <li>European Commission <strong>Standard Contractual Clauses (SCCs)</strong> (Module Two: Controller-to-Processor);</li>
+                <li>The UK <strong>International Data Transfer Addendum (IDTA)</strong> and Swiss FDPIC addendum where applicable;</li>
+                <li>Approved adequacy frameworks (such as the EU-U.S. Data Privacy Framework where certified by a Sub-Processor); and</li>
+                <li>Supplementary technical encryption safeguards (AES-256 at rest and TLS in transit).</li>
+              </ul>
+            </section>
+
+            <!-- SECTION 12 -->
+            <section id="s12" class="policy-section">
+              <span class="section-kicker">Section 12</span>
+              <h2>Your Global &amp; Regional Privacy Rights</h2>
+              <p>Depending on your jurisdiction, you may hold enforceable statutory rights regarding your Personal Data. We honor verified requests promptly and without charging an undue fee.</p>
+
+              <h3>12.1 European Economic Area (GDPR), United Kingdom (UK GDPR) &amp; Switzerland (FADP)</h3>
+              <ul>
+                <li><strong>Right of Access:</strong> Request confirmation and a copy of the Personal Data we hold about you;</li>
+                <li><strong>Right to Rectification:</strong> Correct inaccurate or incomplete profile data (also editable directly in-app via <em>Settings &rarr; Edit Profile</em>);</li>
+                <li><strong>Right to Erasure (&ldquo;Right to be Forgotten&rdquo;):</strong> Permanently delete your account data subject to legal retention and blockchain immutability exceptions;</li>
+                <li><strong>Right to Restrict or Object:</strong> Restrict processing or object to legitimate-interest processing where applicable;</li>
+                <li><strong>Right to Data Portability:</strong> Receive your core account data in a structured, commonly used, machine-readable format (e.g., JSON/CSV);</li>
+                <li><strong>Right to Withdraw Consent:</strong> Withdraw consent for personalized ads (via <em>Settings &rarr; Ad Privacy &amp; Consent</em>) or notifications at any time;</li>
+                <li><strong>Right to Lodge a Complaint:</strong> Contact your local Data Protection Authority (such as the EDPB member supervisory authority, UK ICO, or Swiss FDPIC).</li>
+              </ul>
+
+              <h3>12.2 California Residents (CCPA / CPRA)</h3>
+              <p>Under the California Consumer Privacy Act as amended by the California Privacy Rights Act, California residents have the right to:</p>
+              <ul>
+                <li><strong>Know &amp; Access</strong> the categories and specific pieces of Personal Information collected, sources, purposes, and third-party disclosures over the preceding 12 months;</li>
+                <li><strong>Delete</strong> Personal Information (subject to statutory anti-fraud and legal exceptions);</li>
+                <li><strong>Correct</strong> inaccurate Personal Information;</li>
+                <li><strong>Opt Out of &ldquo;Sale&rdquo; or &ldquo;Sharing&rdquo;:</strong> VROX Network does <strong>not sell</strong> Personal Information for monetary consideration. For cross-context behavioral advertising preferences involving AdMob or Meta mediation, manage consent inside <em>Settings &rarr; Ad Privacy &amp; Consent</em> or disable your Android Advertising ID;</li>
+                <li><strong>Limit Use of Sensitive Personal Information:</strong> We use identity verification data exclusively for mandatory verification and security under our Verify &amp; Purge commitment;</li>
+                <li><strong>Non-Discrimination:</strong> We will never discriminate against you for exercising any CCPA/CPRA right.</li>
+              </ul>
+
+              <h3>12.3 Other U.S. State Privacy Laws (VCDPA, CPA, CTDPA, UCPA &amp; Others)</h3>
+              <p>
+                Residents of Virginia, Colorado, Connecticut, Utah, Texas, Oregon, and other U.S. states with comprehensive privacy laws enjoy comparable rights to access, correct, delete, obtain a portable copy, opt out of targeted advertising, and appeal a declined request by replying to our determination notice or emailing <a href="mailto:support@vroxnetwork.com?subject=%5BPrivacy%20Appeal%5D">support@vroxnetwork.com</a>.
+              </p>
+
+              <h3>12.4 Brazil (LGPD) &amp; Global Pioneers</h3>
+              <p>
+                Brazilian residents under Law No. 13,709/2018 (LGPD)&mdash;and Pioneers worldwide&mdash;may request confirmation of processing, access, correction, anonymization/blocking/deletion of excessive data, portability, and information regarding third-party sharing.
+              </p>
+
+              <h3>12.5 How to Exercise Your Rights &amp; Response Timeline</h3>
+              <p>
+                Submit rights requests to <a href="mailto:support@vroxnetwork.com?subject=%5BPrivacy%20%2F%20DPO%20Request%5D">support@vroxnetwork.com</a> with the subject line <code class="inline">[Privacy / DPO Request]</code>. To protect your account from unauthorized disclosure, we will verify ownership by requiring you to email from your registered Google address and confirm basic account identifiers (never passwords or seed phrases). We respond within <strong>30 calendar days</strong> (or 45 days where permitted by U.S. state law, with notice of any extension).
+              </p>
+            </section>
+
+            <!-- SECTION 13 -->
+            <section id="s13" class="policy-section">
+              <span class="section-kicker">Section 13</span>
+              <h2>Cookies, Local Storage &amp; Mobile Identifiers</h2>
+              <p>
+                Our static informational website (<code class="inline">vroxnetwork.com</code>) is intentionally lightweight and does not operate invasive cross-site tracking cookies. Essential browser storage or standard hosting security headers may be used to preserve site reliability, prevent abuse, and improve navigation.
+              </p>
+              <p>
+                Inside the Android application, SDKs rely on standard mobile identifiers rather than traditional desktop cookies, including your Firebase Installation ID, pseudonymous <code class="inline">device_id</code>, and (subject to UMP consent and device settings) the resettable Android Advertising ID (AAID). Because mobile operating systems do not natively standardize browser &ldquo;Do Not Track&rdquo; (DNT) signals across app SDKs, please use the built-in <strong>Settings &rarr; Ad Privacy &amp; Consent</strong> control and Android OS Advertising ID settings described in Section 6.
+              </p>
+            </section>
+
+            <!-- SECTION 14 -->
+            <section id="s14" class="policy-section">
+              <span class="section-kicker">Section 14</span>
+              <h2>Children&rsquo;s &amp; Minors&rsquo; Privacy (Strict 18+ Policy)</h2>
+              <p>
+                In accordance with our <a href="/terms/">Terms of Service v2.0</a>, VROX Network is intended strictly for individuals who are at least <strong>18 years of age</strong> (or the age of legal majority in their jurisdiction, if higher). In alignment with the U.S. Children&rsquo;s Online Privacy Protection Act (COPPA), GDPR Article 8, and global child-safety standards, we do not knowingly solicit, collect, or maintain Personal Data from anyone under 18 years old.
+              </p>
+              <p>
+                If you are a parent, guardian, or user who believes a minor under 18 has registered an account or submitted Personal Data, please contact <a href="mailto:support@vroxnetwork.com?subject=%5BMinor%20Account%20Report%5D">support@vroxnetwork.com</a> immediately with subject <code class="inline">[Minor Account Report]</code>. Upon verification, we will promptly terminate the account and permanently purge the associated Personal Data from our systems.
+              </p>
+            </section>
+
+            <!-- SECTION 15 -->
+            <section id="s15" class="policy-section">
+              <span class="section-kicker">Section 15</span>
+              <h2>Updates &amp; Amendments to This Privacy Policy</h2>
+              <p>
+                We may revise this Privacy Policy periodically to reflect new platform features, updated SDKs, Phase 3/4 Solana Mainnet and KYC rollouts, or evolving legal requirements. Whenever we make material changes, we will update the <strong>Last Updated</strong> date and document version at the top of this page and, where appropriate, notify Pioneers via in-app announcement, banner notice, or official community channels (Telegram / X).
+              </p>
+              <p>
+                Your continued use of the Services after the effective date of an updated Privacy Policy constitutes acknowledgement of the revised practices. If you disagree with an updated policy, you may discontinue use and permanently delete your account via <em>Settings &rarr; Delete Account</em>.
+              </p>
+            </section>
+
+            <!-- SECTION 16 -->
+            <section id="s16" class="policy-section">
+              <span class="section-kicker">Section 16</span>
+              <h2>Contact Our Privacy &amp; Security Team</h2>
+              <p>
+                For any questions, data-protection requests, GDPR/CCPA inquiries, security vulnerability reports, or concerns regarding our &ldquo;Verify &amp; Purge&rdquo; commitment, please reach out exclusively through our verified official channels:
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Channel</th>
+                      <th>Official Address / Link</th>
+                      <th>Subject Tag / Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Privacy, DPO &amp; Account Deletion</strong></td>
+                      <td><a href="mailto:support@vroxnetwork.com?subject=%5BPrivacy%20%2F%20DPO%20Request%5D">support@vroxnetwork.com</a></td>
+                      <td>Use subject <code class="inline">[Privacy / DPO Request]</code> or <code class="inline">[Security Report]</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Partnerships &amp; Media</strong></td>
+                      <td><a href="mailto:marketing@vroxnetwork.com">marketing@vroxnetwork.com</a></td>
+                      <td>Business collaborations, press &amp; ambassador inquiries</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Official Telegram</strong></td>
+                      <td><a href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer">t.me/Vrox28</a></td>
+                      <td>Official announcements (never share private data publicly)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Official X (Twitter)</strong></td>
+                      <td><a href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer">x.com/vroxofficial</a></td>
+                      <td>Verified network updates and release notes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-amber">
+                <span class="callout-title">Anti-Phishing Reminder</span>
+                <p style="margin:0;">
+                  VROX Network staff will <strong>never</strong> DM you first asking for your Google password, one-time codes, government ID documents over Telegram/X, wallet seed phrase, or private keys. Only submit sensitive requests through verified in-app menus or <a href="mailto:support@vroxnetwork.com">support@vroxnetwork.com</a>.
+                </p>
+              </div>
+            </section>
           </div>
         </div>
       </main>
 
       <footer class="footer">
-        <div class="page-container">
-          <p class="footer-copy">&copy; 2026 VROX Network Global. Empowering the decentralized future on Solana.</p>
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-brand">
+                <img src="/public/assets/logo-vrox.png" alt="VROX Network" />
+                <span>VROX Network</span>
+              </div>
+              <p class="footer-description">Decentralized cloud-mining virtualization platform engineered for global scale on the Solana blockchain.</p>
+              <div class="social-buttons">
+                <a class="social-button" href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                  <img src="/public/assets/icon-telegram.png" alt="Telegram" />
+                </a>
+                <a class="social-button" href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.637 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932L18.901 1.153ZM17.61 20.644h2.039L6.486 3.24H4.298L17.61 20.644Z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="footer-title">Platform</h4>
+              <ul class="footer-links">
+                <li><a href="/#about">About Us</a></li>
+                <li><a href="/whitepaper/">Official Whitepaper</a></li>
+                <li><a href="/knowledge-hub/">Knowledge Hub</a></li>
+                <li><a href="/#roadmap">Roadmap</a></li>
+                <li><a href="/download/">Download App</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-title">Legal</h4>
+              <ul class="footer-links">
+                <li><a href="/privacy-policy/">Privacy Policy v2.0</a></li>
+                <li><a href="/terms/">Terms of Service v2.0</a></li>
+                <li><a href="/app-ads.txt">App-Ads.txt</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-title">Community</h4>
+              <ul class="footer-links">
+                <li><a href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer">Telegram Channel</a></li>
+                <li><a href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                <li><a href="/support/">Support Center</a></li>
+                <li><a href="mailto:support@vroxnetwork.com">support@vroxnetwork.com</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 VROX Network Global. All rights reserved. Empowering the decentralized future on Solana.</p>
+            <p class="footer-copy">Privacy Policy v2.0 &bull; Effective December 29, 2026</p>
+          </div>
         </div>
       </footer>
     </div>
 
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
     <script>
-      const mobileToggle = document.getElementById('mobile-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      mobileToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('open');
-      });
-      mobileMenu.addEventListener('click', (e) => {
-        if (event.target.matches('a')) mobileMenu.classList.remove('open');
-      });
+      (function () {
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const progressBar = document.getElementById('reading-progress');
+        const backToTop = document.getElementById('back-to-top');
+        const tocLinks = Array.from(document.querySelectorAll('#sidebar-toc a'));
+        const sections = tocLinks
+          .map((link) => document.querySelector(link.getAttribute('href')))
+          .filter(Boolean);
+
+        if (mobileToggle && mobileMenu) {
+          mobileToggle.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+          mobileMenu.addEventListener('click', (e) => {
+            if (e.target && e.target.matches('a')) {
+              mobileMenu.classList.remove('open');
+              mobileToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        document.querySelectorAll('.toc-mobile a').forEach((link) => {
+          link.addEventListener('click', () => {
+            const details = link.closest('details');
+            if (details) details.open = false;
+          });
+        });
+
+        function updateScrollUI() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) progressBar.style.width = pct + '%';
+          if (backToTop) backToTop.classList.toggle('visible', scrollTop > 400);
+        }
+
+        window.addEventListener('scroll', updateScrollUI, { passive: true });
+        updateScrollUI();
+
+        if (backToTop) {
+          backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if ('IntersectionObserver' in window && sections.length > 0) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((entry) => entry.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+              if (visible.length > 0) {
+                const activeId = '#' + visible[0].target.id;
+                tocLinks.forEach((a) => {
+                  a.classList.toggle('active', a.getAttribute('href') === activeId);
+                });
+              }
+            },
+            { rootMargin: '-100px 0px -65% 0px', threshold: [0, 0.25] }
+          );
+          sections.forEach((sec) => observer.observe(sec));
+          tocLinks[0].classList.add('active');
+        }
+      })();
     </script>
   </body>
 </html>
