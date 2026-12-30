@@ -6,10 +6,19 @@
     <title>Official Whitepaper v2.0 | VROX Network — Solana Cloud Mining &amp; 20B Tokenomics</title>
     <meta name="description" content="Read VROX Network Official Technical Whitepaper v2.0 (12 Chapters). Explore our Solana SPL architecture, 20,000,000,000 $VROX allocation, 12-month cliff & 48-month linear team vesting, deflationary burn protocols, cloud-mining virtualization, utility flywheel, KYC Verify & Purge, and Mainnet migration roadmap." />
     <link rel="canonical" href="https://vroxnetwork.com/whitepaper/" />
+    <meta name="theme-color" content="#0B0817" />
     <meta property="og:title" content="Official Technical Whitepaper v2.0 | VROX Network" />
     <meta property="og:description" content="12-chapter institutional whitepaper detailing VROX Network's Solana architecture, 20B $VROX tokenomics, anti-dumping team vesting, deflationary burns, and Verify & Purge KYC." />
     <meta property="og:url" content="https://vroxnetwork.com/whitepaper/" />
     <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://vroxnetwork.com/icon-maskable-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://vroxnetwork.com/whitepaper/" />
+    <meta name="twitter:title" content="Official Technical Whitepaper v2.0 | VROX Network" />
+    <meta name="twitter:description" content="12-chapter institutional whitepaper detailing VROX Network's Solana architecture, 20B $VROX tokenomics, vesting, burns, and Verify & Purge KYC." />
+    <meta name="twitter:image" content="https://vroxnetwork.com/icon-maskable-512x512.png" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -175,7 +184,15 @@
         padding: 8px;
       }
 
-      .mobile-toggle span { display: block; width: 100%; height: 2px; background: #FFFFFF; border-radius: 999px; }
+      :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+      .mobile-toggle span { display: block; width: 100%; height: 2px; background: #FFFFFF; border-radius: 999px; transition: transform 0.25s ease; transform-origin: center; }
+      .mobile-toggle.open span:first-child { transform: translateY(4px) rotate(45deg); }
+      .mobile-toggle.open span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
 
       .mobile-menu {
         position: fixed;
@@ -682,7 +699,7 @@
     <div class="page-shell">
       <nav class="nav-bar" aria-label="Main navigation">
         <a href="/" class="nav-brand">
-          <img src="/public/assets/logo-vrox.png" alt="VROX Network Logo" />
+          <img src="/favicon-96x96.png" alt="VROX Network Logo" width="38" height="38" />
           <span>VROX Network</span>
         </a>
         <div class="nav-links">
@@ -711,7 +728,7 @@
       <main class="doc-wrapper">
         <header class="doc-hero">
           <div class="hero-top">
-            <img src="/public/assets/logo-vrox.png" alt="VROX Network Emblem" class="wp-logo" />
+            <img src="/favicon-192x192.png" alt="VROX Network Emblem" class="wp-logo" width="64" height="64" />
             <div class="doc-badge">OFFICIAL TECHNICAL WHITEPAPER &bull; v2.0 &bull; 12 CHAPTERS</div>
           </div>
           <h1 class="doc-title">VROX NETWORK</h1>
@@ -1191,13 +1208,13 @@
           <div class="footer-grid">
             <div>
               <div class="footer-brand">
-                <img src="/public/assets/logo-vrox.png" alt="VROX Network" />
+                <img src="/favicon-96x96.png" alt="VROX Network" width="36" height="36" />
                 <span>VROX Network</span>
               </div>
               <p class="footer-description">Decentralized cloud-mining virtualization platform engineered for global scale on the Solana blockchain.</p>
               <div class="social-buttons">
                 <a class="social-button" href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                  <img src="/public/assets/icon-telegram.png" alt="Telegram" />
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.69-.88-.48-1.38-.78-2.23-1.33-1-.64-.35-.99.22-1.67.15-.17 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.46-.51.35-.97.52-1.39.51-.46-.01-1.33-.26-1.98-.47-.8-.26-1.42-.4-1.36-.85.03-.23.48-.47 1.34-.72 5.27-2.29 8.78-3.8 10.55-4.52.52-.2.99-.33 1.33-.32.34.01.76.1.97.33.15.16.2.37.18.59z"/></svg>
                 </a>
                 <a class="social-button" href="https://x.com/vroxofficial" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.637 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932L18.901 1.153ZM17.61 20.644h2.039L6.486 3.24H4.298L17.61 20.644Z"/></svg>
@@ -1260,14 +1277,21 @@
           .filter(Boolean);
 
         if (mobileToggle && mobileMenu) {
-          mobileToggle.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.toggle('open');
-            mobileToggle.setAttribute('aria-expanded', String(isOpen));
-          });
+          const setMenu = (open) => {
+            mobileMenu.classList.toggle('open', open);
+            mobileToggle.classList.toggle('open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+            mobileToggle.setAttribute('aria-expanded', String(open));
+            mobileToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          };
+          mobileToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
           mobileMenu.addEventListener('click', (e) => {
-            if (e.target && e.target.matches('a')) {
-              mobileMenu.classList.remove('open');
-              mobileToggle.setAttribute('aria-expanded', 'false');
+            if (e.target && e.target.matches('a')) setMenu(false);
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+              setMenu(false);
+              mobileToggle.focus();
             }
           });
         }
