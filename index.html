@@ -160,7 +160,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/common.css" />
 
     <style>
@@ -1113,10 +1113,486 @@
         margin-bottom: 28px;
       }
 
+      /* Dual-Depth 3D Phone Stage */
+      .phone-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1100px;
+      }
+
+      .phone-tilt {
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.18s ease-out;
+        z-index: 2;
+      }
+
+      .phone-depth {
+        position: absolute;
+        right: -18px;
+        top: 34px;
+        width: 224px;
+        padding: 8px;
+        border-radius: 34px;
+        background: linear-gradient(155deg, rgba(153, 69, 255, 0.35), rgba(0, 217, 192, 0.12));
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+        transform: rotate(9deg) translateZ(-40px) scale(0.92);
+        opacity: 0.62;
+        z-index: 1;
+        pointer-events: none;
+        filter: saturate(0.88);
+      }
+
+      .phone-depth img {
+        width: 100%;
+        aspect-ratio: 9 / 16.1;
+        object-fit: cover;
+        border-radius: 26px;
+      }
+
+      .phone-screen,
+      .showcase-phone-inner {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .phone-screen::after,
+      .showcase-phone-inner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 36%, transparent 72%, rgba(0, 217, 192, 0.08) 100%);
+        pointer-events: none;
+      }
+
+      .showcase-phone-inner {
+        border-radius: 28px;
+      }
+
+      @media (max-width: 959px) {
+        .phone-depth {
+          display: none;
+        }
+      }
+
+      /* Live Mining Rate & Multiplier Simulator */
+      .calc-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      @media (min-width: 860px) {
+        .calc-grid {
+          grid-template-columns: 1.12fr 0.88fr;
+          align-items: stretch;
+        }
+      }
+
+      .calc-card {
+        padding: 36px 32px;
+      }
+
+      .calc-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .calc-value-pill {
+        padding: 6px 14px;
+        border-radius: 99px;
+        background: var(--teal-dim);
+        border: 1px solid rgba(0, 217, 192, 0.38);
+        color: var(--teal);
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .calc-slider {
+        width: 100%;
+        height: 8px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.1);
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+        cursor: pointer;
+        margin: 8px 0 18px;
+      }
+
+      .calc-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--emerald), var(--teal));
+        border: 3px solid #0B0817;
+        box-shadow: 0 0 16px rgba(0, 217, 192, 0.65);
+        cursor: pointer;
+      }
+
+      .calc-slider::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--emerald), var(--teal));
+        border: 3px solid #0B0817;
+        box-shadow: 0 0 16px rgba(0, 217, 192, 0.65);
+        cursor: pointer;
+      }
+
+      .preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+
+      .preset-btn {
+        padding: 7px 14px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-body);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .preset-btn:hover,
+      .preset-btn.active {
+        border-color: var(--teal);
+        background: var(--teal-dim);
+        color: var(--teal);
+      }
+
+      .boost-toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+
+      .switch-btn {
+        position: relative;
+        width: 52px;
+        height: 28px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        cursor: pointer;
+        transition: background 0.25s ease, border-color 0.25s ease;
+        flex-shrink: 0;
+        padding: 0;
+      }
+
+      .switch-btn::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        transition: transform 0.25s ease;
+      }
+
+      .switch-btn[aria-checked="true"] {
+        background: linear-gradient(135deg, var(--emerald), var(--teal));
+        border-color: transparent;
+      }
+
+      .switch-btn[aria-checked="true"]::after {
+        transform: translateX(24px);
+        background: #0B0817;
+      }
+
+      .calc-output {
+        padding: 36px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        border-color: rgba(0, 217, 192, 0.3);
+        background: linear-gradient(160deg, rgba(16, 26, 44, 0.85) 0%, rgba(16, 12, 34, 0.9) 100%);
+      }
+
+      .calc-big-mult {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 5vw, 4.2rem);
+        font-weight: 700;
+        line-height: 1;
+        margin: 8px 0 4px;
+      }
+
+      .calc-bar-track {
+        width: 100%;
+        height: 10px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .calc-bar-fill {
+        height: 100%;
+        width: 16%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--violet) 0%, var(--emerald) 55%, var(--teal) 100%);
+        transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .calc-breakdown {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .calc-stat {
+        padding: 12px 10px;
+        border-radius: 12px;
+        background: rgba(7, 5, 18, 0.65);
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .calc-stat strong {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.94rem;
+        color: #FFFFFF;
+      }
+
+      .calc-stat span {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+
+      /* Interactive Tokenomics Donut */
+      .donut-seg {
+        cursor: pointer;
+        transition: stroke-width 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
+      }
+
+      .donut-seg.dimmed {
+        opacity: 0.32;
+      }
+
+      .donut-seg.highlighted {
+        stroke-width: 4.5;
+        filter: drop-shadow(0 0 3px currentColor);
+      }
+
+      .alloc-item {
+        cursor: pointer;
+      }
+
+      .alloc-item.highlighted {
+        border-color: var(--teal) !important;
+        box-shadow: 0 12px 32px rgba(0, 217, 192, 0.16);
+      }
+
+      /* Visual 60-Month Team Vesting Timeline */
+      .vesting-card {
+        margin-top: 26px;
+        padding: 28px 30px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(20, 32, 58, 0.66) 0%, rgba(16, 12, 34, 0.84) 100%);
+        border: 1px solid rgba(66, 165, 245, 0.34);
+      }
+
+      .vesting-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .vesting-bar {
+        display: flex;
+        height: 44px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        margin-bottom: 10px;
+      }
+
+      .vest-cliff {
+        width: 20%;
+        background: repeating-linear-gradient(
+          -45deg,
+          rgba(251, 191, 36, 0.22),
+          rgba(251, 191, 36, 0.22) 8px,
+          rgba(15, 23, 42, 0.85) 8px,
+          rgba(15, 23, 42, 0.85) 16px
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #FCD34D;
+        border-right: 2px solid #FBBF24;
+        padding: 0 6px;
+        text-align: center;
+      }
+
+      .vest-linear {
+        width: 80%;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.28) 0%, rgba(0, 217, 192, 0.38) 65%, rgba(74, 222, 128, 0.45) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #E0F2FE;
+        padding: 0 12px;
+        text-align: center;
+      }
+
+      .vesting-years {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+
+      /* Connected Horizontal Roadmap Progress Rail */
+      .roadmap-rail {
+        display: none;
+        position: relative;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 42px 26px;
+        height: 18px;
+      }
+
+      @media (min-width: 1024px) {
+        .roadmap-rail {
+          display: flex;
+        }
+      }
+
+      .roadmap-rail::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0.2) 6px, transparent 6px, transparent 12px);
+      }
+
+      .roadmap-rail::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 24%;
+        height: 3px;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--emerald), var(--teal));
+        box-shadow: 0 0 14px rgba(0, 217, 192, 0.65);
+      }
+
+      .rail-dot {
+        position: relative;
+        z-index: 1;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #100C22;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .rail-dot.active {
+        background: var(--emerald);
+        border-color: #FFFFFF;
+        box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.2), 0 0 20px var(--emerald);
+      }
+
+      /* Quick-Answers FAQ Preview */
+      .faq-preview-list {
+        max-width: 860px;
+        margin: 0 auto;
+        display: grid;
+        gap: 12px;
+      }
+
+      .faq-preview-item {
+        border-radius: 16px;
+        background: var(--surface-glass);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: border-color 0.22s ease;
+      }
+
+      .faq-preview-item:hover,
+      .faq-preview-item[open] {
+        border-color: var(--border-strong);
+      }
+
+      .faq-preview-item summary {
+        padding: 20px 24px;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #FFFFFF;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .faq-preview-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-preview-item summary::after {
+        content: '+';
+        color: var(--teal);
+        font-size: 1.4rem;
+        line-height: 1;
+        transition: transform 0.22s ease;
+        flex-shrink: 0;
+      }
+
+      .faq-preview-item[open] summary::after {
+        transform: rotate(45deg);
+      }
+
+      .faq-preview-body {
+        padding: 0 24px 20px;
+        color: var(--text-body);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
       @media (max-width: 640px) {
         .hero { padding: 98px 0 64px; }
         .section { padding: 72px 0; }
         .showcase-panel { padding: 28px 20px; }
+        .calc-card, .calc-output { padding: 24px 20px; }
+        .vesting-card { padding: 22px 18px; }
+        .vest-cliff { font-size: 0.62rem; }
+        .vest-linear { font-size: 0.64rem; }
         .wp-banner { padding: 36px 20px; }
       }
     </style>
@@ -1155,6 +1631,7 @@
         <!-- Cinematic Split Hero -->
         <section id="top" class="hero">
           <div class="hero-bg" aria-hidden="true"></div>
+          <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
           <div class="hero-scrim" aria-hidden="true"></div>
           <div class="container">
             <div class="hero-grid">
@@ -1210,24 +1687,60 @@
 
               <div class="hero-visual">
                 <div class="phone-halo" aria-hidden="true"></div>
-                <div class="float-chip c1">
-                  <span class="dot" style="background: #4ADE80;"></span>
-                  24h Cloud Session &bull; 0% Battery
-                </div>
-                <div class="phone-frame">
-                  <div class="phone-screen">
-                    <img src="/public/assets/3.jpg" alt="VROX Network Cloud Mining App Screen" width="266" height="476" fetchpriority="high" />
+                <div class="phone-stage" id="phone-stage">
+                  <div class="phone-depth" aria-hidden="true">
+                    <img src="/public/assets/6.jpeg" alt="" width="208" height="372" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="float-chip c1">
+                    <span class="dot" style="background: #4ADE80;"></span>
+                    <span id="hero-timer">SESSION LIVE &bull; 23:59:42 &bull; 0% CPU</span>
+                  </div>
+                  <div class="phone-tilt" id="phone-tilt">
+                    <div class="phone-frame">
+                      <div class="phone-screen">
+                        <img src="/public/assets/3.jpg" alt="VROX Network Cloud Mining App Screen" width="266" height="476" fetchpriority="high" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="float-chip c2">
+                    <span class="dot" style="background: #FBBF24;"></span>
+                    Unmined Supply Burn at TGE
+                  </div>
+                  <div class="float-chip c3">
+                    <span class="dot" style="background: #00D9C0;"></span>
+                    +25% Permanent Ref Boost
                   </div>
                 </div>
-                <div class="float-chip c2">
-                  <span class="dot" style="background: #FBBF24;"></span>
-                  Unmined Supply Burn at TGE
-                </div>
-                <div class="float-chip c3">
-                  <span class="dot" style="background: #00D9C0;"></span>
-                  +25% Permanent Ref Boost
-                </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seamless Infinite Ecosystem Marquee Ticker -->
+        <section class="marquee-section" aria-label="Ecosystem highlights">
+          <div class="marquee-wrap">
+            <div class="marquee-track">
+              <span class="marquee-pill"><span class="m-dot"></span>Solana SPL</span>
+              <span class="marquee-pill"><span class="m-dot"></span>65,000+ TPS PoH</span>
+              <span class="marquee-pill"><span class="m-dot"></span>20B Fixed Hard Cap</span>
+              <span class="marquee-pill"><span class="m-dot"></span>Zero Battery Drain</span>
+              <span class="marquee-pill"><span class="m-dot"></span>Supabase AES-256</span>
+              <span class="marquee-pill"><span class="m-dot"></span>Verify &amp; Purge KYC</span>
+              <span class="marquee-pill"><span class="m-dot"></span>12M Cliff + 48M Vesting</span>
+              <span class="marquee-pill"><span class="m-dot"></span>Raydium &amp; Jupiter Ready</span>
+              <span class="marquee-pill"><span class="m-dot"></span>5 Arcade Mini-Games</span>
+              <span class="marquee-pill"><span class="m-dot"></span>15+ Global Languages</span>
+              <!-- Duplicate for seamless infinite scroll -->
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Solana SPL</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>65,000+ TPS PoH</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>20B Fixed Hard Cap</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Zero Battery Drain</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Supabase AES-256</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Verify &amp; Purge KYC</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>12M Cliff + 48M Vesting</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Raydium &amp; Jupiter Ready</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>5 Arcade Mini-Games</span>
+              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>15+ Global Languages</span>
             </div>
           </div>
         </section>
@@ -1236,23 +1749,23 @@
         <section class="metrics-strip" aria-label="Network metrics and tokenomics highlights">
           <div class="container">
             <div class="metrics-grid reveal">
-              <div class="metric-tile">
-                <div class="metric-val">20B <span>$VROX</span></div>
+              <div class="metric-tile glass-card">
+                <div class="metric-val"><span data-count="20" data-suffix="B" style="color:#FFFFFF;">20B</span> <span>$VROX</span></div>
                 <div class="metric-lbl">Fixed Hard Cap</div>
                 <div class="metric-sub">Mint authority revoked on launch</div>
               </div>
-              <div class="metric-tile">
-                <div class="metric-val">60% <span>(12B)</span></div>
+              <div class="metric-tile glass-card">
+                <div class="metric-val"><span data-count="60" data-suffix="%" style="color:#FFFFFF;">60%</span> <span>(12B)</span></div>
                 <div class="metric-lbl">Community Pool</div>
                 <div class="metric-sub">Zero private VC pre-sale rounds</div>
               </div>
-              <div class="metric-tile">
-                <div class="metric-val">65K+ <span>TPS</span></div>
+              <div class="metric-tile glass-card">
+                <div class="metric-val"><span data-count="65" data-suffix="K+" style="color:#FFFFFF;">65K+</span> <span>TPS</span></div>
                 <div class="metric-lbl">Solana PoH Speed</div>
                 <div class="metric-sub">Near-zero gas &amp; fast finality</div>
               </div>
-              <div class="metric-tile">
-                <div class="metric-val">10K+ <span>/ 99.9%</span></div>
+              <div class="metric-tile glass-card">
+                <div class="metric-val">10K+ <span>/ <span data-count="99.9" data-decimals="1" data-suffix="%">99.9%</span></span></div>
                 <div class="metric-lbl">Early Miners &amp; Uptime</div>
                 <div class="metric-sub">1M+ $VROX mined in 15+ languages</div>
               </div>
@@ -1298,6 +1811,81 @@
                   <li><span class="check">&#10003;</span><span>Permanent Early Bird Adopter status for the first 10,000 qualifying Pioneers.</span></li>
                 </ul>
                 <a href="/download/" class="btn-teal">Get on Android &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Mining Rate & Multiplier Simulator -->
+        <section id="calculator" class="section">
+          <div class="container">
+            <div class="section-head center reveal">
+              <span class="section-kicker">// Live Multiplier Simulator</span>
+              <h2 class="section-title">Simulate Your <span class="gradient-text">Cloud-Mining Speed</span></h2>
+              <p class="section-copy">
+                Powered by the exact Whitepaper v2.0 Chapter 03 reward formula — invite genuine Pioneers and stack your optional 1-hour boost.
+              </p>
+            </div>
+
+            <div class="calc-grid reveal">
+              <div class="glass-card calc-card">
+                <div class="calc-header-row">
+                  <label for="calc-refs" style="font-family: var(--font-display); font-weight: 700; font-size: 1.08rem;">Active Invited Pioneers</label>
+                  <span class="calc-value-pill" id="calc-refs-out">4 Pioneers</span>
+                </div>
+                <input type="range" id="calc-refs" class="calc-slider" min="0" max="50" value="4" step="1" />
+                <div class="preset-row" aria-label="Referral presets">
+                  <button type="button" class="preset-btn" data-refs="0">Solo (0)</button>
+                  <button type="button" class="preset-btn active" data-refs="4">Circle (4)</button>
+                  <button type="button" class="preset-btn" data-refs="15">Builder (15)</button>
+                  <button type="button" class="preset-btn" data-refs="50">Elite (50)</button>
+                </div>
+
+                <div class="boost-toggle-row">
+                  <div>
+                    <strong style="display: block; font-family: var(--font-display); font-size: 1rem;">Optional 1-Hour Boost (+10%)</strong>
+                    <span style="font-size: 0.84rem; color: var(--text-muted);">Stackable ad-supported boost window inside the app.</span>
+                  </div>
+                  <button type="button" class="switch-btn" id="calc-boost" role="switch" aria-checked="true" aria-label="Toggle optional 1-hour +10% mining boost"></button>
+                </div>
+
+                <p style="margin: 22px 0 0; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); line-height: 1.6;">
+                  hourlyRate = baseRate &times; (1 + activeRefs &times; 0.25 + boost ? 0.10 : 0)
+                </p>
+              </div>
+
+              <div class="glass-card calc-output">
+                <div>
+                  <span class="pill-badge">Total Speed Multiplier</span>
+                  <div class="calc-big-mult gradient-text" id="calc-mult">2.10x</div>
+                  <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">Relative to base global mining rate</p>
+                </div>
+
+                <div class="calc-bar-track" aria-hidden="true">
+                  <div class="calc-bar-fill" id="calc-bar"></div>
+                </div>
+
+                <div class="calc-breakdown">
+                  <div class="calc-stat">
+                    <strong>1.00x</strong>
+                    <span>Base Rate</span>
+                  </div>
+                  <div class="calc-stat">
+                    <strong id="calc-ref-bonus" style="color: var(--teal);">+100%</strong>
+                    <span>Referral Bonus</span>
+                  </div>
+                  <div class="calc-stat">
+                    <strong id="calc-boost-bonus" style="color: var(--emerald);">+10%</strong>
+                    <span>1h Boost</span>
+                  </div>
+                </div>
+
+                <div>
+                  <a href="/download/" class="btn-teal" style="width: 100%; justify-content: center;">Start Your 24h Session Free &rarr;</a>
+                  <p style="margin: 12px 0 0; font-size: 0.74rem; color: var(--text-muted); text-align: center;">
+                    Live global base rate scales dynamically by network milestones per Whitepaper v2.0 Ch. 03.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -1363,18 +1951,19 @@
 
             <div class="tokenomics-top reveal">
               <div class="glass-card chart-card">
-                <span class="pill-badge">Total Supply: 20,000,000,000 $VROX</span>
+                <span class="pill-badge">Hover or tap any slice to inspect</span>
                 <div class="donut-wrap">
-                  <svg viewBox="0 0 36 36" role="img" aria-label="VROX allocation chart: 60% Community, 15% Team, 15% Ecosystem, 5% Liquidity, 5% Marketing" style="width: 100%; height: 100%; transform: rotate(-90deg);">
-                    <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#BA68C8" stroke-width="3.6" stroke-dasharray="60 40" stroke-dashoffset="0"></circle>
-                    <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#42A5F5" stroke-width="3.6" stroke-dasharray="15 85" stroke-dashoffset="-60"></circle>
-                    <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#00D9C0" stroke-width="3.6" stroke-dasharray="15 85" stroke-dashoffset="-75"></circle>
-                    <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#FFD54F" stroke-width="3.6" stroke-dasharray="5 95" stroke-dashoffset="-90"></circle>
-                    <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#EF5350" stroke-width="3.6" stroke-dasharray="5 95" stroke-dashoffset="-95"></circle>
+                  <svg id="donut-svg" viewBox="0 0 36 36" role="img" aria-label="Interactive VROX allocation chart: 60% Community, 15% Team, 15% Ecosystem, 5% Liquidity, 5% Marketing" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                    <circle class="donut-seg" data-alloc="comm" cx="18" cy="18" r="15.915" fill="transparent" stroke="#BA68C8" stroke-width="3.6" stroke-dasharray="60 40" stroke-dashoffset="0"></circle>
+                    <circle class="donut-seg" data-alloc="team" cx="18" cy="18" r="15.915" fill="transparent" stroke="#42A5F5" stroke-width="3.6" stroke-dasharray="15 85" stroke-dashoffset="-60"></circle>
+                    <circle class="donut-seg" data-alloc="eco" cx="18" cy="18" r="15.915" fill="transparent" stroke="#00D9C0" stroke-width="3.6" stroke-dasharray="15 85" stroke-dashoffset="-75"></circle>
+                    <circle class="donut-seg" data-alloc="liq" cx="18" cy="18" r="15.915" fill="transparent" stroke="#FFD54F" stroke-width="3.6" stroke-dasharray="5 95" stroke-dashoffset="-90"></circle>
+                    <circle class="donut-seg" data-alloc="mkt" cx="18" cy="18" r="15.915" fill="transparent" stroke="#EF5350" stroke-width="3.6" stroke-dasharray="5 95" stroke-dashoffset="-95"></circle>
                   </svg>
-                  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;">
-                    <span style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: #FFFFFF;">100%</span>
-                    <span style="font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); letter-spacing: 0.14em;">ALLOCATION</span>
+                  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; padding: 0 24px;">
+                    <span id="donut-pct" style="font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: #FFFFFF; line-height: 1.05;">100%</span>
+                    <span id="donut-amt" style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--teal); letter-spacing: 0.08em; margin-top: 3px;">20B $VROX</span>
+                    <span id="donut-lbl" style="font-size: 0.66rem; color: var(--text-muted); margin-top: 2px;">TOTAL SUPPLY</span>
                   </div>
                 </div>
                 <div class="alloc-bar" aria-hidden="true">
@@ -1407,7 +1996,7 @@
             </div>
 
             <div class="alloc-grid reveal">
-              <article class="alloc-item" style="border-color: rgba(186, 104, 200, 0.28); background: rgba(186, 104, 200, 0.05);">
+              <article class="alloc-item" data-alloc="comm" style="border-color: rgba(186, 104, 200, 0.28); background: rgba(186, 104, 200, 0.05);">
                 <div class="alloc-dot-row" style="color: #E1BEE7;">
                   <span class="alloc-dot" style="background: #BA68C8; box-shadow: 0 0 10px #9C27B0;"></span>
                   60% &bull; 12 Billion
@@ -1416,7 +2005,7 @@
                 <p>Cloud mining, airdrops, referrals, daily quests, and arcade mini-games. Zero VC access.</p>
               </article>
 
-              <article class="alloc-item" style="border-color: rgba(66, 165, 245, 0.28); background: rgba(66, 165, 245, 0.05);">
+              <article class="alloc-item" data-alloc="team" style="border-color: rgba(66, 165, 245, 0.28); background: rgba(66, 165, 245, 0.05);">
                 <div class="alloc-dot-row" style="color: #BBDEFB;">
                   <span class="alloc-dot" style="background: #42A5F5; box-shadow: 0 0 10px #2196F3;"></span>
                   15% &bull; 3 Billion
@@ -1425,7 +2014,7 @@
                 <p>12-month 0% cliff followed by 48-month linear vesting (~2.083%/month). Full lock = 5 years.</p>
               </article>
 
-              <article class="alloc-item" style="border-color: rgba(0, 217, 192, 0.28); background: rgba(0, 217, 192, 0.05);">
+              <article class="alloc-item" data-alloc="eco" style="border-color: rgba(0, 217, 192, 0.28); background: rgba(0, 217, 192, 0.05);">
                 <div class="alloc-dot-row" style="color: #B2F5EA;">
                   <span class="alloc-dot" style="background: #00D9C0; box-shadow: 0 0 10px #00D9C0;"></span>
                   15% &bull; 3 Billion
@@ -1434,7 +2023,7 @@
                 <p>Strategic Solana partnerships, product R&amp;D, security audits, and withdrawal gas reserve.</p>
               </article>
 
-              <article class="alloc-item" style="border-color: rgba(255, 213, 79, 0.28); background: rgba(255, 213, 79, 0.05);">
+              <article class="alloc-item" data-alloc="liq" style="border-color: rgba(255, 213, 79, 0.28); background: rgba(255, 213, 79, 0.05);">
                 <div class="alloc-dot-row" style="color: #FFECB3;">
                   <span class="alloc-dot" style="background: #FFD54F; box-shadow: 0 0 10px #FFC107;"></span>
                   5% &bull; 1 Billion
@@ -1443,7 +2032,7 @@
                 <p>Deep liquidity pools across Raydium, Jupiter, and future exchange applications post-TGE.</p>
               </article>
 
-              <article class="alloc-item" style="border-color: rgba(239, 83, 80, 0.28); background: rgba(239, 83, 80, 0.05);">
+              <article class="alloc-item" data-alloc="mkt" style="border-color: rgba(239, 83, 80, 0.28); background: rgba(239, 83, 80, 0.05);">
                 <div class="alloc-dot-row" style="color: #FFCDD2;">
                   <span class="alloc-dot" style="background: #EF5350; box-shadow: 0 0 10px #F44336;"></span>
                   5% &bull; 1 Billion
@@ -1453,9 +2042,26 @@
               </article>
             </div>
 
-            <div class="vesting-strip reveal">
-              <div><strong>60-Month Team Protection Covenant:</strong> Core contributors have <strong>0% unlocked</strong> during Year 1 post-TGE, then unlock ~62.5M $VROX/month over 48 months.</div>
-              <a href="/whitepaper/#ch07" style="color: #60A5FA; font-weight: 700; text-decoration: none; white-space: nowrap;">Inspect Vesting Protocol &rarr;</a>
+            <div class="vesting-card reveal">
+              <div class="vesting-header">
+                <div>
+                  <span class="section-kicker" style="margin-bottom: 4px;">// Anti-Dumping Vesting Timeline</span>
+                  <strong style="font-family: var(--font-display); font-size: 1.2rem;">60-Month (5-Year) Team Protection Covenant</strong>
+                </div>
+                <a href="/whitepaper/#ch07" style="color: #60A5FA; font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap;">Inspect Ch. 07 &rarr;</a>
+              </div>
+              <div class="vesting-bar" role="img" aria-label="60-month team vesting timeline: Months 1 to 12 locked cliff at 0 percent, Months 13 to 60 linear unlock at approximately 2.083 percent per month">
+                <div class="vest-cliff">M1&ndash;12: 0% CLIFF</div>
+                <div class="vest-linear">M13&ndash;60: Linear Unlock &bull; ~2.083%/mo (~62.5M $VROX/mo)</div>
+              </div>
+              <div class="vesting-years">
+                <span>TGE</span>
+                <span>Year 1</span>
+                <span>Year 2</span>
+                <span>Year 3</span>
+                <span>Year 4</span>
+                <span>Year 5</span>
+              </div>
             </div>
           </div>
         </section>
@@ -1574,6 +2180,13 @@
               <p class="section-copy">Aligned verbatim with Whitepaper v2.0 Chapter 11 — transparent delivery milestones focused on real users and fair distribution.</p>
             </div>
 
+            <div class="roadmap-rail reveal" aria-hidden="true">
+              <span class="rail-dot active"></span>
+              <span class="rail-dot"></span>
+              <span class="rail-dot"></span>
+              <span class="rail-dot"></span>
+            </div>
+
             <div class="roadmap-grid reveal">
               <article class="glass-card phase-card active-phase">
                 <div class="phase-head">
@@ -1627,6 +2240,54 @@
                   <li>Gas-Free External Solana Withdrawals</li>
                 </ul>
               </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick-Answers FAQ Preview -->
+        <section id="faq" class="section" style="padding-top: 24px;">
+          <div class="container">
+            <div class="section-head center reveal">
+              <span class="section-kicker">// Quick Answers</span>
+              <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+              <p class="section-copy">Straight answers on mining safety, supply burn, team vesting, KYC privacy, and Mainnet withdrawals.</p>
+            </div>
+
+            <div class="faq-preview-list reveal">
+              <details class="faq-preview-item" open>
+                <summary>Does VROX cloud mining drain my phone battery or overheat my device?</summary>
+                <div class="faq-preview-body">
+                  No. VROX Network runs <strong>Proprietary Cloud-Mining Virtualization</strong> inside isolated server-authoritative UTC Edge Functions. Zero local CPU hashing, zero thermal strain, and zero battery impact — just tap once every 24 hours.
+                </div>
+              </details>
+              <details class="faq-preview-item">
+                <summary>What happens to unmined $VROX tokens at Phase 4 Mainnet launch?</summary>
+                <div class="faq-preview-body">
+                  Every unmined token left in the 12 Billion Community Pool at Phase 4 TGE is <strong>immediately and permanently burned on-chain</strong>, and Solana SPL mint authority is permanently revoked so zero new tokens can ever be minted.
+                </div>
+              </details>
+              <details class="faq-preview-item">
+                <summary>Can the core team dump tokens after launch?</summary>
+                <div class="faq-preview-body">
+                  No. The 15% Team &amp; Advisors allocation is locked under a <strong>12-month 0% cliff</strong> followed by <strong>48-month linear vesting</strong> (~2.083%/month), requiring 5 full years post-TGE to unlock completely.
+                </div>
+              </details>
+              <details class="faq-preview-item">
+                <summary>How does the &ldquo;Verify &amp; Purge&rdquo; KYC privacy policy protect my ID?</summary>
+                <div class="faq-preview-body">
+                  Once your human uniqueness (18+) is verified, raw ID images and liveness artifacts are <strong>automatically and permanently purged immediately</strong> — leaving only a Verified flag, a non-reversible uniqueness hash, and your bound Solana wallet address.
+                </div>
+              </details>
+              <details class="faq-preview-item">
+                <summary>When and where can I withdraw my mined $VROX tokens?</summary>
+                <div class="faq-preview-body">
+                  External withdrawals open in <strong>Phase 4</strong> following the Solana Mainnet Launch &amp; TGE. Verified Pioneers will be able to withdraw gas-free to any external Solana SPL wallet (such as Phantom) or supported exchange.
+                </div>
+              </details>
+            </div>
+
+            <div style="text-align: center; margin-top: 28px;" class="reveal">
+              <a href="/support/" class="btn-glass">Search All 20 FAQs in Support Center &rarr;</a>
             </div>
           </div>
         </section>
@@ -1854,6 +2515,126 @@
               selectTab(prev.dataset.tab);
             }
           });
+        });
+
+        // Subtle Mouse-Driven 3D Phone Tilt
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const stage = document.getElementById('phone-stage');
+        const tilt = document.getElementById('phone-tilt');
+        if (stage && tilt && finePointer && !prefersReduced) {
+          stage.addEventListener('pointermove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            tilt.style.transform = 'rotateY(' + (px * 14).toFixed(2) + 'deg) rotateX(' + (-py * 10).toFixed(2) + 'deg)';
+          });
+          stage.addEventListener('pointerleave', () => {
+            tilt.style.transform = 'rotateY(0deg) rotateX(0deg)';
+          });
+        }
+
+        // Live Ticking 24h Session Chip
+        const timerEl = document.getElementById('hero-timer');
+        if (timerEl && !prefersReduced) {
+          let secs = 23 * 3600 + 59 * 60 + 42;
+          setInterval(() => {
+            secs = secs > 0 ? secs - 1 : 24 * 3600 - 1;
+            const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+            const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+            const s = String(secs % 60).padStart(2, '0');
+            timerEl.textContent = 'SESSION LIVE \u2022 ' + h + ':' + m + ':' + s + ' \u2022 0% CPU';
+          }, 1000);
+        }
+
+        // Interactive Mining Rate & Multiplier Simulator
+        const refsInput = document.getElementById('calc-refs');
+        const refsOut = document.getElementById('calc-refs-out');
+        const boostBtn = document.getElementById('calc-boost');
+        const multEl = document.getElementById('calc-mult');
+        const barEl = document.getElementById('calc-bar');
+        const refBonusEl = document.getElementById('calc-ref-bonus');
+        const boostBonusEl = document.getElementById('calc-boost-bonus');
+        const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+
+        function updateCalc() {
+          if (!refsInput) return;
+          const refs = parseInt(refsInput.value, 10) || 0;
+          const boostOn = boostBtn ? boostBtn.getAttribute('aria-checked') === 'true' : false;
+          const refBonus = refs * 0.25;
+          const boostBonus = boostOn ? 0.10 : 0;
+          const totalMult = 1 + refBonus + boostBonus;
+
+          if (refsOut) refsOut.textContent = refs + (refs === 1 ? ' Pioneer' : ' Pioneers');
+          if (multEl) multEl.textContent = totalMult.toFixed(2) + 'x';
+          if (refBonusEl) refBonusEl.textContent = '+' + Math.round(refBonus * 100) + '%';
+          if (boostBonusEl) boostBonusEl.textContent = boostOn ? '+10%' : '0%';
+          if (barEl) {
+            const pct = Math.min(100, Math.max(8, (totalMult / 13.6) * 100));
+            barEl.style.width = pct.toFixed(1) + '%';
+          }
+          presetBtns.forEach((btn) => {
+            btn.classList.toggle('active', parseInt(btn.dataset.refs, 10) === refs);
+          });
+        }
+
+        if (refsInput) refsInput.addEventListener('input', updateCalc);
+        if (boostBtn) {
+          boostBtn.addEventListener('click', () => {
+            const next = boostBtn.getAttribute('aria-checked') !== 'true';
+            boostBtn.setAttribute('aria-checked', String(next));
+            updateCalc();
+          });
+        }
+        presetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!refsInput) return;
+            refsInput.value = btn.dataset.refs;
+            updateCalc();
+          });
+        });
+        updateCalc();
+
+        // Interactive Hoverable Tokenomics Donut & Cards
+        const ALLOC_INFO = {
+          comm: { pct: '60%', amt: '12B $VROX', lbl: 'COMMUNITY REWARDS', color: '#E1BEE7' },
+          team: { pct: '15%', amt: '3B $VROX', lbl: 'TEAM & ADVISORS', color: '#BBDEFB' },
+          eco: { pct: '15%', amt: '3B $VROX', lbl: 'ECOSYSTEM & DEV', color: '#B2F5EA' },
+          liq: { pct: '5%', amt: '1B $VROX', lbl: 'LIQUIDITY & CEX', color: '#FFECB3' },
+          mkt: { pct: '5%', amt: '1B $VROX', lbl: 'MARKETING', color: '#FFCDD2' }
+        };
+        const segs = Array.from(document.querySelectorAll('.donut-seg'));
+        const allocCards = Array.from(document.querySelectorAll('.alloc-item[data-alloc]'));
+        const donutPct = document.getElementById('donut-pct');
+        const donutAmt = document.getElementById('donut-amt');
+        const donutLbl = document.getElementById('donut-lbl');
+
+        function highlightAlloc(key) {
+          if (!key) {
+            segs.forEach((s) => s.classList.remove('dimmed', 'highlighted'));
+            allocCards.forEach((c) => c.classList.remove('highlighted'));
+            if (donutPct) { donutPct.textContent = '100%'; donutPct.style.color = '#FFFFFF'; }
+            if (donutAmt) donutAmt.textContent = '20B $VROX';
+            if (donutLbl) donutLbl.textContent = 'TOTAL SUPPLY';
+            return;
+          }
+          const info = ALLOC_INFO[key];
+          if (!info) return;
+          segs.forEach((s) => {
+            const match = s.dataset.alloc === key;
+            s.classList.toggle('highlighted', match);
+            s.classList.toggle('dimmed', !match);
+          });
+          allocCards.forEach((c) => c.classList.toggle('highlighted', c.dataset.alloc === key));
+          if (donutPct) { donutPct.textContent = info.pct; donutPct.style.color = info.color; }
+          if (donutAmt) donutAmt.textContent = info.amt;
+          if (donutLbl) donutLbl.textContent = info.lbl;
+        }
+
+        [...segs, ...allocCards].forEach((el) => {
+          el.addEventListener('pointerenter', () => highlightAlloc(el.dataset.alloc));
+          el.addEventListener('pointerleave', () => highlightAlloc(null));
+          el.addEventListener('click', () => highlightAlloc(el.dataset.alloc));
         });
       })();
     </script>

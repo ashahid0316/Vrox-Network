@@ -47,18 +47,28 @@
 
   <!-- Luminous fiber-optic streams -->
   <g fill="none" stroke-linecap="round">
-    <path d="M312 355 C 390 355, 405 330, 488 350" stroke="url(#cmStream)" stroke-width="3.5" filter="url(#cmSoft)"/>
-    <path d="M312 395 C 390 395, 405 420, 488 400" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 8"/>
-    <path d="M712 340 C 795 315, 815 245, 882 245" stroke="url(#cmStream)" stroke-width="3.5" filter="url(#cmSoft)"/>
-    <path d="M712 410 C 795 435, 815 505, 882 505" stroke="#00D9C0" stroke-opacity="0.85" stroke-width="3.5" filter="url(#cmSoft)"/>
+    <path id="cmPathIn" d="M312 355 C 390 355, 405 330, 488 350" stroke="url(#cmStream)" stroke-width="3.5" filter="url(#cmSoft)"/>
+    <path d="M312 395 C 390 395, 405 420, 488 400" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 8">
+      <animate attributeName="stroke-dashoffset" from="28" to="0" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <path id="cmPathOut1" d="M712 340 C 795 315, 815 245, 882 245" stroke="url(#cmStream)" stroke-width="3.5" filter="url(#cmSoft)"/>
+    <path id="cmPathOut2" d="M712 410 C 795 435, 815 505, 882 505" stroke="#00D9C0" stroke-opacity="0.85" stroke-width="3.5" filter="url(#cmSoft)"/>
   </g>
 
-  <!-- Pulse dots on streams -->
+  <!-- Animated data packets flowing through architecture -->
   <g filter="url(#cmSoft)">
-    <circle cx="385" cy="347" r="5" fill="#4ADE80"/>
-    <circle cx="445" cy="341" r="3.5" fill="#00D9C0"/>
-    <circle cx="792" cy="285" r="5" fill="#00D9C0"/>
-    <circle cx="792" cy="465" r="5" fill="#9945FF"/>
+    <circle r="5" fill="#4ADE80">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M312 355 C 390 355, 405 330, 488 350"/>
+    </circle>
+    <circle r="4" fill="#00D9C0">
+      <animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M312 355 C 390 355, 405 330, 488 350"/>
+    </circle>
+    <circle r="5" fill="#00D9C0">
+      <animateMotion dur="2.1s" begin="0.4s" repeatCount="indefinite" path="M712 340 C 795 315, 815 245, 882 245"/>
+    </circle>
+    <circle r="5" fill="#9945FF">
+      <animateMotion dur="2.3s" begin="0.8s" repeatCount="indefinite" path="M712 410 C 795 435, 815 505, 882 505"/>
+    </circle>
   </g>
 
   <!-- Left Card: Mobile Device Prism -->
