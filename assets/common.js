@@ -62,4 +62,34 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  // Progressive Scroll-Reveal Animations
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+
+  if (reveals.length > 0 && !prefersReduced && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // Safety fallback so nothing can ever remain stuck hidden
+    setTimeout(() => {
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) {
+          el.classList.add('revealed');
+        }
+      });
+    }, 1200);
+  }
 })();

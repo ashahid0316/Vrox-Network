@@ -408,6 +408,31 @@
         scroll-margin-top: 96px;
       }
 
+      .wp-figure {
+        margin: 26px 0;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        background: rgba(7, 5, 18, 0.9);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      }
+
+      .wp-figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .wp-figure figcaption {
+        padding: 11px 16px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--teal);
+        letter-spacing: 0.04em;
+        border-top: 1px solid var(--border);
+        background: rgba(11, 8, 23, 0.95);
+      }
+
       .section-kicker {
         font-family: var(--font-mono);
         font-size: 0.7rem;
@@ -856,6 +881,11 @@
                 </p>
               </div>
 
+              <figure class="wp-figure">
+                <img src="/assets/images/cloud-mining.svg" alt="VROX Green Cloud-Mining Virtualization, UTC Edge Processor and Zero-Fee Flywheel" width="1200" height="750" loading="lazy" decoding="async" />
+                <figcaption>Figure 1 &mdash; VROX Green Cloud-Mining Virtualization, UTC Edge Processor &amp; Zero-Fee Flywheel</figcaption>
+              </figure>
+
               <h3>3.1 Server-Authoritative UTC Processing</h3>
               <p>
                 Every session start, sync, boost activation, and finalization executes inside our isolated Supabase <code class="inline">mining-processor</code> Edge Function running under privileged server credentials. All accruals rely exclusively on synchronized <strong>UTC server timestamps</strong> and <strong>optimistic concurrency guards</strong> (<code class="inline">last_start_time</code> / <code class="inline">last_sync_time</code> checks), eliminating client-side clock spoofing, memory editing, and duplicate reward race conditions.
@@ -1041,6 +1071,11 @@
                 <li><strong>Periodic Revenue Buy-Back &amp; Burn:</strong> A dedicated portion of sustainable ecosystem and advertising revenues is allocated post-TGE to periodically acquire $VROX from the open market and execute verifiable permanent burn transactions.</li>
                 <li><strong>Revoked Mint Authority (Zero Inflation):</strong> Upon SPL token deployment, the Solana mint authority is permanently revoked&mdash;mathematically guaranteeing that <strong>zero new $VROX tokens can ever be minted</strong>.</li>
               </ul>
+
+              <figure class="wp-figure">
+                <img src="/assets/images/deflation-burn.svg" alt="Hyper-Deflationary $VROX Supply Contraction and Permanent Burn Protocol" width="1200" height="675" loading="lazy" decoding="async" />
+                <figcaption>Figure 2 &mdash; Hyper-Deflationary $VROX Supply Contraction &amp; Permanent Burn Protocol</figcaption>
+              </figure>
             </section>
 
             <!-- CHAPTER 09 -->
@@ -1057,6 +1092,11 @@
                 <li><strong>Mandatory KYC &amp; &ldquo;Verify &amp; Purge&rdquo;:</strong> Prior to Phase 4 withdrawal, accredited verification confirms real human uniqueness (18+) and sanctions compliance. Immediately upon verification completion, <strong>raw ID images and liveness artifacts are automatically and permanently purged</strong>&mdash;leaving only a Verified flag, non-reversible uniqueness hash, and bound Solana address.</li>
                 <li><strong>Zero Data Selling &amp; Atomic Account Deletion:</strong> VROX never sells personal data to brokers. Pioneers may execute instant, permanent self-service account deletion anytime via <em>Settings &rarr; Delete Account</em>. Full details are codified in our <a href="/privacy-policy/">Privacy Policy v2.0</a>.</li>
               </ul>
+
+              <figure class="wp-figure">
+                <img src="/assets/images/security-vault.svg" alt="AES-256 Encryption and Zero-Retention Verify and Purge KYC Flow" width="1200" height="750" loading="lazy" decoding="async" />
+                <figcaption>Figure 3 &mdash; AES-256 Encryption &amp; Zero-Retention &ldquo;Verify &amp; Purge&rdquo; KYC Flow</figcaption>
+              </figure>
             </section>
 
             <!-- CHAPTER 10 -->

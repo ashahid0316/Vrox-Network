@@ -227,8 +227,116 @@
     <style>
       /* Support Hero */
       .support-hero {
-        padding: 136px 24px 52px;
+        position: relative;
+        overflow: hidden;
+        padding: 136px 24px 56px;
         text-align: center;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url('/assets/images/hero-bg.svg') center/cover no-repeat;
+        opacity: 0.34;
+        pointer-events: none;
+        z-index: 0;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+      }
+
+      .support-hero > *:not(.hero-bg) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .jump-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 28px auto 0;
+        max-width: 780px;
+      }
+
+      .jump-pill {
+        padding: 8px 16px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid var(--border);
+        color: var(--text-body);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      }
+
+      .jump-pill:hover {
+        border-color: var(--teal);
+        background: var(--teal-dim);
+        color: var(--teal);
+      }
+
+      .faq-category {
+        scroll-margin-top: 96px;
+      }
+
+      .trust-card {
+        max-width: 860px;
+        margin: 0 auto 48px;
+        display: grid;
+        grid-template-columns: 1fr;
+        overflow: hidden;
+      }
+
+      @media (min-width: 760px) {
+        .trust-card {
+          grid-template-columns: 0.85fr 1.15fr;
+          align-items: center;
+        }
+      }
+
+      .trust-card-media {
+        background: #070512;
+        border-bottom: 1px solid var(--border);
+      }
+
+      @media (min-width: 760px) {
+        .trust-card-media {
+          border-bottom: none;
+          border-right: 1px solid var(--border);
+        }
+      }
+
+      .trust-card-media img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+      }
+
+      .trust-card-body {
+        padding: 28px;
+      }
+
+      .trust-card-body h3 {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        margin: 12px 0 10px;
+      }
+
+      .trust-card-body p {
+        margin: 0;
+        color: var(--text-body);
+        font-size: 0.94rem;
+        line-height: 1.65;
+      }
+
+      @media (max-width: 900px) {
+        .trust-card {
+          margin: 0 16px 40px;
+        }
       }
 
       .support-logo-container {
@@ -544,16 +652,23 @@
 
       <main>
         <section class="support-hero">
+          <div class="hero-bg" aria-hidden="true"></div>
           <div class="support-logo-container">
             <img src="/favicon-192x192.png" alt="VROX Network Emblem" width="120" height="120" fetchpriority="high" />
           </div>
-          <h1 class="hero-title">VROX NETWORK</h1>
+          <h1 class="hero-title"><span class="gradient-text">VROX NETWORK</span></h1>
           <span class="hero-subtitle">Official Support Center</span>
           <p class="hero-description">
             Vrox Network is a high-performance decentralized platform built on the Solana Blockchain.
             Our mission is to democratize crypto earning through secure cloud mining, military-grade security,
             and a community-first approach. Need help? You're in the right place.
           </p>
+          <div class="jump-pills" aria-label="Jump to FAQ category">
+            <a href="#cat-blockchain" class="jump-pill">Project &amp; Blockchain</a>
+            <a href="#cat-mining" class="jump-pill">Mining &amp; Earnings</a>
+            <a href="#cat-security" class="jump-pill">Security &amp; KYC</a>
+            <a href="#cat-withdrawals" class="jump-pill">Withdrawals &amp; Roadmap</a>
+          </div>
         </section>
 
         <div class="faq-search-wrap">
@@ -573,7 +688,7 @@
           </div>
 
           <!-- Category: Project & Blockchain -->
-          <div class="faq-category">
+          <div class="faq-category" id="cat-blockchain">
             <h2 class="category-title">Project &amp; Blockchain</h2>
 
             <details class="faq-item">
@@ -606,7 +721,7 @@
           </div>
 
           <!-- Category: Mining & Earnings -->
-          <div class="faq-category">
+          <div class="faq-category" id="cat-mining">
             <h2 class="category-title">Mining &amp; Earnings</h2>
 
             <details class="faq-item">
@@ -646,7 +761,7 @@
           </div>
 
           <!-- Category: Security & KYC -->
-          <div class="faq-category">
+          <div class="faq-category" id="cat-security">
             <h2 class="category-title">Security &amp; KYC</h2>
 
             <details class="faq-item">
@@ -693,7 +808,7 @@
           </div>
 
           <!-- Category: Withdrawals & Roadmap -->
-          <div class="faq-category">
+          <div class="faq-category" id="cat-withdrawals">
             <h2 class="category-title">Withdrawals &amp; Roadmap</h2>
 
             <details class="faq-item">
@@ -733,7 +848,20 @@
           </div>
         </div>
 
-        <section class="contact-section" id="contact-support">
+        <section class="glass-card trust-card reveal" aria-label="Security and anti-scam verification">
+          <div class="trust-card-media">
+            <img src="/assets/images/security-vault.svg" alt="AES-256 encryption and zero-retention Verify and Purge security" width="1200" height="750" loading="lazy" decoding="async" />
+          </div>
+          <div class="trust-card-body">
+            <span class="pill-badge">Official Anti-Scam &amp; Verify &amp; Purge</span>
+            <h3>Stay Safe From Impersonators</h3>
+            <p>
+              VROX Network staff will <strong>never</strong> DM you first asking for your Google password, OTP codes, seed phrase, private keys, or ID documents over Telegram/X. There is <strong>no private pre-sale</strong> and <strong>no unofficial token contract before Phase 3</strong>. Always verify updates via <a href="/whitepaper/" style="color: var(--teal); text-decoration: underline;">Whitepaper v2.0</a> and the official channels below.
+            </p>
+          </div>
+        </section>
+
+        <section class="contact-section reveal" id="contact-support">
           <h2 class="contact-title">Still need help?</h2>
           <p class="contact-text">Our dedicated support team is ready to assist Pioneers 24/7.</p>
           <div class="contact-grid">
@@ -743,6 +871,13 @@
               </div>
               <h4>Email Support</h4>
               <p>Direct assistance via support@vroxnetwork.com</p>
+            </a>
+            <a href="mailto:marketing@vroxnetwork.com" class="contact-card">
+              <div class="contact-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <h4>Partnerships</h4>
+              <p>Business &amp; collaborations: marketing@vroxnetwork.com</p>
             </a>
             <a href="https://t.me/Vrox28" target="_blank" rel="noopener noreferrer" class="contact-card">
               <div class="contact-icon">

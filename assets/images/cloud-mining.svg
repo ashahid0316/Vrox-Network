@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="cmBgTeal" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#00D9C0" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#9945FF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0817" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cmGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1A3D" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0D0A20" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="cmStream" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="50%" stop-color="#00D9C0"/>
+      <stop offset="100%" stop-color="#9945FF"/>
+    </linearGradient>
+    <linearGradient id="cmCoreStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#00D9C0"/>
+    </linearGradient>
+    <filter id="cmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="cmSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="#0B0817"/>
+  <rect width="1200" height="750" fill="url(#cmBgTeal)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 150 H1200 M0 300 H1200 M0 450 H1200 M0 600 H1200"/>
+    <path d="M150 0 V750 M300 0 V750 M450 0 V750 M600 0 V750 M750 0 V750 M900 0 V750 M1050 0 V750"/>
+  </g>
+
+  <!-- Orbital rings behind central UTC core -->
+  <g transform="translate(600,375)" fill="none">
+    <circle r="158" stroke="#00D9C0" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <circle r="210" stroke="#9945FF" stroke-opacity="0.18" stroke-width="1.2"/>
+    <ellipse rx="245" ry="96" transform="rotate(-14)" stroke="url(#cmStream)" stroke-opacity="0.32" stroke-width="1.5"/>
+    <ellipse rx="245" ry="96" transform="rotate(14)" stroke="#4ADE80" stroke-opacity="0.22" stroke-width="1.2"/>
+  </g>
+
+  <!-- Luminous fiber-optic streams -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M312 355 C 390 355, 405 330, 488 350" stroke="url(#cmStream)" stroke-width="3.5" filter="url(#cmSoft)"/>
+    <path d="M312 395 C 390 395, 405 420, 488 400" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 8"/>
+    <path d="M712 340 C 795 315, 815 245, 882 245" stroke="url(#cmStream)" stroke-width="3.5" filter="url(#cmSoft)"/>
+    <path d="M712 410 C 795 435, 815 505, 882 505" stroke="#00D9C0" stroke-opacity="0.85" stroke-width="3.5" filter="url(#cmSoft)"/>
+  </g>
+
+  <!-- Pulse dots on streams -->
+  <g filter="url(#cmSoft)">
+    <circle cx="385" cy="347" r="5" fill="#4ADE80"/>
+    <circle cx="445" cy="341" r="3.5" fill="#00D9C0"/>
+    <circle cx="792" cy="285" r="5" fill="#00D9C0"/>
+    <circle cx="792" cy="465" r="5" fill="#9945FF"/>
+  </g>
+
+  <!-- Left Card: Mobile Device Prism -->
+  <g transform="translate(88,215)">
+    <rect width="224" height="320" rx="28" fill="url(#cmGlass)" stroke="#00D9C0" stroke-opacity="0.45" stroke-width="1.8"/>
+    <rect x="74" y="18" width="76" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.16"/>
+    <!-- Phone inner glowing mining ring -->
+    <circle cx="112" cy="138" r="54" fill="#00D9C0" fill-opacity="0.08" stroke="#00D9C0" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="112" cy="138" r="42" fill="none" stroke="url(#cmCoreStroke)" stroke-width="5" stroke-dasharray="195 75" stroke-linecap="round" transform="rotate(-90 112 138)" filter="url(#cmSoft)"/>
+    <!-- Zap icon inside ring -->
+    <path d="M116 116 L98 141 H112 L108 160 L126 135 H112 Z" fill="#00D9C0"/>
+    <text x="112" y="232" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700">1-Tap Session</text>
+    <text x="112" y="259" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">0% BATTERY DRAIN</text>
+    <rect x="40" y="278" width="144" height="24" rx="12" fill="#4ADE80" fill-opacity="0.12" stroke="#4ADE80" stroke-opacity="0.35"/>
+    <text x="112" y="294" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">24H WINDOW • GREEN</text>
+  </g>
+
+  <!-- Center Node: Hexagonal UTC Cloud Core -->
+  <g transform="translate(600,375)">
+    <polygon points="0,-124 108,-62 108,62 0,124 -108,62 -108,-62" fill="url(#cmGlass)" stroke="url(#cmCoreStroke)" stroke-width="2.6" filter="url(#cmGlow)"/>
+    <polygon points="0,-98 85,-49 85,49 0,98 -85,49 -85,-49" fill="#00D9C0" fill-opacity="0.06" stroke="#00D9C0" stroke-opacity="0.35" stroke-width="1.2"/>
+    <!-- Server layers icon -->
+    <g transform="translate(-32,-56)" fill="none" stroke="#00D9C0" stroke-width="2.4" stroke-linecap="round">
+      <rect x="0" y="0" width="64" height="20" rx="5" fill="#00D9C0" fill-opacity="0.14"/>
+      <rect x="0" y="26" width="64" height="20" rx="5" fill="#4ADE80" fill-opacity="0.12" stroke="#4ADE80"/>
+      <circle cx="12" cy="10" r="2.5" fill="#4ADE80" stroke="none"/>
+      <circle cx="12" cy="36" r="2.5" fill="#00D9C0" stroke="none"/>
+      <line x1="22" y1="10" x2="52" y2="10"/>
+      <line x1="22" y1="36" x2="52" y2="36"/>
+    </g>
+    <text x="0" y="16" text-anchor="middle" fill="#FFFFFF" font-family="DM Sans, Inter, sans-serif" font-size="22" font-weight="700">UTC Cloud Core</text>
+    <text x="0" y="40" text-anchor="middle" fill="#00D9C0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Supabase Edge</text>
+    <text x="0" y="59" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="11">mining-processor</text>
+  </g>
+
+  <!-- Right Top Card: Solana SPL Network -->
+  <g transform="translate(882,165)">
+    <rect width="234" height="160" rx="22" fill="url(#cmGlass)" stroke="#9945FF" stroke-opacity="0.52" stroke-width="1.8"/>
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#9945FF" fill-opacity="0.18" stroke="#9945FF" stroke-opacity="0.5"/>
+    <path d="M36 53 H56 M36 46 H56 M36 39 H56" stroke="#C4B5FD" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="24" y="102" fill="#FFFFFF" font-family="DM Sans, Inter, sans-serif" font-size="19" font-weight="700">Solana SPL</text>
+    <text x="24" y="125" fill="#C4B5FD" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">65,000+ TPS • PoH</text>
+    <text x="24" y="143" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Sub-second finality</text>
+  </g>
+
+  <!-- Right Bottom Card: Zero-Fee Flywheel -->
+  <g transform="translate(882,425)">
+    <rect width="234" height="160" rx="22" fill="url(#cmGlass)" stroke="#4ADE80" stroke-opacity="0.48" stroke-width="1.8"/>
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#4ADE80" fill-opacity="0.15" stroke="#4ADE80" stroke-opacity="0.45"/>
+    <path d="M36 46 A10 10 0 1 1 46 56 M46 56 L40 54 M46 56 L45 50" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="24" y="102" fill="#FFFFFF" font-family="DM Sans, Inter, sans-serif" font-size="19" font-weight="700">Revenue Flywheel</text>
+    <text x="24" y="125" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">GAS SPONSORED</text>
+    <text x="24" y="143" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Periodic Buy-Back &amp; Burn</text>
+  </g>
+
+  <!-- Header & Footer subtle badges -->
+  <text x="600" y="68" text-anchor="middle" fill="#00D9C0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" letter-spacing="2.4">PROPRIETARY CLOUD-MINING VIRTUALIZATION</text>
+  <text x="600" y="700" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="11.5" letter-spacing="1">ANTI-CHEAT UTC TIMESTAMPS • OPTIMISTIC CONCURRENCY • ZERO DEVICE STRAIN</text>
+</svg>

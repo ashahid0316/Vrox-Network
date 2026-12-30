@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="svGlow" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#00D9C0" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0B0817" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="svShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#192344" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0B0F24" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="svStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="50%" stop-color="#00D9C0"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="svCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B1736" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0C0A1E" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="svBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="#0B0817"/>
+  <rect width="1200" height="750" fill="url(#svGlow)"/>
+
+  <!-- Hexagonal biometric laser rings -->
+  <g transform="translate(600,360)" fill="none">
+    <circle r="165" stroke="#00D9C0" stroke-opacity="0.26" stroke-width="1.6" stroke-dasharray="10 8"/>
+    <circle r="215" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2"/>
+    <circle r="258" stroke="#4ADE80" stroke-opacity="0.1" stroke-width="1"/>
+  </g>
+
+  <!-- Step connector lines -->
+  <g fill="none" stroke="url(#svStroke)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M312 360 H478"/>
+    <path d="M722 360 H888" stroke-dasharray="6 8"/>
+  </g>
+
+  <!-- Dissolving data particle blocks flowing out to right (symbolizing Purge) -->
+  <g>
+    <rect x="758" y="316" width="12" height="12" rx="3" fill="#00D9C0" fill-opacity="0.72"/>
+    <rect x="778" y="330" width="10" height="10" rx="2" fill="#4ADE80" fill-opacity="0.56"/>
+    <rect x="798" y="308" width="9" height="9" rx="2" fill="#38BDF8" fill-opacity="0.4"/>
+    <rect x="822" y="324" width="7" height="7" rx="2" fill="#00D9C0" fill-opacity="0.26"/>
+    <rect x="846" y="312" width="6" height="6" rx="1" fill="#4ADE80" fill-opacity="0.14"/>
+    <rect x="765" y="392" width="11" height="11" rx="2" fill="#00D9C0" fill-opacity="0.62"/>
+    <rect x="792" y="405" width="8" height="8" rx="2" fill="#38BDF8" fill-opacity="0.34"/>
+    <rect x="826" y="395" width="6" height="6" rx="1" fill="#4ADE80" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Center Layered Hexagonal Security Shield -->
+  <g transform="translate(600,360)" filter="url(#svBlur)">
+    <polygon points="0,-138 118,-70 118,70 0,138 -118,70 -118,-70" fill="url(#svShield)" stroke="url(#svStroke)" stroke-width="2.8"/>
+    <polygon points="0,-108 92,-54 92,54 0,108 -92,54 -92,-54" fill="#00D9C0" fill-opacity="0.06" stroke="#00D9C0" stroke-opacity="0.35" stroke-width="1.3"/>
+    <!-- Inner shield & checkmark -->
+    <path d="M0 -62 L48 -42 V2 C48 34 26 56 0 68 C-26 56 -48 34 -48 2 V-42 Z" fill="#00D9C0" fill-opacity="0.14" stroke="#4ADE80" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-20 2 L-5 17 L24 -14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Left Card: AES-256 Encrypted -->
+  <g transform="translate(76,265)">
+    <rect width="236" height="190" rx="22" fill="url(#svCard)" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.8"/>
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <g transform="translate(35,34)" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round">
+      <rect x="2" y="11" width="18" height="11" rx="2"/>
+      <path d="M6 11V7a5 5 0 0 1 10 0v4"/>
+    </g>
+    <text x="24" y="102" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">STEP 01</text>
+    <text x="24" y="128" fill="#FFFFFF" font-family="DM Sans, Inter, sans-serif" font-size="18" font-weight="700">AES-256 Encrypted</text>
+    <text x="24" y="151" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">TLS 1.2+ in transit &amp;</text>
+    <text x="24" y="169" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Supabase Row-Level Security</text>
+  </g>
+
+  <!-- Right Card: Instant Purge -->
+  <g transform="translate(888,265)">
+    <rect width="236" height="190" rx="22" fill="url(#svCard)" stroke="#4ADE80" stroke-opacity="0.5" stroke-width="1.8"/>
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#4ADE80" fill-opacity="0.14" stroke="#4ADE80" stroke-opacity="0.45"/>
+    <g transform="translate(35,35)" fill="none" stroke="#86EFAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 21 6"/>
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+      <path d="M10 11v6M14 11v6"/>
+    </g>
+    <text x="24" y="102" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">STEP 03</text>
+    <text x="24" y="128" fill="#FFFFFF" font-family="DM Sans, Inter, sans-serif" font-size="18" font-weight="700">Instant Purge</text>
+    <text x="24" y="151" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">Raw IDs permanently deleted;</text>
+    <text x="24" y="169" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">hash + Verified flag only</text>
+  </g>
+
+  <!-- Center Step Badge above shield -->
+  <text x="600" y="68" text-anchor="middle" fill="#00D9C0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" letter-spacing="2.4">ZERO-RETENTION “VERIFY &amp; PURGE” KYC</text>
+  <text x="600" y="576" text-anchor="middle" fill="#FFFFFF" font-family="DM Sans, Inter, sans-serif" font-size="19" font-weight="700">Step 02: Human Verified (18+)</text>
+  <text x="600" y="602" text-anchor="middle" fill="#00D9C0" font-family="JetBrains Mono, monospace" font-size="12">ONE PIONEER • ONE ACCOUNT</text>
+  <text x="600" y="692" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="11.5" letter-spacing="1">ZERO DATA SELLING • GOOGLE UMP CONSENT • 1-TAP ACCOUNT DELETION</text>
+</svg>

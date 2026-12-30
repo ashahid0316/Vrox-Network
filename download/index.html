@@ -67,6 +67,99 @@
         padding: 136px 24px 72px;
         text-align: center;
         position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url('/assets/images/hero-bg.svg') center/cover no-repeat;
+        opacity: 0.36;
+        pointer-events: none;
+        z-index: 0;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, transparent 100%);
+      }
+
+      .hero-section > *:not(.hero-bg) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .spec-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+        margin: 26px auto 0;
+        max-width: 720px;
+      }
+
+      .spec-pill {
+        padding: 6px 13px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-body);
+      }
+
+      .feature-icon-wrap {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--teal-dim);
+        border: 1px solid rgba(0, 217, 192, 0.28);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--teal);
+        margin-bottom: 18px;
+      }
+
+      .gov-strip {
+        max-width: 900px;
+        margin: 0 auto 96px;
+        padding: 28px 28px;
+        border-radius: 22px;
+        background: var(--surface-glass);
+        border: 1px solid var(--border-strong);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .gov-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .gov-link {
+        padding: 8px 15px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        color: var(--text-body);
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .gov-link:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      @media (max-width: 640px) {
+        .gov-strip {
+          margin: 0 16px 72px;
+          padding: 22px 18px;
+        }
       }
 
       .hero-logo-container {
@@ -474,11 +567,12 @@
 
       <main>
         <section class="hero-section">
+          <div class="hero-bg" aria-hidden="true"></div>
           <div class="hero-logo-container">
             <img src="/favicon-512x512.png" alt="VROX Network Emblem" width="140" height="140" fetchpriority="high" />
           </div>
           <div class="hero-tagline">Solana-Powered Future</div>
-          <h1 class="hero-title">Mine $VROX on<br />the Solana Ecosystem</h1>
+          <h1 class="hero-title">Mine $VROX on<br /><span class="gradient-text">the Solana Ecosystem</span></h1>
           <p class="hero-subtitle">
             Join global Pioneers building on the world’s fastest blockchain. Download VROX Network on Google Play and start cloud-mining $VROX with a single tap.
           </p>
@@ -495,6 +589,15 @@
               <span class="btn-main">Google Play</span>
             </div>
           </a>
+
+          <div class="spec-pills" aria-label="App highlights">
+            <span class="spec-pill">Android</span>
+            <span class="spec-pill">Free to Start</span>
+            <span class="spec-pill">Zero Battery Drain</span>
+            <span class="spec-pill">15+ Languages</span>
+            <span class="spec-pill">Google Sign-In</span>
+            <span class="spec-pill">18+ Verified</span>
+          </div>
 
           <div class="screenshots-section">
             <div class="carousel-shell">
@@ -535,40 +638,52 @@
           </div>
         </section>
 
-        <section class="features-section">
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#127807;</div>
+        <section class="features-section reveal">
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <img src="/assets/icons/zap.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+            </div>
             <h3 class="feature-title">Zero Battery Drain</h3>
-            <p class="feature-text">Our proprietary cloud mining virtualization handles the work on our secure servers. No hardware heat, no battery impact.</p>
+            <p class="feature-text">Proprietary cloud-mining virtualization runs inside UTC Edge Functions. Zero hardware heat, zero CPU strain, zero battery impact.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#9889;</div>
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <img src="/assets/icons/rocket.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+            </div>
             <h3 class="feature-title">Solana Speed</h3>
-            <p class="feature-text">Built on Solana for lightning-fast transactions and near-zero fees. Your rewards are secured on the most efficient network.</p>
+            <p class="feature-text">Built on Solana (65,000+ TPS PoH) for rapid finality, near-zero fees, and sponsored gas-free withdrawals in Phase 4.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128293;</div>
-            <h3 class="feature-title">Massive Token Burn</h3>
-            <p class="feature-text">Our 20 Billion supply is strictly capped. Upon Mainnet launch, all unmined supply will be permanently burned.</p>
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <img src="/assets/icons/shield.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="feature-title">20B Hard Cap &amp; Burn</h3>
+            <p class="feature-text">Fixed 20 Billion supply with 12-month cliff + 48-month linear team vesting, unmined pool burn at TGE, and revoked mint authority.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#127918;</div>
-            <h3 class="feature-title">Mini-Games &amp; VROX AI</h3>
-            <p class="feature-text">Play 5 built-in arcade games, spin the Lucky Wheel, complete daily quests, and track sessions with VROX AI.</p>
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <img src="/assets/icons/users.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="feature-title">5 Arcade Games &amp; VROX AI</h3>
+            <p class="feature-text">Play Vrox Miner, Dino Runner, Space Strike, Arrow Shooter &amp; Coin Slicer, spin Lucky Wheel, and track sessions with VROX AI.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128218;</div>
-            <h3 class="feature-title">Web3 Hub &amp; Live Index</h3>
-            <p class="feature-text">Learn blockchain through 20+ structured guides and monitor real-time crypto prices and curated news.</p>
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <img src="/assets/icons/globe.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="feature-title">27 Web3 Guides &amp; Live Index</h3>
+            <p class="feature-text">Master blockchain with 27 structured guides and track live CoinGecko/Binance prices plus curated crypto news inside one dashboard.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128737;&#65039;</div>
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <img src="/assets/icons/lock.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+            </div>
             <h3 class="feature-title">Verify &amp; Purge Security</h3>
-            <p class="feature-text">Protected by Supabase AES-256 encryption, Google Sign-In, anti-bot checks, and 15+ global languages.</p>
+            <p class="feature-text">Supabase AES-256 encryption, Google Sign-In, anti-bot checks, raw ID purge post-KYC, 1-tap deletion, and 15+ global languages.</p>
           </div>
         </section>
 
-        <section class="steps-section">
+        <section class="steps-section reveal">
           <h2 class="steps-title">3 Simple Steps to Start</h2>
 
           <div class="step">
@@ -591,7 +706,7 @@
             <div class="step-num">3</div>
             <div class="step-content">
               <h4>Invite &amp; Earn</h4>
-              <p>Share your code to build your Elite Team and get permanent mining rate boosts.</p>
+              <p>Share your code to build your Elite Team and get permanent +25% mining rate boosts.</p>
             </div>
           </div>
 
@@ -608,6 +723,19 @@
                 <span class="btn-main">Google Play</span>
               </div>
             </a>
+          </div>
+        </section>
+
+        <section class="gov-strip reveal" aria-label="Official documentation and governance">
+          <div>
+            <strong style="display: block; font-family: var(--font-display); font-size: 1.12rem; margin-bottom: 4px;">Whitepaper v2.0 &amp; Governance</strong>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Verify our tokenomics, vesting schedule, and privacy commitments anytime.</span>
+          </div>
+          <div class="gov-links">
+            <a href="/whitepaper/" class="gov-link">Whitepaper v2.0</a>
+            <a href="/privacy-policy/" class="gov-link">Privacy Policy</a>
+            <a href="/terms/" class="gov-link">Terms of Service</a>
+            <a href="/support/" class="gov-link">Support Center</a>
           </div>
         </section>
       </main>
