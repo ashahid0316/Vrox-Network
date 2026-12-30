@@ -250,101 +250,81 @@
         line-height: 1.05;
       }
 
-      /* Screenshots Carousel */
-      .screenshots-section {
-        max-width: 1240px;
-        margin: 48px auto 0;
+      /* 4-SVG Architecture Showcase */
+      .svg-showcase-section {
+        max-width: 1120px;
+        margin: 52px auto 0;
         padding: 0 16px;
       }
 
-      .carousel-shell {
-        position: relative;
+      .svg-showcase-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 760px) {
+        .svg-showcase-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+        }
+      }
+
+      .svg-showcase-card {
         display: flex;
-        align-items: center;
-      }
-
-      .carousel-btn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 5;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        border: 1px solid var(--border-strong);
-        background: rgba(11, 8, 23, 0.9);
-        color: var(--teal);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        backdrop-filter: blur(8px);
-        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-      }
-
-      .carousel-btn:hover {
-        background: var(--teal);
-        color: #0B0817;
-      }
-
-      .carousel-btn.prev {
-        left: 8px;
-      }
-
-      .carousel-btn.next {
-        right: 8px;
-      }
-
-      .screenshots-wrapper {
-        display: flex;
-        gap: 22px;
-        overflow-x: auto;
-        padding: 20px 56px 28px;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(0, 217, 192, 0.35) transparent;
+        flex-direction: column;
         width: 100%;
-      }
-
-      .screenshots-wrapper::-webkit-scrollbar {
-        height: 6px;
-      }
-
-      .screenshots-wrapper::-webkit-scrollbar-thumb {
-        background: rgba(0, 217, 192, 0.35);
-        border-radius: 99px;
-      }
-
-      .screenshot-card {
-        flex: 0 0 auto;
-        width: 260px;
-        border-radius: 22px;
-        overflow: hidden;
-        border: 1.5px solid var(--border);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        scroll-snap-align: center;
-        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        background: #0B0817;
         padding: 0;
+        overflow: hidden;
+        text-align: left;
         cursor: zoom-in;
+        background: #070512;
+        border: 1px solid rgba(0, 217, 192, 0.24);
+        border-radius: 20px;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       }
 
-      .screenshot-card:hover {
-        transform: translateY(-6px) scale(1.02);
-        border-color: rgba(0, 217, 192, 0.45);
-        box-shadow: 0 26px 52px rgba(0, 217, 192, 0.16);
+      .svg-showcase-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 217, 192, 0.5);
+        box-shadow: 0 26px 56px rgba(0, 217, 192, 0.16);
       }
 
-      .screenshot-card img {
-        width: 260px;
-        height: 466px;
-        object-fit: cover;
+      .svg-showcase-card img {
+        width: 100%;
+        height: auto;
         display: block;
+        object-fit: contain;
+      }
+
+      .svg-card-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 18px;
+        background: rgba(11, 8, 23, 0.96);
+        border-top: 1px solid var(--border);
+      }
+
+      .svg-card-title {
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: #FFFFFF;
+      }
+
+      .svg-card-tag {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--teal);
+        letter-spacing: 0.05em;
+        white-space: nowrap;
       }
 
       .carousel-hint {
-        margin: 6px 0 0;
+        margin: 14px 0 0;
         font-family: var(--font-mono);
         font-size: 0.74rem;
         color: var(--text-muted);
@@ -375,9 +355,13 @@
       }
 
       .lightbox-img {
-        max-height: 86vh;
-        max-width: min(92vw, 480px);
-        border-radius: 18px;
+        max-width: 94vw;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        background: #0B0817;
+        border-radius: 16px;
         border: 1px solid var(--border-strong);
         box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
       }
@@ -600,42 +584,38 @@
             <span class="spec-pill">18+ Verified</span>
           </div>
 
-          <div class="screenshots-section">
-            <div class="carousel-shell">
-              <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="Previous screenshots">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <div class="svg-showcase-section">
+            <div class="svg-showcase-grid" aria-label="VROX architecture and ecosystem visuals">
+              <button type="button" class="svg-showcase-card" data-index="0" aria-label="Inspect Green Cloud-Mining Virtualization diagram full screen">
+                <img src="/assets/images/cloud-mining.svg" alt="Green Cloud-Mining Virtualization" width="1200" height="750" loading="lazy" decoding="async" />
+                <span class="svg-card-bar">
+                  <span class="svg-card-title">Green Cloud-Mining Virtualization</span>
+                  <span class="svg-card-tag">Tap to zoom</span>
+                </span>
               </button>
-              <div class="screenshots-wrapper" id="screenshots-wrapper" tabindex="0" aria-label="App screenshots gallery">
-                <button type="button" class="screenshot-card" data-index="0" aria-label="View App Screenshot 1 full size">
-                  <img src="/public/assets/1.jpg" alt="VROX Network App Screenshot 1" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-                <button type="button" class="screenshot-card" data-index="1" aria-label="View App Screenshot 2 full size">
-                  <img src="/public/assets/2.jpg" alt="VROX Network App Screenshot 2" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-                <button type="button" class="screenshot-card" data-index="2" aria-label="View App Screenshot 3 full size">
-                  <img src="/public/assets/3.jpg" alt="VROX Network App Screenshot 3" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-                <button type="button" class="screenshot-card" data-index="3" aria-label="View App Screenshot 4 full size">
-                  <img src="/public/assets/4.jpeg" alt="VROX Network App Screenshot 4" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-                <button type="button" class="screenshot-card" data-index="4" aria-label="View App Screenshot 5 full size">
-                  <img src="/public/assets/5.jpeg" alt="VROX Network App Screenshot 5" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-                <button type="button" class="screenshot-card" data-index="5" aria-label="View App Screenshot 6 full size">
-                  <img src="/public/assets/6.jpeg" alt="VROX Network App Screenshot 6" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-                <button type="button" class="screenshot-card" data-index="6" aria-label="View App Screenshot 7 full size">
-                  <img src="/public/assets/7.jpg" alt="VROX Network App Screenshot 7" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-                <button type="button" class="screenshot-card" data-index="7" aria-label="View App Screenshot 8 full size">
-                  <img src="/public/assets/8.jpeg" alt="VROX Network App Screenshot 8" width="260" height="466" loading="lazy" decoding="async" />
-                </button>
-              </div>
-              <button type="button" class="carousel-btn next" id="carousel-next" aria-label="Next screenshots">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              <button type="button" class="svg-showcase-card" data-index="1" aria-label="Inspect All-in-One VROX App Ecosystem diagram full screen">
+                <img src="/assets/images/ecosystem-hub.svg" alt="All-in-One VROX App Ecosystem" width="1200" height="750" loading="lazy" decoding="async" />
+                <span class="svg-card-bar">
+                  <span class="svg-card-title">All-in-One VROX App Ecosystem</span>
+                  <span class="svg-card-tag">Tap to zoom</span>
+                </span>
+              </button>
+              <button type="button" class="svg-showcase-card" data-index="2" aria-label="Inspect 20B Hard Cap and Hyper-Deflation diagram full screen">
+                <img src="/assets/images/deflation-burn.svg" alt="20B Hard Cap &amp; Hyper-Deflation" width="1200" height="675" loading="lazy" decoding="async" />
+                <span class="svg-card-bar">
+                  <span class="svg-card-title">20B Hard Cap &amp; Hyper-Deflation</span>
+                  <span class="svg-card-tag">Tap to zoom</span>
+                </span>
+              </button>
+              <button type="button" class="svg-showcase-card" data-index="3" aria-label="Inspect AES-256 and Verify and Purge KYC diagram full screen">
+                <img src="/assets/images/security-vault.svg" alt="AES-256 &amp; Verify &amp; Purge KYC" width="1200" height="750" loading="lazy" decoding="async" />
+                <span class="svg-card-bar">
+                  <span class="svg-card-title">AES-256 &amp; Verify &amp; Purge KYC</span>
+                  <span class="svg-card-tag">Tap to zoom</span>
+                </span>
               </button>
             </div>
-            <p class="carousel-hint">Swipe or use arrows &bull; Click any screenshot to zoom</p>
+            <p class="carousel-hint">Tap or click any visual to inspect full screen</p>
           </div>
         </section>
 
@@ -799,16 +779,16 @@
       </footer>
     </div>
 
-    <!-- Screenshot Lightbox -->
-    <div class="lightbox" id="screenshot-lightbox" role="dialog" aria-modal="true" aria-label="App screenshot preview">
+    <!-- Visual Lightbox -->
+    <div class="lightbox" id="screenshot-lightbox" role="dialog" aria-modal="true" aria-label="Architecture visual preview">
       <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous screenshot">
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous visual">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
       <img src="" alt="" class="lightbox-img" id="lightbox-img" />
-      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next screenshot">
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next visual">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
       <div class="lightbox-caption" id="lightbox-caption"></div>
@@ -821,10 +801,7 @@
     <script src="/assets/common.js" defer></script>
     <script>
       (function () {
-        const wrapper = document.getElementById('screenshots-wrapper');
-        const prevBtn = document.getElementById('carousel-prev');
-        const nextBtn = document.getElementById('carousel-next');
-        const cards = Array.from(document.querySelectorAll('.screenshot-card'));
+        const cards = Array.from(document.querySelectorAll('.svg-showcase-card'));
         const lightbox = document.getElementById('screenshot-lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxCaption = document.getElementById('lightbox-caption');
@@ -833,11 +810,6 @@
         const lbNext = document.getElementById('lightbox-next');
 
         let currentIndex = 0;
-
-        if (wrapper && prevBtn && nextBtn) {
-          prevBtn.addEventListener('click', () => wrapper.scrollBy({ left: -300, behavior: 'smooth' }));
-          nextBtn.addEventListener('click', () => wrapper.scrollBy({ left: 300, behavior: 'smooth' }));
-        }
 
         function showLightbox(index) {
           if (!cards.length || !lightbox || !lightboxImg) return;

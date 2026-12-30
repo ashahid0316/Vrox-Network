@@ -327,30 +327,6 @@
         transform: translateY(-2px);
       }
 
-      .trust-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .trust-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 7px 13px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        color: var(--text-body);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-      }
-
-      .trust-chip svg {
-        color: var(--teal);
-        flex-shrink: 0;
-      }
-
       /* Brand-Pure 3D VROX Protocol Emblem Showcase */
       .hero-visual {
         position: relative;
@@ -537,13 +513,13 @@
 
       /* Section Header */
       .section {
-        padding: 96px 0;
+        padding: 76px 0;
         scroll-margin-top: 72px;
       }
 
       .section-head {
         max-width: 720px;
-        margin-bottom: 48px;
+        margin-bottom: 40px;
       }
 
       .section-head.center {
@@ -624,28 +600,6 @@
         overflow-wrap: anywhere;
       }
 
-      .formula-box {
-        margin: 24px 0;
-        padding: 18px 20px;
-        border-radius: 16px;
-        background: rgba(7, 5, 18, 0.85);
-        border: 1px solid rgba(0, 217, 192, 0.28);
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-        line-height: 1.75;
-        color: #E2E8F0;
-        overflow-x: auto;
-      }
-
-      .formula-box .hl {
-        color: var(--teal);
-        font-weight: 600;
-      }
-
-      .formula-box .em {
-        color: var(--emerald);
-      }
-
       .flywheel-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -711,16 +665,6 @@
         margin: 12px 0 24px;
       }
 
-      .alloc-bar {
-        width: 100%;
-        height: 14px;
-        border-radius: 99px;
-        overflow: hidden;
-        display: flex;
-        gap: 2px;
-        margin-top: 12px;
-      }
-
       .burn-card {
         padding: 28px;
         display: flex;
@@ -740,32 +684,6 @@
         height: auto;
         display: block;
         object-fit: contain;
-      }
-
-      .burn-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: grid;
-        gap: 10px;
-      }
-
-      .burn-list li {
-        font-size: 0.9rem;
-        color: var(--text-body);
-        padding-left: 18px;
-        position: relative;
-      }
-
-      .burn-list li::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 9px;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--emerald);
       }
 
       .alloc-grid {
@@ -859,55 +777,57 @@
         line-height: 1.55;
       }
 
-      /* Features Bento Grid */
-      .feature-grid {
+      /* Compact Utility Stack (#ecosystem) */
+      .utility-stack {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-        gap: 22px;
+        gap: 14px;
+        margin: 24px 0 20px;
       }
 
-      .feature-card {
-        padding: 30px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+      .utility-card {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--teal);
+        transition: transform 0.2s ease, border-color 0.2s ease;
       }
 
-      .feature-icon-wrap {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        background: var(--teal-dim);
-        border: 1px solid rgba(0, 217, 192, 0.25);
+      .utility-card:hover {
+        transform: translateX(4px);
+      }
+
+      .utility-card.accent-emerald { border-left-color: #4ADE80; }
+      .utility-card.accent-purple { border-left-color: #A855F7; }
+
+      .utility-card h4 {
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        margin: 0 0 4px;
+        color: #FFFFFF;
+      }
+
+      .utility-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      .inline-cta-link {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-      }
-
-      .feature-icon-wrap img {
-        width: 28px;
-        height: 28px;
-      }
-
-      .feature-label {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
+        gap: 6px;
         color: var(--teal);
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
       }
 
-      .feature-card h3 {
-        font-family: var(--font-display);
-        font-size: 1.28rem;
-        margin: 0;
-        line-height: 1.25;
-      }
-
-      .feature-card p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 0.94rem;
+      .inline-cta-link:hover {
+        opacity: 0.9;
+        transform: translateX(3px);
       }
 
       /* Roadmap 4-Column Modern Cards */
@@ -1018,25 +938,7 @@
       .wp-banner p {
         color: var(--text-body);
         max-width: 660px;
-        margin: 0 auto 24px;
-      }
-
-      .chapter-pills {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin-bottom: 30px;
-      }
-
-      .chapter-pill {
-        padding: 6px 13px;
-        border-radius: 99px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--border);
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        color: var(--text-body);
+        margin: 0 auto 28px;
       }
 
       .wp-cta-row {
@@ -1396,68 +1298,9 @@
         box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.2), 0 0 20px var(--emerald);
       }
 
-      /* Quick-Answers FAQ Preview */
-      .faq-preview-list {
-        max-width: 860px;
-        margin: 0 auto;
-        display: grid;
-        gap: 12px;
-      }
-
-      .faq-preview-item {
-        border-radius: 16px;
-        background: var(--surface-glass);
-        border: 1px solid var(--border);
-        overflow: hidden;
-        transition: border-color 0.22s ease;
-      }
-
-      .faq-preview-item:hover,
-      .faq-preview-item[open] {
-        border-color: var(--border-strong);
-      }
-
-      .faq-preview-item summary {
-        padding: 20px 24px;
-        font-family: var(--font-display);
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #FFFFFF;
-        cursor: pointer;
-        list-style: none;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .faq-preview-item summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .faq-preview-item summary::after {
-        content: '+';
-        color: var(--teal);
-        font-size: 1.4rem;
-        line-height: 1;
-        transition: transform 0.22s ease;
-        flex-shrink: 0;
-      }
-
-      .faq-preview-item[open] summary::after {
-        transform: rotate(45deg);
-      }
-
-      .faq-preview-body {
-        padding: 0 24px 20px;
-        color: var(--text-body);
-        font-size: 0.95rem;
-        line-height: 1.7;
-      }
-
       @media (max-width: 640px) {
         .hero { padding: 98px 0 64px; }
-        .section { padding: 72px 0; }
+        .section { padding: 52px 0; }
         .emblem-card { padding: 28px 18px 22px; }
         .emblem-orb { width: 170px; height: 170px; }
         .emblem-orb img { width: 158px; height: 158px; }
@@ -1520,7 +1363,7 @@
                   <span class="gradient-text">Zero Battery Drain.</span>
                 </h1>
                 <p class="hero-lead">
-                  A community-first Solana cloud-mining ecosystem with a fixed <strong>20 Billion</strong> hard cap, <strong>60% Community Pool</strong>, live crypto index, 5 built-in arcade mini-games, 27 Web3 guides, and VROX AI — all in one lightweight Android app.
+                  A community-first Solana cloud-mining ecosystem with a fixed <strong>20 Billion</strong> hard cap and <strong>60% Community Pool</strong> — mine, play, learn, and grow in one lightweight Android app.
                 </p>
 
                 <div class="hero-cta-row">
@@ -1538,25 +1381,6 @@
                   </a>
                   <a href="/download/" class="btn-teal">Explore App &rarr;</a>
                   <a href="/whitepaper/" class="btn-glass">Whitepaper v2.0</a>
-                </div>
-
-                <div class="trust-chips" aria-label="Core network guarantees">
-                  <span class="trust-chip">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    20B Fixed Cap
-                  </span>
-                  <span class="trust-chip">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    12M Cliff + 48M Vesting
-                  </span>
-                  <span class="trust-chip">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    AES-256 Verify &amp; Purge
-                  </span>
-                  <span class="trust-chip">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
-                    15+ Languages
-                  </span>
                 </div>
               </div>
 
@@ -1594,35 +1418,6 @@
           </div>
         </section>
 
-        <!-- Seamless Infinite Ecosystem Marquee Ticker -->
-        <section class="marquee-section" aria-label="Ecosystem highlights">
-          <div class="marquee-wrap">
-            <div class="marquee-track">
-              <span class="marquee-pill"><span class="m-dot"></span>Solana SPL</span>
-              <span class="marquee-pill"><span class="m-dot"></span>65,000+ TPS PoH</span>
-              <span class="marquee-pill"><span class="m-dot"></span>20B Fixed Hard Cap</span>
-              <span class="marquee-pill"><span class="m-dot"></span>Zero Battery Drain</span>
-              <span class="marquee-pill"><span class="m-dot"></span>Supabase AES-256</span>
-              <span class="marquee-pill"><span class="m-dot"></span>Verify &amp; Purge KYC</span>
-              <span class="marquee-pill"><span class="m-dot"></span>12M Cliff + 48M Vesting</span>
-              <span class="marquee-pill"><span class="m-dot"></span>Raydium &amp; Jupiter Ready</span>
-              <span class="marquee-pill"><span class="m-dot"></span>5 Arcade Mini-Games</span>
-              <span class="marquee-pill"><span class="m-dot"></span>15+ Global Languages</span>
-              <!-- Duplicate for seamless infinite scroll -->
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Solana SPL</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>65,000+ TPS PoH</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>20B Fixed Hard Cap</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Zero Battery Drain</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Supabase AES-256</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Verify &amp; Purge KYC</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>12M Cliff + 48M Vesting</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>Raydium &amp; Jupiter Ready</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>5 Arcade Mini-Games</span>
-              <span class="marquee-pill" aria-hidden="true"><span class="m-dot"></span>15+ Global Languages</span>
-            </div>
-          </div>
-        </section>
-
         <!-- Key Metrics & Solana Advantage Strip -->
         <section class="metrics-strip" aria-label="Network metrics and tokenomics highlights">
           <div class="container">
@@ -1646,6 +1441,48 @@
                 <div class="metric-val">10K+ <span>/ <span data-count="99.9" data-decimals="1" data-suffix="%">99.9%</span></span></div>
                 <div class="metric-lbl">Early Miners &amp; Uptime</div>
                 <div class="metric-sub">1M+ $VROX mined in 15+ languages</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Whitepaper v2.0: Cloud-Mining Architecture & Flywheel -->
+        <section id="about" class="section">
+          <div class="container">
+            <div class="editorial-grid">
+              <div class="editorial-media reveal">
+                <img src="/assets/images/cloud-mining.svg" alt="VROX green mobile cloud-mining virtualization architecture diagram" width="1200" height="750" loading="lazy" decoding="async" />
+                <div class="media-caption">WHITEPAPER v2.0 &bull; CH. 03 — GREEN CLOUD-MINING VIRTUALIZATION</div>
+              </div>
+              <div class="reveal">
+                <span class="section-kicker">// Architecture &amp; Flywheel</span>
+                <h2 class="section-title">Server-Authoritative Mining &amp; <span class="gradient-text">Zero-Fee Economics</span></h2>
+                <p class="section-copy">
+                  Every 24-hour session, sync, boost, and expiry executes inside our isolated Supabase <code style="font-family: var(--font-mono); color: var(--teal); font-size: 0.9em;">mining-processor</code> Edge Function with optimistic concurrency guards — completely decoupling participation from costly ASIC rigs.
+                </p>
+
+                <div class="flywheel-grid">
+                  <div class="flywheel-step">
+                    <span class="step-tag">Step 01</span>
+                    <h4>Opt-In Revenue</h4>
+                    <p>AdMob, rewarded ads &amp; voluntary CPX Research surveys.</p>
+                  </div>
+                  <div class="flywheel-step">
+                    <span class="step-tag">Step 02</span>
+                    <h4>Infra &amp; Audits</h4>
+                    <p>Funds cloud servers, anti-bot security &amp; global growth.</p>
+                  </div>
+                  <div class="flywheel-step">
+                    <span class="step-tag">Step 03</span>
+                    <h4>Gas Sponsorship</h4>
+                    <p>Covers SPL withdrawal fees for KYC-verified Pioneers.</p>
+                  </div>
+                  <div class="flywheel-step">
+                    <span class="step-tag">Step 04</span>
+                    <h4>Buy-Back &amp; Burn</h4>
+                    <p>Periodic post-TGE open-market buy-backs burned on-chain.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1726,48 +1563,37 @@
           </div>
         </section>
 
-        <!-- Whitepaper v2.0: Cloud-Mining Architecture & Flywheel -->
-        <section id="about" class="section">
+        <!-- All-in-One App Utility (#ecosystem) -->
+        <section id="ecosystem" class="section">
           <div class="container">
-            <div class="editorial-grid">
+            <div class="editorial-grid reverse">
               <div class="editorial-media reveal">
-                <img src="/assets/images/cloud-mining.svg" alt="VROX green mobile cloud-mining virtualization architecture diagram" width="1200" height="750" loading="lazy" decoding="async" />
-                <div class="media-caption">WHITEPAPER v2.0 &bull; CH. 03 — GREEN CLOUD-MINING VIRTUALIZATION</div>
+                <img src="/assets/images/ecosystem-hub.svg" alt="All-in-One VROX App Ecosystem connecting arcade games, VROX AI, live crypto index, 27 Web3 guides, and global community" width="1200" height="750" loading="lazy" decoding="async" />
+                <div class="media-caption">VROX SUPER-APP &bull; UTILITY, AI &amp; WEB3 LEARNING</div>
               </div>
               <div class="reveal">
-                <span class="section-kicker">// Architecture &amp; Flywheel</span>
-                <h2 class="section-title">Server-Authoritative Mining &amp; <span class="gradient-text">Zero-Fee Economics</span></h2>
+                <span class="section-kicker">// All-in-One App Utility</span>
+                <h2 class="section-title">Beyond Mining: <span class="gradient-text">Everyday Web3 Tools</span></h2>
                 <p class="section-copy">
-                  Every mining session, sync, boost, and expiry executes inside our isolated Supabase <code style="font-family: var(--font-mono); color: var(--teal); font-size: 0.9em;">mining-processor</code> Edge Function with optimistic concurrency guards — completely decoupling participation from costly ASIC rigs.
+                  One lightweight Android app brings daily entertainment, real-time market intelligence, and structured crypto education together.
                 </p>
 
-                <div class="formula-box" aria-label="Live VROX reward rate formula">
-                  <span class="hl">hourlyRate</span> = baseRate + (activeRefs &times; <span class="em">0.25</span> &times; baseRate) + (boost ? <span class="em">0.10</span> &times; baseRate : 0)<br />
-                  <span class="hl">sessionWindow</span> = 24 hours (86,400s UTC) &bull; Auto-finalized server-side
+                <div class="utility-stack">
+                  <div class="utility-card accent-emerald">
+                    <h4>5 Arcade Games &amp; Lucky Wheel</h4>
+                    <p>Vrox Miner, Dino Runner, Space Strike, Arrow Shooter, Coin Slicer, and daily spins keep Pioneers engaged between sessions.</p>
+                  </div>
+                  <div class="utility-card">
+                    <h4>VROX AI &amp; Live Market Index</h4>
+                    <p>Session assistant paired with live CoinGecko &amp; Binance price tracking plus curated Web3 news inside one dashboard.</p>
+                  </div>
+                  <div class="utility-card accent-purple">
+                    <h4>27 Web3 Guides &amp; Global Community</h4>
+                    <p>Available in 15+ languages with country &amp; global leaderboards, Early Bird badges, and moderated Pioneer chat.</p>
+                  </div>
                 </div>
 
-                <div class="flywheel-grid">
-                  <div class="flywheel-step">
-                    <span class="step-tag">Step 01</span>
-                    <h4>Opt-In Revenue</h4>
-                    <p>AdMob, rewarded ads &amp; voluntary CPX Research surveys.</p>
-                  </div>
-                  <div class="flywheel-step">
-                    <span class="step-tag">Step 02</span>
-                    <h4>Infra &amp; Audits</h4>
-                    <p>Funds cloud servers, anti-bot security &amp; global growth.</p>
-                  </div>
-                  <div class="flywheel-step">
-                    <span class="step-tag">Step 03</span>
-                    <h4>Gas Sponsorship</h4>
-                    <p>Covers SPL withdrawal fees for KYC-verified Pioneers.</p>
-                  </div>
-                  <div class="flywheel-step">
-                    <span class="step-tag">Step 04</span>
-                    <h4>Buy-Back &amp; Burn</h4>
-                    <p>Periodic post-TGE open-market buy-backs burned on-chain.</p>
-                  </div>
-                </div>
+                <a href="/knowledge-hub/" class="inline-cta-link">Explore Knowledge Hub &rarr;</a>
               </div>
             </div>
           </div>
@@ -1801,13 +1627,6 @@
                     <span id="donut-lbl" style="font-size: 0.66rem; color: var(--text-muted); margin-top: 2px;">TOTAL SUPPLY</span>
                   </div>
                 </div>
-                <div class="alloc-bar" aria-hidden="true">
-                  <div style="width: 60%; background: #BA68C8;" title="Community 60%"></div>
-                  <div style="width: 15%; background: #42A5F5;" title="Team 15%"></div>
-                  <div style="width: 15%; background: #00D9C0;" title="Ecosystem 15%"></div>
-                  <div style="width: 5%; background: #FFD54F;" title="Liquidity 5%"></div>
-                  <div style="width: 5%; background: #EF5350;" title="Marketing 5%"></div>
-                </div>
                 <p style="margin: 14px 0 0; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">
                   SOLANA SPL STANDARD &bull; REVOKED MINT AUTHORITY
                 </p>
@@ -1819,13 +1638,11 @@
                 </div>
                 <div>
                   <span class="section-kicker" style="margin-bottom: 6px;">// Whitepaper v2.0 &bull; Ch. 08</span>
-                  <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin: 0 0 12px;">4 Permanent Supply-Burn Mechanisms</h3>
-                  <ul class="burn-list">
-                    <li><strong>Phase 4 Unmined Pool Burn:</strong> All unmined tokens from the 12B Community Pool are permanently destroyed at TGE.</li>
-                    <li><strong>Sybil &amp; Failed-KYC Forfeiture:</strong> Balances confiscated from bots, clones, or failed KYC are permanently excluded.</li>
-                    <li><strong>Periodic Buy-Back &amp; Burn:</strong> Ecosystem revenue funds verifiable open-market buy-backs burned on Solana.</li>
-                    <li><strong>Zero Inflation Guarantee:</strong> SPL mint authority is permanently revoked — no new $VROX can ever be created.</li>
-                  </ul>
+                  <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin: 0 0 8px;">Hyper-Deflationary Supply Contract</h3>
+                  <p style="margin: 0 0 14px; font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+                    Four irreversible on-chain safeguards — illustrated above — ensure the 20B cap can only shrink post-launch, never inflate.
+                  </p>
+                  <a href="/whitepaper/#ch08" class="inline-cta-link">Read Ch. 08 Burn Mechanics &rarr;</a>
                 </div>
               </div>
             </div>
@@ -1918,90 +1735,18 @@
 
                 <div class="mini-grid">
                   <div class="mini-box">
-                    <h4>Verify &amp; Purge KYC</h4>
-                    <p>Raw ID images &amp; liveness artifacts are permanently deleted immediately upon verification — only a Verified flag, hash &amp; Solana address remain.</p>
+                    <h4>Anti-Sybil &amp; Play Integrity Shield</h4>
+                    <p>Device tamper, root &amp; emulator detection plus Play Install Referrer checks protect genuine human Pioneers.</p>
                   </div>
                   <div class="mini-box">
-                    <h4>AES-256 &amp; TLS 1.2+</h4>
-                    <p>All Pioneer records are encrypted at rest with AES-256, transmitted over TLS, and isolated via Row-Level Security policies.</p>
+                    <h4>Google UMP &amp; 1-Tap Account Deletion</h4>
+                    <p>Full EEA/UK/Swiss/US ad consent controls and instant atomic account erasure inside Settings — zero data selling.</p>
                   </div>
-                  <div class="mini-box">
-                    <h4>One Pioneer, One Account</h4>
-                    <p>Device tamper, root &amp; emulator detection plus Play Install Referrer checks protect real human miners (18+) from bot farms.</p>
-                  </div>
-                  <div class="mini-box">
-                    <h4>UMP &amp; 1-Tap Deletion</h4>
-                    <p>Full EEA/UK/Swiss/US ad consent controls and atomic in-app deletion via <em>Settings &rarr; Delete Account</em>. Zero data selling.</p>
-                  </div>
+                </div>
+                <div style="margin-top: 20px;">
+                  <a href="/privacy-policy/" class="inline-cta-link">Read Privacy Policy &rarr;</a>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Core Ecosystem Features Bento Grid -->
-        <section id="features" class="section">
-          <div class="container">
-            <div class="section-head center reveal">
-              <span class="section-kicker">// Core Ecosystem</span>
-              <h2 class="section-title">Engineered for <span class="gradient-text">Global Scale</span></h2>
-              <p class="section-copy">Six foundational pillars uniting fair cloud mining, everyday Web3 utility, and institutional transparency.</p>
-            </div>
-
-            <div class="feature-grid reveal">
-              <article class="glass-card feature-card">
-                <div class="feature-icon-wrap">
-                  <img src="/assets/icons/rocket.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                </div>
-                <span class="feature-label">Official Launch</span>
-                <h3>Live on Google Play</h3>
-                <p>Phase 1 is live and operational worldwide with passwordless Google Sign-In and instant cloud-synced balances.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-icon-wrap">
-                  <img src="/assets/icons/zap.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                </div>
-                <span class="feature-label">Active Mining</span>
-                <h3>Zero-Fee Cloud Sessions</h3>
-                <p>Tap once per 24h for transparent UTC server rewards with zero upfront purchase, zero heat, and zero battery drain.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-icon-wrap">
-                  <img src="/assets/icons/globe.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                </div>
-                <span class="feature-label">Global Network</span>
-                <h3>15+ Languages &amp; Leaderboards</h3>
-                <p>Moderated global community chat, country &amp; global leaderboards, and Early Bird badges for Pioneers worldwide.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-icon-wrap">
-                  <img src="/assets/icons/lock.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                </div>
-                <span class="feature-label">Security &amp; KYC</span>
-                <h3>Anti-Sybil &amp; Verify &amp; Purge</h3>
-                <p>Supabase AES-256 protection, tamper/emulator checks, and immediate purging of sensitive ID files after verification.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-icon-wrap">
-                  <img src="/assets/icons/users.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                </div>
-                <span class="feature-label">Utility &amp; AI Hub</span>
-                <h3>5 Arcade Games &amp; VROX AI</h3>
-                <p>Play Vrox Miner, Dino Runner, Space Strike, Arrow Shooter &amp; Coin Slicer, spin Lucky Wheel, and explore 27 Web3 guides.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-icon-wrap">
-                  <img src="/assets/icons/shield.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                </div>
-                <span class="feature-label">Vesting &amp; Deflation</span>
-                <h3>5-Year Team Alignment</h3>
-                <p>12-month cliff + 48-month linear team vesting, Phase 4 unmined pool burn, and ongoing buy-back &amp; burn covenants.</p>
-              </article>
             </div>
           </div>
         </section>
@@ -2079,54 +1824,6 @@
           </div>
         </section>
 
-        <!-- Quick-Answers FAQ Preview -->
-        <section id="faq" class="section" style="padding-top: 24px;">
-          <div class="container">
-            <div class="section-head center reveal">
-              <span class="section-kicker">// Quick Answers</span>
-              <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
-              <p class="section-copy">Straight answers on mining safety, supply burn, team vesting, KYC privacy, and Mainnet withdrawals.</p>
-            </div>
-
-            <div class="faq-preview-list reveal">
-              <details class="faq-preview-item" open>
-                <summary>Does VROX cloud mining drain my phone battery or overheat my device?</summary>
-                <div class="faq-preview-body">
-                  No. VROX Network runs <strong>Proprietary Cloud-Mining Virtualization</strong> inside isolated server-authoritative UTC Edge Functions. Zero local CPU hashing, zero thermal strain, and zero battery impact — just tap once every 24 hours.
-                </div>
-              </details>
-              <details class="faq-preview-item">
-                <summary>What happens to unmined $VROX tokens at Phase 4 Mainnet launch?</summary>
-                <div class="faq-preview-body">
-                  Every unmined token left in the 12 Billion Community Pool at Phase 4 TGE is <strong>immediately and permanently burned on-chain</strong>, and Solana SPL mint authority is permanently revoked so zero new tokens can ever be minted.
-                </div>
-              </details>
-              <details class="faq-preview-item">
-                <summary>Can the core team dump tokens after launch?</summary>
-                <div class="faq-preview-body">
-                  No. The 15% Team &amp; Advisors allocation is locked under a <strong>12-month 0% cliff</strong> followed by <strong>48-month linear vesting</strong> (~2.083%/month), requiring 5 full years post-TGE to unlock completely.
-                </div>
-              </details>
-              <details class="faq-preview-item">
-                <summary>How does the &ldquo;Verify &amp; Purge&rdquo; KYC privacy policy protect my ID?</summary>
-                <div class="faq-preview-body">
-                  Once your human uniqueness (18+) is verified, raw ID images and liveness artifacts are <strong>automatically and permanently purged immediately</strong> — leaving only a Verified flag, a non-reversible uniqueness hash, and your bound Solana wallet address.
-                </div>
-              </details>
-              <details class="faq-preview-item">
-                <summary>When and where can I withdraw my mined $VROX tokens?</summary>
-                <div class="faq-preview-body">
-                  External withdrawals open in <strong>Phase 4</strong> following the Solana Mainnet Launch &amp; TGE. Verified Pioneers will be able to withdraw gas-free to any external Solana SPL wallet (such as Phantom) or supported exchange.
-                </div>
-              </details>
-            </div>
-
-            <div style="text-align: center; margin-top: 28px;" class="reveal">
-              <a href="/support/" class="btn-glass">Search All 20 FAQs in Support Center &rarr;</a>
-            </div>
-          </div>
-        </section>
-
         <!-- Whitepaper v2.0 Institutional Hub & Official Anti-Scam Strip -->
         <section class="section" style="padding-top: 24px;">
           <div class="container">
@@ -2134,19 +1831,12 @@
               <span class="pill-badge">Institutional Documentation &bull; Updated Dec 2026</span>
               <h2>Read Official Whitepaper v2.0 <span class="gradient-text">(12 Chapters)</span></h2>
               <p>
-                Dive deep into our Solana SPL architecture, UTC cloud-mining reward formula, 20B allocation table, 5-year team vesting covenant, burn mechanics, and Mainnet migration plan.
+                Review the complete Solana SPL specification, reward formula, vesting schedule, burn protocol, and Mainnet migration plan — or search all 20 FAQs in our Support Center.
               </p>
-              <div class="chapter-pills">
-                <span class="chapter-pill">Solana SPL</span>
-                <span class="chapter-pill">20B Allocation</span>
-                <span class="chapter-pill">12M+48M Vesting</span>
-                <span class="chapter-pill">Burn Mechanics</span>
-                <span class="chapter-pill">Verify &amp; Purge KYC</span>
-                <span class="chapter-pill">Mainnet Migration</span>
-              </div>
               <div class="wp-cta-row">
                 <a href="/whitepaper/" class="btn-teal">Read Whitepaper v2.0 &rarr;</a>
-                <a href="/download/" class="btn-glass">Download Android App</a>
+                <a href="/download/" class="btn-glass">Download App</a>
+                <a href="/support/" class="btn-glass">Support &amp; 20 FAQs</a>
               </div>
               <div class="anti-scam-banner" style="text-align: left; max-width: 820px; margin: 0 auto;">
                 <span class="anti-scam-icon" aria-hidden="true">
