@@ -137,7 +137,7 @@ export default function StarfieldDivider() {
             textShadow: '0 0 40px rgba(0, 217, 192, 0.3)',
           }}
         >
-          The future of finance is decentralized — and it starts with you.
+          The future of finance is decentralized. And it starts with you.
         </p>
       </div>
     </section>

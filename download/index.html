@@ -819,7 +819,7 @@
           lightboxImg.src = img.currentSrc || img.src;
           lightboxImg.alt = img.alt;
           if (lightboxCaption) {
-            lightboxCaption.textContent = (currentIndex + 1) + ' / ' + cards.length + ' — ' + img.alt;
+            lightboxCaption.textContent = (currentIndex + 1) + ' / ' + cards.length + '. ' + img.alt;
           }
           lightbox.classList.add('open');
           document.body.classList.add('menu-open');
